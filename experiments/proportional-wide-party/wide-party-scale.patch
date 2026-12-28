@@ -1,0 +1,132 @@
+diff --git a/source/build.py b/source/build.py
+index 444b953..38a8b10 100644
+--- a/source/build.py
++++ b/source/build.py
+@@ -80,9 +80,10 @@ def load_pictures():
+     return pictures
+ 
+ 
+-def build_lane(lane, base, pictures, production, ta_mask=0xFF):
++def build_lane(lane, base, pictures, production, ta_mask=0xFF, coherent_wide_party=False):
+     path = os.path.join(base, BASE.format(lane=lane))
+     rom = Rom(verify_base(path, lane), lane)
++    rom.coherent_wide_party = coherent_wide_party and lane == "STAGE26"
+     if ta_mask:
+         adventures.apply(rom)
+     for game in (psii, psiii, psiv, gaiden, window, psi_screen):
+@@ -119,6 +120,8 @@ def main():
+                         help="auto: available embedded adventures; none: disable all; all: require all eight")
+     parser.add_argument("--ta-mask", type=lambda s: int(s, 0), metavar="MASK",
+                         help="optional eight-bit inclusion mask, bit 0=Anne, bit 7=Nei")
++    parser.add_argument("--coherent-wide-party", action="store_true",
++                        help="experimental Stage26 only: match wide boss and party scale")
+     args = parser.parse_args()
+     if args.ta_mask is not None and (not 0 <= args.ta_mask <= 0xff or args.adventures == "all"):
+         parser.error("--ta-mask requires 0..255 and cannot be used with --adventures all")
+@@ -142,7 +145,7 @@ def main():
+     report_path = os.path.join(args.out, report_name)
+     result = {}
+     report = {"release": RELEASE, "roms": result, "available": available,
+-              "missing": missing, "text_adventure_masks": masks, "status": "planned"}
++              "missing": missing, "text_adventure_masks": masks, "coherent_wide_party": args.coherent_wide_party, "status": "planned"}
+     def write_report():
+         temporary = report_path + ".tmp"
+         with open(temporary, "w", encoding="utf-8") as file:
+@@ -157,8 +160,9 @@ def main():
+     pictures = load_pictures()
+     art_report = []
+     for lane in available:
+-        data, art_report = build_lane(lane, args.base, pictures, args.production, masks[lane])
++        data, art_report = build_lane(lane, args.base, pictures, args.production, masks[lane], args.coherent_wide_party)
+         suffix = "" if masks[lane] == 0xff else f"_TA{masks[lane]:02X}"
++        if args.coherent_wide_party and lane == "STAGE26": suffix += "_WIDECOHERENT"
+         name = f"PSC_0608_{RELEASE}_{lane}{'_PRODUCTION' if args.production else ''}{suffix}.gba"
+         with open(os.path.join(args.out, name), "wb") as rom_file:
+             rom_file.write(data)
+diff --git a/source/window/__init__.py b/source/window/__init__.py
+index 7374ebc..88a9fa2 100644
+--- a/source/window/__init__.py
++++ b/source/window/__init__.py
+@@ -47,7 +47,10 @@ def apply(rom):
+         move_camera(rom)
+         # Of the two parts of BATTLEFIELDS only the second is overwritten; the game's own routines see nothing of it any more.
+         make_empty(rom, STORY_PICTURES + FULL_SIZE_PICTURES + BATTLEFIELDS[1:])
+-        address = put_code(rom, STORY_SOURCES + BATTLE_SOURCES, BATTLEFIELDS[1], ("-DFULL_SIZE_BATTLES",))
++        settings = ("-DFULL_SIZE_BATTLES",)
++        if getattr(rom, "coherent_wide_party", False):
++            settings += ("-DPSC_COHERENT_WIDE_PARTY",)
++        address = put_code(rom, STORY_SOURCES + BATTLE_SOURCES, BATTLEFIELDS[1], settings)
+         battle.apply(rom, address)
+         # pictures for the small screen that some moves paste: King Rappy's Earthquake, Zio's two (battle.c)
+         for at, routine in ((0x088F7614, "hide_standing_enemy"), (0x088F75E8, "paste_nothing"), (0x088F7642, "paste_nothing")):
+diff --git a/source/window/battle_party.c b/source/window/battle_party.c
+index 44c88e2..f042fe4 100644
+--- a/source/window/battle_party.c
++++ b/source/window/battle_party.c
+@@ -56,6 +56,32 @@ FAST_IN_FIGHTS void party_tiles_fast(const struct PartyJob *job)
+         }
+ }
+ 
++#ifdef PSC_COHERENT_WIDE_PARTY
++/* Match wide-enemy 6x6 cell sampling. Keep the party baseline, horizontal
++ * centres, original pose cache and the existing 48px redraw footprint. */
++static void party_tiles_scaled(const struct PartyJob *job)
++{
++    for (int row=0; row<job->rows; row++)
++        for (int col=0; col<job->columns; col++) {
++            u16 cell=job->cells[row*job->columns+col];
++            const u16 *tile=ORIGINAL_HALF(job->art+(cell&TILE_NUMBER)*32);
++            int mirror=!!(cell&MIRRORED), turn=cell&UPSIDE_DOWN?7:0;
++            for (int y=0; y<6; y++) {
++                int dy=job->y+6*row+y, sy=(y+y/3)^turn;
++                if (dy<job->part.y0 || dy>=job->part.y1) continue;
++                for (int x=0; x<6; x++) {
++                    int dx=job->x+6*col+x, sx=x+x/3, half=sx/4;
++                    if (dx<job->part.x0 || dx>=job->part.x1) continue;
++                    u32 bytes=tile[-sy*2-(half^mirror)];
++                    u32 dots=mirror?four_mirrored_dots(low_byte_first(bytes)):four_dots(high_byte_first(bytes));
++                    u32 dot=(dots>>((sx&3)*8))&15;
++                    if(dot) PAGE[dy*SCREEN_W+dx]=(dot&job->keep)|(job->colours&255);
++                }
++            }
++        }
++}
++#endif
++
+ /* A new fight begins; the maps of the last one may have been overwritten. */
+ void prepare_party(void)
+ {
+@@ -89,6 +115,18 @@ static const u16 *pose_cells(u32 place, u32 who, u32 pose, u32 map)
+ void draw_swing(const u8 *picture, int left)
+ {
+     struct Box part = party_part();
++#ifdef PSC_COHERENT_WIDE_PARTY
++    if (wide_kind()) {
++        for (int y=0; y<34; y++)
++            for (int x=0; x<36; x++) {
++                int dx=left+6+x, dy=PARTY_TOP+PARTY_SIZE-36+y;
++                u32 dot=picture[y*36+x];
++                if(dot && dx>=part.x0 && dx<part.x1 && dy>=part.y0 && dy<part.y1)
++                    PAGE[dy*SCREEN_W+dx]=dot;
++            }
++        return;
++    }
++#endif
+     for (int y = 0; y < 34 * 4 / 3; y++)
+         for (int x = 0; x < PARTY_SIZE; x++) {
+             int to_x = left + x, to_y = PARTY_TOP + y;
+@@ -157,6 +195,14 @@ void draw_party_member(u32 place, u32 who)
+     struct PartyJob job = {pose_cells(place, who, pose, long_at(list + 4 * pose)), art,
+                            (white ? WHITE : LINE_WINDOWS) * 0x01010101u, white ? 0 : ~0u, columns, 6,
+                            (x - columns * 4) & ~3, PARTY_TOP, party_part()};
++#ifdef PSC_COHERENT_WIDE_PARTY
++    if (wide_kind()) {
++        job.x=x-columns*3;
++        job.y=PARTY_TOP+PARTY_SIZE-36;
++        party_tiles_scaled(&job);
++        return;
++    }
++#endif
+     IN_FAST_ROOM(party_tiles_fast)(&job);
+ }
+ 
