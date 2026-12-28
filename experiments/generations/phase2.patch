@@ -1,0 +1,160 @@
+diff --git a/source/ingame/generations.h b/source/ingame/generations.h
+index f31da92..36ce139 100644
+--- a/source/ingame/generations.h
++++ b/source/ingame/generations.h
+@@ -20,4 +20,34 @@ static inline void generation_line(char *out, unsigned slot, unsigned hp, unsign
+     *out++ = ' ';
+     fmt_dec(out, resource, 1);
+ }
++enum GenerationView { GEN_HP, GEN_RESOURCE, GEN_BAG, GEN_VIEW_COUNT };
++
++static inline int generation_turn(int view, int step)
++{
++    return (view + step + GEN_VIEW_COUNT) % GEN_VIEW_COUNT;
++}
++
++static inline const char *generation_resource_advice(unsigned value, unsigned maximum)
++{
++    if (!maximum && !value) return "NOT USED";
++    if (value > maximum) return "CHECK POINTS";
++    return value * 4u <= maximum ? "REST SOON" : "READY";
++}
++
++static inline const char *generation_bag_advice(unsigned used, unsigned limit)
++{
++    return used > limit ? "CHECK BAG" : used == limit ? "FULL" : "SPACE LEFT";
++}
++
++/* Values are bounded by the source record's unsigned 16-bit fields.
++   "4 HP 65535 OF 65535" fits the narrowest 19-column window. */
++static inline void generation_detail(char *out, unsigned slot, char kind, unsigned value, unsigned maximum)
++{
++    *out++ = '1' + slot;
++    *out++ = ' ';
++    *out++ = kind;
++    *out++ = kind == 'B' ? 'G' : 'P';
++    *out++ = ' ';
++    fmt_dec(fmt_str(fmt_dec(out, value, 1), " OF "), maximum, 1);
++}
+ #endif
+diff --git a/source/ingame/ps1_menu.c b/source/ingame/ps1_menu.c
+index d1fe140..d6f71be 100644
+--- a/source/ingame/ps1_menu.c
++++ b/source/ingame/ps1_menu.c
+@@ -177,17 +177,29 @@ static __attribute__((noinline,section(".generation_helpers"))) void write_gener
+ {
+     char line[24];
+     int row = 0;
++    int view = DONE < GEN_VIEW_COUNT ? DONE : GEN_HP;
++    if (view == GEN_BAG) {
++        write_text(0, 1, "Party bag");
++        generation_detail(line, 0, 'B', PS1_THINGS, PS1_BAG_PLACES);
++        write_text(1, 1, line);
++        write_text(2, 2, generation_bag_advice(PS1_THINGS, PS1_BAG_PLACES));
++        write_text(7, 1, "Left Right Views");
++        return;
++    }
+     for (int who = 0; who <= PS1_PARTY_LAST && who < PS1_PEOPLE; who++) {
+         u32 person = PS1_RECORD(who);
+         if (!Z8(person + S_LEVEL))
+             continue;
+-        unsigned hp = Z8(person + S_HP);
+-        generation_line(line, who, hp, Z8(person + S_MP), 'M');
++        unsigned value = Z8(person + (view == GEN_HP ? S_HP : S_MP));
++        unsigned maximum = Z8(person + (view == GEN_HP ? S_MAX_HP : S_MAX_MP));
++        generation_detail(line, who, view == GEN_HP ? 'H' : 'M', value, maximum);
+         write_text(row++, 1, line);
+-        write_text(row++, 2, generation_advice(hp, Z8(person + S_MAX_HP)));
++        write_text(row++, 2, view == GEN_HP ? generation_advice(value, maximum) :
++                                             generation_resource_advice(value, maximum));
+     }
+     if (!row)
+         write_text(0, 1, "No active party");
++    write_text(7, 15, "L R");
+ }
+ 
+ static void write_tools_page(void)
+@@ -450,6 +462,9 @@ static void press(int step)
+         if (!step) {
+             open_page(PAGE_MENU);
+             RESULT = RESULT_DRAW;
++        } else {
++            DONE = generation_turn(DONE < GEN_VIEW_COUNT ? DONE : GEN_HP, step);
++            RESULT = RESULT_DRAW;
+         }
+     } else if (PAGE == PAGE_TOOLS) {
+         RESULT = RESULT_DRAW;
+diff --git a/source/ingame/start.c b/source/ingame/start.c
+index 4bfe2ec..b170b71 100644
+--- a/source/ingame/start.c
++++ b/source/ingame/start.c
+@@ -81,28 +81,48 @@ enum { ITEM_OPTIONS, ITEM_TALK, ITEM_DEBUG, ITEM_PLUS, ITEM_GENERATIONS };
+ /* START opens the options.  If the game has more to offer, it opens a list first. */
+ static __attribute__((noinline,section(".generation_helpers"))) void generations_page(void)
+ {
+-    unsigned seen = 0;
+-    int row = 3;
+-    char line[24];
+-    ui_window(1, 1, 28, 12);
+-    ui_text(3, 2, "PARTY CHECK");
+-    for (int place = 0; place <= PARTY_LAST && place < BIGGEST_PARTY; place++) {
+-        unsigned who = PARTY(place);
+-        if (who >= PEOPLE || (seen & (1u << who)))
+-            continue;
+-        seen |= 1u << who;
+-        u32 person = PERSON(who);
+-        if (!G16(person + P_LEVEL))
+-            continue;
+-        unsigned hp = G16(person + P_HP);
+-        generation_line(line, place, hp, G16(person + P_TP), 'T');
+-        ui_text(3, row++, line);
+-        ui_text(4, row++, generation_advice(hp, G16(person + P_MAX_HP)));
++    int view = GEN_HP;
++    for (;;) {
++        unsigned seen = 0;
++        int row = 3;
++        char line[24];
++        ui_window(1, 1, 28, 12);
++        ui_text(3, 2, view == GEN_HP ? "PARTY HP" : view == GEN_RESOURCE ? "PARTY TP" : "PARTY BAGS");
++        for (int place = 0; place <= PARTY_LAST && place < BIGGEST_PARTY; place++) {
++            unsigned who = PARTY(place);
++            if (who >= PEOPLE || (seen & (1u << who)))
++                continue;
++            seen |= 1u << who;
++            u32 person = PERSON(who);
++            if (!G16(person + P_LEVEL))
++                continue;
++            unsigned value, maximum;
++            const char *advice;
++            char kind;
++            if (view == GEN_BAG) {
++                value = G8(person + P_THING_COUNT);
++                maximum = THING_PLACES;
++                advice = generation_bag_advice(value, maximum);
++                kind = 'B';
++            } else {
++                value = G16(person + (view == GEN_HP ? P_HP : P_TP));
++                maximum = G16(person + (view == GEN_HP ? P_MAX_HP : P_MAX_TP));
++                advice = view == GEN_HP ? generation_advice(value, maximum) : generation_resource_advice(value, maximum);
++                kind = view == GEN_HP ? 'H' : 'T';
++            }
++            generation_detail(line, place, kind, value, maximum);
++            ui_text(3, row++, line);
++            ui_text(4, row++, advice);
++        }
++        if (row == 3)
++            ui_text(3, row, "NO ACTIVE PARTY");
++        ui_help("Left/Right: view", "A or B: return");
++        u32 key;
++        do { key = ui_next_key(); } while (!(key & (K_A | K_B | K_START | K_LEFT | K_RIGHT)));
++        if (key & (K_A | K_B | K_START))
++            return;
++        view = generation_turn(view, key & K_LEFT ? -1 : 1);
+     }
+-    if (row == 3)
+-        ui_text(3, row, "NO ACTIVE PARTY");
+-    ui_help("A or B to return", 0);
+-    while (!(ui_next_key() & (K_A | K_B | K_START))) {}
+ }
+ 
+ static void show_menu(int game, int finished_bit)

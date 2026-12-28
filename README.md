@@ -1,3 +1,5 @@
+> **R26 build update (2026-12-28):** [Verified input list and partial-build workflow](tools/r26-inputs/README.md) · [Optional-input checkpoint](checkpoints/r26-astra2/PARTIAL_INPUTS.md). The current R26 preparation path covers both GBA lanes, portable and Windows. The older source below remains archived. [Generations phase 2](experiments/generations/PHASE2.md) stays on this experimental branch.
+
 # Phantasy Star Collection GBA — Release 48 / CP58
 
 **Status:** experimental source and research archive; not a finished retail-quality release.
