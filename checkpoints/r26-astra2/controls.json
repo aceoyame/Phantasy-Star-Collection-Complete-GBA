@@ -1,0 +1,38 @@
+{
+  "MAINLINE": {
+    "file": "PSC_0608_R26_ASTRA2_MAINLINE.gba",
+    "sha256": "fea1423106130607681d71ff0f826af3086416a50b06a547abd946d2b4a17a49",
+    "parent_sha256": "fb5fefd4c90a85fae1a92f730a4d3d74050961ed8325d4657dfcf3f68f81414d",
+    "bytes": 33554432,
+    "crc32": "395DF486",
+    "TPSC": 1,
+    "PPSC": 0
+  },
+  "MAINLINE_PRODUCTION": {
+    "file": "PSC_0608_R26_ASTRA2_MAINLINE_PRODUCTION.gba",
+    "sha256": "65326841f0e2ff6d73f7dabe7182ad1847b712d686d9116ebd0a1b88ceae28a4",
+    "parent_sha256": "2d92816456c55fba309a7aec409dcccc518bb9144cc4563261d7890f033d7d2b",
+    "bytes": 33554432,
+    "crc32": "E2300D7A",
+    "TPSC": 0,
+    "PPSC": 1
+  },
+  "STAGE26": {
+    "file": "PSC_0608_R26_ASTRA2_STAGE26.gba",
+    "sha256": "194133ee10faad7bebe96838ba3f0a86cc3f72d17f054bcf896b8e791ed006c9",
+    "parent_sha256": "8cf267a3d38655d958a3f92e81125d99d618f50ea8e3c1f4f8072d3c77ee36a7",
+    "bytes": 33554432,
+    "crc32": "DB56F019",
+    "TPSC": 1,
+    "PPSC": 0
+  },
+  "STAGE26_PRODUCTION": {
+    "file": "PSC_0608_R26_ASTRA2_STAGE26_PRODUCTION.gba",
+    "sha256": "fe2b071c3e534b260d48cebcb5538e52284526d4ebe55f6327248e99439bf15b",
+    "parent_sha256": "5adaf72c3ae5e2034f61fb420146ff4bb540511e9fd5c9ec2a3c9ebadca7fc5d",
+    "bytes": 33554432,
+    "crc32": "388E3D04",
+    "TPSC": 0,
+    "PPSC": 1
+  }
+}

@@ -1,0 +1,1497 @@
+diff --git a/desktop_overlay/portable/collection/collection.c b/desktop_overlay/portable/collection/collection.c
+index 4788fec..cd4db3b 100644
+--- a/desktop_overlay/portable/collection/collection.c
++++ b/desktop_overlay/portable/collection/collection.c
+@@ -5,6 +5,7 @@
+ #include "game.h"
+ #include "gba_memory.h"
+ #include "build_kind.h"
++#include "adventures.h"
+ 
+ const uint8_t *collection_rom;
+ uint8_t save_memory[SAVE_SIZE];
+@@ -21,6 +22,31 @@ static struct {
+ static uint32_t last_picture[LARGEST_PICTURE];
+ static struct Frame last_frame;
+ 
++/* Reject out-of-range table addresses before the desktop loader opens any
++ * save files or derives host pointers. This is a structural check, not a
++ * cryptographic identity check of the collection. */
++static uint32_t little32(const uint8_t *p)
++{
++    return (uint32_t)p[0] | (uint32_t)p[1] << 8 | (uint32_t)p[2] << 16 | (uint32_t)p[3] << 24;
++}
++
++int collection_rom_layout_ok(const uint8_t *rom, size_t size)
++{
++    if (!rom || size != COLLECTION_SIZE)
++        return 0;
++    for (unsigned game = 0; game < ADVENTURES; game++) {
++        uint32_t table = little32(rom + ADVENTURE_DIR_OFFSET + ADVENTURE_DIR_ENTRY * game + 4) - ADVENTURE_ROM_BASE;
++        if (table > size - 4 * (ADVENTURE_SIZE / ADVENTURE_PIECE_SIZE))
++            return 0;
++        for (unsigned piece = 0; piece < ADVENTURE_SIZE / ADVENTURE_PIECE_SIZE; piece++) {
++            uint32_t address = (little32(rom + table + 4 * piece) & ~1u) - ADVENTURE_ROM_BASE;
++            if (address > size - ADVENTURE_PIECE_SIZE)
++                return 0;
++        }
++    }
++    return 1;
++}
++
+ void collection_start(const uint8_t *rom)
+ {
+     collection_rom = rom;
+@@ -156,19 +182,28 @@ size_t collection_state_size(void)
+     return most;
+ }
+ 
+-int collection_store_state(uint8_t *state)
++int collection_store_state_checked(uint8_t *state, size_t size)
+ {
++    size_t maximum = collection_state_size();
++    if (!state || size < maximum || !running || !visit_all(count, running) ||
++        position > maximum || position > UINT32_MAX)
++        return 0;
++    size_t used = position;
+     state_to_write = state;
+-    if (!running || !visit_all(store, running))
++    if (!visit_all(store, running) || position != used)
+         return 0;
+-    struct StateHead head = { STATE_VERSION, running - games, position };
++    /* The frontend advertises the largest state, even for smaller games. */
++    memset(state + used, 0, maximum - used);
++    struct StateHead head = { STATE_VERSION, running - games, used };
+     memcpy(state, &head, sizeof head);
+     return 1;
+ }
+ 
+-int collection_restore_state(const uint8_t *state)
++int collection_restore_state_checked(const uint8_t *state, size_t size)
+ {
+     struct StateHead head;
++    if (!state || size < sizeof head)
++        return 0;
+     uint32_t number_of_games = 0;
+ 
+     while (games[number_of_games].title)
+@@ -177,7 +212,7 @@ int collection_restore_state(const uint8_t *state)
+     if (head.version != STATE_VERSION || head.game >= number_of_games || !games[head.game].start)
+         return 0;
+     visit_all(count, &games[head.game]);
+-    if (head.size != position)
++    if (head.size != position || head.size > size)
+         return 0;
+     coroutine_stop();
+     running = &games[head.game];
+@@ -193,3 +228,15 @@ int collection_restore_state(const uint8_t *state)
+         running->state_restored();
+     return 1;
+ }
++
++/* The original API requires a collection_state_size()-byte caller buffer;
++ * length-aware frontends must use the checked variants instead. */
++int collection_store_state(uint8_t *state)
++{
++    return collection_store_state_checked(state, collection_state_size());
++}
++
++int collection_restore_state(const uint8_t *state)
++{
++    return collection_restore_state_checked(state, collection_state_size());
++}
+diff --git a/desktop_overlay/portable/front/main.c b/desktop_overlay/portable/front/main.c
+index 320ff51..5fcce5a 100644
+--- a/desktop_overlay/portable/front/main.c
++++ b/desktop_overlay/portable/front/main.c
+@@ -19,10 +19,12 @@
+ static int read_file(const char *path, void *data, size_t size)
+ {
+     FILE *file = fopen(path, "rb");
+-    int complete = file && fread(data, 1, size, file) == size;
+-
+-    if (file)
+-        fclose(file);
++    if (!file)
++        return 0;
++    int complete = data && fread(data, 1, size, file) == size &&
++                   fgetc(file) == EOF && !ferror(file);
++    if (fclose(file) != 0)
++        complete = 0;
+     return complete;
+ }
+ 
+@@ -36,6 +38,11 @@ enum { SAVE_FILES = sizeof save_files / sizeof *save_files };
+ 
+ static uint8_t stored[SAVE_SIZE];             /* what is in the files */
+ 
++static int read_collection(const char *path, void *data)
++{
++    return read_file(path, data, COLLECTION_SIZE) && collection_rom_layout_ok(data, COLLECTION_SIZE);
++}
++
+ static int read_saves(void)
+ {
+     for (int i = 0; i < SAVE_FILES; i++) {
+@@ -82,7 +89,12 @@ static char *with_ending(const char *path, const char *ending)
+ {
+     const char *dot = strrchr(path, '.'), *folder = strpbrk(dot ? dot : "", "/\\");
+     size_t length = dot && !folder ? (size_t)(dot - path) : strlen(path);
+-    char *result = malloc(length + strlen(ending) + 1);
++    size_t suffix = strlen(ending);
++    if (length > SIZE_MAX - suffix - 1)
++        return NULL;
++    char *result = malloc(length + suffix + 1);
++    if (!result)
++        return NULL;
+ 
+     memcpy(result, path, length);
+     strcpy(result + length, ending);
+@@ -97,14 +109,22 @@ int main(int count, char **words)
+     const char *rom_path = count > 1 ? words[1] : "collection.gba";
+     const char *shown = "";                   /* title of the window */
+     uint8_t *rom = malloc(COLLECTION_SIZE);
++    if (!rom) {
++        window_complain("Not enough memory to load the collection.");
++        return 1;
++    }
+ 
+-    if (!read_file(rom_path, rom, COLLECTION_SIZE) &&
+-        (count > 1 || !(rom_path = window_ask_for_rom()) || !read_file(rom_path, rom, COLLECTION_SIZE))) {
+-        window_complain("This is not the ROM of the collection (32 MB).  Usage: phantasy_star COLLECTION.gba [SAVE.sav]");
++    if (!read_collection(rom_path, rom) &&
++        (count > 1 || !(rom_path = window_ask_for_rom()) || !read_collection(rom_path, rom))) {
++        window_complain("This file has the wrong collection size or layout.  Usage: phantasy_star COLLECTION.gba [SAVE.sav]");
+         return 1;
+     }
+     save_files[0].path = count > 2 ? words[2] : with_ending(rom_path, ".sav");
+-    save_files[1].path = with_ending(save_files[0].path, "_more.sav");
++    save_files[1].path = save_files[0].path ? with_ending(save_files[0].path, "_more.sav") : NULL;
++    if (!save_files[0].path || !save_files[1].path) {
++        window_complain("Not enough memory for save paths.");
++        return 1;
++    }
+     if (!read_saves()) {
+         window_complain("Could not read an existing save file or its size is incorrect. No save was changed. Check the save file and its _more.sav companion.");
+         return 1;
+@@ -130,6 +150,6 @@ int main(int count, char **words)
+     collection_end();
+     window_close();
+     if (!saved)
+-        window_complain("Could not write all save files. Previous valid files were kept for failed writes.");
++        window_complain("Could not confirm all save writes. Check the files before continuing.");
+     return saved ? 0 : 1;
+ }
+diff --git a/desktop_overlay/portable/front/save_atomic.c b/desktop_overlay/portable/front/save_atomic.c
+index 99d016b..783d9b5 100644
+--- a/desktop_overlay/portable/front/save_atomic.c
++++ b/desktop_overlay/portable/front/save_atomic.c
+@@ -64,7 +64,28 @@ static int publish(const char *temp, const char *path)
+ #ifdef _WIN32
+     return !!MoveFileExA(temp, path, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);
+ #else
+-    return rename(temp, path) == 0;
++    /* A synced staging file alone does not make the directory entry durable.
++     * Open and preflight the parent before replacing the destination. */
++    const char *slash = strrchr(path, '/');
++    size_t length = slash ? (size_t)(slash - path) : 0;
++    char *parent = malloc(length + 2);
++    if (!parent)
++        return 0;
++    if (length) {
++        memcpy(parent, path, length);
++        parent[length] = 0;
++    } else {
++        strcpy(parent, slash ? "/" : ".");
++    }
++    int dir = open(parent, O_RDONLY);
++    free(parent);
++    if (dir < 0)
++        return 0;
++    struct stat info;
++    int complete = fstat(dir, &info) == 0 && S_ISDIR(info.st_mode) && fsync(dir) == 0 &&
++                   rename(temp, path) == 0 && fsync(dir) == 0;
++    close(dir);
++    return complete;
+ #endif
+ }
+ 
+diff --git a/source/adventures/save_menu.c b/source/adventures/save_menu.c
+index 98225d1..ed3ef94 100644
+--- a/source/adventures/save_menu.c
++++ b/source/adventures/save_menu.c
+@@ -146,11 +146,12 @@ static void describe(u32 id, const u8 *record, char *room, char *info)
+ 
+ /* Puts a record into the game and lets the game itself announce the room, choose the music and draw the picture: the 68000
+  * is set up as if its main loop had called that routine. */
+-static void load_game(u32 id, const u8 *record, u32 in_the_game)
++static int load_game(u32 id, const u8 *record, u32 in_the_game)
+ {
+     u32 at, sp;
+ 
+-    decode_game(id, record);
++    if (!is_valid(record, id) || !decode_game(id, record + HEADER, record[LENGTH]))
++        return 0;
+     RAM16(0xBF50) = 0;                        /* the queue of messages is empty */
+     RAM16(0xC012) = 0;                        /* C012, C014: the game leaves the command line for its step 10 */
+     RAM16(0xC014) = 0;
+@@ -165,6 +166,7 @@ static void load_game(u32 id, const u8 *record, u32 in_the_game)
+     RAM16(sp + 2) = games[id].enter_room;
+     if (in_the_game)
+         RAM16(0xFFC2) = 2;
++    return 1;
+ }
+ 
+ /* Announcing the room has marked it as seen, and its script is still missing: write the record once more. */
+@@ -173,7 +175,7 @@ static void __attribute__((noinline)) load_again(u32 id)
+     int state, spare;
+ 
+     if (find_save(id, save_buffer, &state, &spare) >= 0)
+-        decode_game(id, save_buffer + HEADER);
++        decode_game(id, save_buffer + HEADER, save_buffer[LENGTH]);
+ }
+ 
+ /* ---- the pages of the window ------------------------------------------------------------------------------------------ */
+@@ -277,8 +279,10 @@ static void choose(struct Window *w, u32 row)
+             ask(w, ASK_DELETE, "DELETE YOUR SAVE?");
+             break;
+         }
+-        if (row == 2)
+-            load_game(w->game, save_buffer + HEADER, 0);
++        if (row == 2 && !load_game(w->game, save_buffer, 0)) {
++            say(w, "SAVE DAMAGED", 0);
++            break;
++        }
+         let_the_game_see_start(w);
+         break;
+     case DAMAGED_AT_THE_START:                /* 2 NEW GAME, 3 DELETE SAVE */
+@@ -307,8 +311,10 @@ static void choose(struct Window *w, u32 row)
+         break;
+     case ASK_LOAD:
+         if (row == YES) {
+-            load_game(w->game, save_buffer + HEADER, 1);
+-            close_window(w);
++            if (load_game(w->game, save_buffer, 1))
++                close_window(w);
++            else
++                say(w, "SAVE DAMAGED", 0);
+         } else
+             go_back(w);
+         break;
+diff --git a/source/adventures/save_records.h b/source/adventures/save_records.h
+index b42c1a3..ef848b8 100644
+--- a/source/adventures/save_records.h
++++ b/source/adventures/save_records.h
+@@ -245,9 +245,51 @@ static u32 encode_game(u32 id, u8 *out)
+     return n;
+ }
+ 
+-/* Puts a record into the running game: the whole table and the state numbers. */
+-static void decode_game(u32 id, const u8 *in)
++/* Validate the entire variable-length stream before any RAM is changed.
++ * The encoder writes state words, two bitmaps, one byte per moved object,
++ * then bounded field updates terminated by a final zero. */
++static int payload_valid(u32 id, const u8 *in, u32 length)
+ {
++    if (id >= sizeof games / sizeof games[0] || length > RECORD_ROOM)
++        return 0;
++    const struct Game *game = &games[id];
++    u32 bitmap = (game->total + 8) >> 3, pos = 2 * STATE_NUMBERS + 2 * bitmap;
++    if (length <= pos)
++        return 0;
++    /* The room word is later used as an object index by the load menu. */
++    u32 room = (u32)in[0] << 8 | in[1];
++    if (!room || room > game->count[ROOMS])
++        return 0;
++    const u8 *moved = in + 2 * STATE_NUMBERS + bitmap;
++    for (u32 i = 1; i <= game->total; i++)
++        if (moved[i >> 3] & (1u << (i & 7))) {
++            if (pos == length)
++                return 0;
++            pos++;
++        }
++    while (pos < length) {
++        u32 object = in[pos++];
++        if (!object)
++            return pos == length;
++        if (object > game->total || pos == length)
++            return 0;
++        u32 field = in[pos++], flags = field & ~15u;
++        if ((field & 15) >= FIELDS || (flags && flags != VALUE_IS_1 && flags != VALUE_IS_0))
++            return 0;
++        if (!flags) {
++            if (length - pos < 2)
++                return 0;
++            pos += 2;
++        }
++    }
++    return 0;
++}
++
++/* Puts a validated record into the running game. */
++static int decode_game(u32 id, const u8 *in, u32 length)
++{
++    if (!payload_valid(id, in, length))
++        return 0;
+     const struct Game *game = &games[id];
+     u32 bitmap = (game->total + 8) >> 3, i, field;
+     struct Unpacker u;
+@@ -280,6 +322,7 @@ static void decode_game(u32 id, const u8 *in)
+         }
+         RAM16(OBJECT(i) + 2 * (what & 15)) = value;
+     }
++    return 1;
+ }
+ 
+ /* ---- the save memory ----------------------------------------------------------------------------------------------
+@@ -318,8 +361,10 @@ static u32 checksums(const u8 *block)
+ 
+ static int is_valid(const u8 *block, u32 id)
+ {
+-    return block[MARK] == 'T' && block[WHOSE] == (0x10 | id) && block[LENGTH] <= RECORD_ROOM && block[OBJECTS] == games[id].total &&
+-           checksums(block) == (u32)(block[SUM] << 16 | block[CRC] << 8 | block[CRC + 1]);
++    return id < sizeof games / sizeof games[0] &&
++           block[MARK] == 'T' && block[WHOSE] == (0x10 | id) && block[LENGTH] <= RECORD_ROOM && block[OBJECTS] == games[id].total &&
++           checksums(block) == (u32)(block[SUM] << 16 | block[CRC] << 8 | block[CRC + 1]) &&
++           payload_valid(id, block + HEADER, block[LENGTH]);
+ }
+ 
+ /* Finds the newest valid block of a game and copies it to buffer.  Returns its number or -1.
+@@ -357,8 +402,13 @@ static int find_save(u32 id, u8 *buffer, int *state, int *spare)
+         if (unused && i != best)
+             *spare = i;
+     }
+-    if (best >= 0)
++    if (best >= 0) {
+         save_copy(buffer, SAVE(BLOCK(best)), BLOCK_SIZE);
++        if (!is_valid(buffer, id)) {
++            best = -1;
++            damaged = 1;
++        }
++    }
+     *state = best >= 0 ? SAVE_OK : damaged ? SAVE_DAMAGED : NO_SAVE;
+     return best;
+ }
+@@ -373,13 +423,15 @@ static void save_byte(u32 offset, u32 value)
+ /* Saves the running game.  buffer: 256 bytes of work space.  Returns 1 when the new save has been read back and is good. */
+ static int store_game(u32 id, u8 *buffer)
+ {
++    if (id >= sizeof games / sizeof games[0])
++        return 0;
+     int state, spare, old = find_save(id, buffer, &state, &spare);
+     u32 age = old >= 0 ? buffer[AGE] + 1 : 1, length, i, at;
+ 
+     if (spare < 0)
+         return 0;
+     length = encode_game(id, buffer + HEADER);
+-    if (!length)
++    if (!length || !payload_valid(id, buffer + HEADER, length))
+         return 0;
+     for (i = HEADER + length; i < BLOCK_SIZE; i++)
+         buffer[i] = 0;
+@@ -395,15 +447,30 @@ static int store_game(u32 id, u8 *buffer)
+ 
+     at = BLOCK(spare);
+     save_byte(at, 0);
++    u8 mark;
++    save_copy(&mark, SAVE(at), 1);
++    if (mark != 0)
++        return 0;
+     save_copy(SAVE(at + 1), buffer + 1, BLOCK_SIZE - 1);
+     save_copy(buffer, SAVE(at), BLOCK_SIZE);              /* read back and check before it counts */
++    if (buffer[MARK] != 0 || buffer[AGE] != (u8)age || buffer[LENGTH] != length ||
++        (u32)(buffer[SUM] << 16 | buffer[CRC] << 8 | buffer[CRC + 1]) != i)
++        return 0;
+     buffer[MARK] = 'T';
+     if (!is_valid(buffer, id))
+         return 0;
+     save_byte(at, 'T');
++    /* The media, not the RAM copy, must contain a valid committed record.
++     * Do not retire the previous record until that is proven. */
++    save_copy(buffer, SAVE(at), BLOCK_SIZE);
++    if (buffer[AGE] != (u8)age || buffer[LENGTH] != length ||
++        (u32)(buffer[SUM] << 16 | buffer[CRC] << 8 | buffer[CRC + 1]) != i || !is_valid(buffer, id))
++        return 0;
++    if (find_save(id, buffer, &state, &spare) != (int)((at - BLOCK(0)) / BLOCK_SIZE) || buffer[AGE] != (u8)age)
++        return 0;
+     if (old >= 0)
+         save_byte(BLOCK(old), 0);
+-    return find_save(id, buffer, &state, &spare) >= 0 && buffer[AGE] == (u8)age;
++    return 1;
+ }
+ 
+ /* Every block of this game, the damaged ones too. */
+diff --git a/source/ingame/gaiden_plus.c b/source/ingame/gaiden_plus.c
+index 65cb03f..04cea59 100644
+--- a/source/ingame/gaiden_plus.c
++++ b/source/ingame/gaiden_plus.c
+@@ -18,6 +18,8 @@ static int save8(int slot, u32 address)
+ /* The first byte is the sum of the others.  After it stands the game's own mark, which is also in its program. */
+ int gaiden_is_used(int slot)
+ {
++    if (slot < 0 || slot >= SAVES)
++        return 0;
+     int sum = 0, level = save8(slot, GAIDEN_RECORD(0) + G_LEVEL), who = save8(slot, GAIDEN_RECORD(0) + G_WHO);
+ 
+     for (int i = 0; i < 11; i++)
+@@ -25,13 +27,27 @@ int gaiden_is_used(int slot)
+             return 0;
+     for (int i = 1; i < SAVE_LENGTH; i++)
+         sum += save8(slot, SAVE_START + i);
+-    return (sum & 255) == save8(slot, SAVE_START) && who >= 1 && who <= GAIDEN_HEROES && level >= 1 &&
+-           level <= GAIDEN_HIGHEST_LEVEL;
++    if ((sum & 255) != save8(slot, SAVE_START) || who < 1 || who > GAIDEN_HEROES ||
++        level < 1 || level > GAIDEN_HIGHEST_LEVEL)
++        return 0;
++    /* NG+ visits every occupied record, not just the lead character. */
++    unsigned seen = 0;
++    for (int place = 0; place < GAIDEN_PARTY; place++) {
++        int member = save8(slot, GAIDEN_RECORD(place) + G_WHO);
++        int member_level = save8(slot, GAIDEN_RECORD(place) + G_LEVEL);
++        if (!member)
++            continue;
++        if (member > GAIDEN_HEROES || member_level < 1 || member_level > GAIDEN_HIGHEST_LEVEL ||
++            (seen & (1u << member)))
++            return 0;
++        seen |= 1u << member;
++    }
++    return 1;
+ }
+ 
+ int gaiden_saved_level(int slot)
+ {
+-    return save8(slot, GAIDEN_RECORD(0) + G_LEVEL);
++    return slot >= 0 && slot < SAVES ? save8(slot, GAIDEN_RECORD(0) + G_LEVEL) : 0;
+ }
+ 
+ /* ---- our record: what the heroes bring along ---- */
+@@ -58,7 +74,7 @@ static int hero_field(int who, int field)
+ 
+ static int record_check(void)
+ {
+-    int sum = 0x5A;
++    u32 sum = 0x5A;
+ 
+     for (int i = 0; i < R_CHECK; i++)
+         sum = sum * 31 + RECORD(i);
+@@ -87,7 +103,7 @@ static u32 sum_of_save(int slot)
+ static int copy_is_valid(int slot)
+ {
+     u32 sum_of_game = sum_of_save(slot);
+-    int sum = 0x5A;
++    u32 sum = 0x5A;
+ 
+     for (int i = 0; i < 4; i++)
+         if (COPY(slot, COPY_SUM + i) != (sum_of_game >> 8 * i & 255))
+@@ -158,7 +174,7 @@ int gaiden_is_ordinary(int thing)
+ 
+ static int can_be_kept(int thing)
+ {
+-    return gaiden_price(thing) && gaiden_is_ordinary(thing);
++    return thing >= FIRST_THING && thing < END_OF_THINGS && gaiden_price(thing) && gaiden_is_ordinary(thing);
+ }
+ 
+ /* The three legendary things have no price; the one before each of them is the best that shops sell. */
+@@ -171,13 +187,18 @@ static int instead_of(int thing)
+ 
+ int gaiden_needed(int who, int level)
+ {
++    if (who < 1 || who > GAIDEN_HEROES || level < 1 || level > GAIDEN_HIGHEST_LEVEL)
++        return 0;
+     return gaiden_rom16(2, gaiden_rom16(2, 0x4680 + 2 * (who - 1)) + 2 * (level - 1));
+ }
+ 
+ /* the game's routine 2:66DA */
+ void gaiden_set_statistics(u32 record)
+ {
+-    u32 row = gaiden_rom16(2, 0x47C0 + 2 * (Z8(record + G_WHO) - 1)) + 6u * Z8(record + G_LEVEL);
++    int who = Z8(record + G_WHO), level = Z8(record + G_LEVEL);
++    if (who < 1 || who > GAIDEN_HEROES || level < 1 || level > GAIDEN_HIGHEST_LEVEL)
++        return;
++    u32 row = gaiden_rom16(2, 0x47C0 + 2 * (who - 1)) + 6u * level;
+ 
+     Z8(record + G_MAX_HP) = Z8(record + G_HP) = GAIDEN_ROM(2, row);
+     Z8(record + G_STATISTICS + 0) = GAIDEN_ROM(2, row + 1);
+@@ -192,9 +213,11 @@ void gaiden_set_statistics(u32 record)
+ /* A hero gets what our record says, unless the story has made him stronger already. */
+ static void give_to_hero(u32 record, int who)
+ {
++    if (who < 1 || who > GAIDEN_HEROES)
++        return;
+     int level = RECORD(hero_field(who, H_LEVEL));
+ 
+-    if (level < Z8(record + G_LEVEL) || level > GAIDEN_HIGHEST_LEVEL)
++    if (level < 1 || level < Z8(record + G_LEVEL) || level > GAIDEN_HIGHEST_LEVEL)
+         return;
+     Z8(record + G_LEVEL) = level;
+     Z8(record + G_EXPERIENCE) = RECORD(hero_field(who, H_EXPERIENCE));
+@@ -202,7 +225,7 @@ static void give_to_hero(u32 record, int who)
+     for (int i = 0; i < 3; i++) {
+         int thing = RECORD(hero_field(who, H_WORN + i));
+         if (thing != OWN_THING)
+-            Z8(record + G_WORN + i) = thing;
++            Z8(record + G_WORN + i) = can_be_kept(thing) ? thing : 0;
+     }
+     for (int i = 0; i < 3; i++)
+         Z8(record + G_TECHNIQUES + i) |= RECORD(hero_field(who, H_TECHNIQUES + i));
+@@ -224,7 +247,8 @@ static void note_hero(int slot, int who, int highest_level, int has_old_record)
+             RECORD(hero_field(who, H_WORN + i)) = thing && can_be_kept(thing) ? thing : 0;
+             RECORD(hero_field(who, H_TECHNIQUES + i)) = save8(slot, record + G_TECHNIQUES + i);
+         }
+-    } else if (has_old_record && COPY(slot, hero_field(who, H_LEVEL)) >= highest_level) {
++    } else if (has_old_record && COPY(slot, hero_field(who, H_LEVEL)) >= highest_level &&
++               COPY(slot, hero_field(who, H_LEVEL)) <= GAIDEN_HIGHEST_LEVEL) {
+         for (int i = 0; i < H_LENGTH; i++)
+             RECORD(hero_field(who, i)) = COPY(slot, hero_field(who, i));
+     } else {                                              /* as strong as the strongest, with his own things */
+@@ -241,6 +265,8 @@ static void note_hero(int slot, int who, int highest_level, int has_old_record)
+ 
+ void gaiden_take_over(int slot)
+ {
++    if (!gaiden_is_used(slot))
++        return;
+     int has_old_record = copy_is_valid(slot), highest_level = 1;
+ 
+     for (int place = 0; place < GAIDEN_PARTY; place++) {
+diff --git a/source/ingame/options.c b/source/ingame/options.c
+index e6ef703..e89860e 100644
+--- a/source/ingame/options.c
++++ b/source/ingame/options.c
+@@ -36,8 +36,41 @@ static int check_sum(const struct RecordPlace *place, const u8 *record)
+     return sum;
+ }
+ 
++/* Integrity checks alone cannot establish the domain of a setting. Keep
++ * valid fields, and replace an out-of-range field with its normal default. */
++static void sanitize_options(int game, u8 *record)
++{
++    if (game == 4) {
++        if (record[OPT4_BUG_FIXES] > 1) record[OPT4_BUG_FIXES] = 0;
++        if (record[OPT4_EXPERIENCE] > 3) record[OPT4_EXPERIENCE] = 0;
++        if (record[OPT4_MESETA] > 3) record[OPT4_MESETA] = 0;
++        if (record[OPT4_ENEMIES] > 3) record[OPT4_ENEMIES] = 1;
++        if (record[OPT4_CUT_CONTENT] > 1) record[OPT4_CUT_CONTENT] = 0;
++        if (record[OPT4_NAMES] > 1) record[OPT4_NAMES] = 0;
++        if (record[OPT4_MAP_WARP] > 1) record[OPT4_MAP_WARP] = 0;
++    } else {
++        if (record[OPT_EXPERIENCE] > 3) record[OPT_EXPERIENCE] = 0;
++        if (record[OPT_MESETA] > 3) record[OPT_MESETA] = 0;
++        if (record[OPT_ENEMIES] > 3) record[OPT_ENEMIES] = 0;
++        if (record[OPT_CUT_CONTENT] > 1) record[OPT_CUT_CONTENT] = 0;
++        if (record[OPT_BUG_FIXES] > 1) record[OPT_BUG_FIXES] = 0;
++        if (game == 3) {
++            if (record[OPT3_MAP_WARP] > 1) record[OPT3_MAP_WARP] = 0;
++            if (record[OPT3_SNOW_GEM] > 1) record[OPT3_SNOW_GEM] = 0;
++            if (record[OPT3_TUNNELS] > 1) record[OPT3_TUNNELS] = 0;
++        }
++        int names = game == 2 ? OPT2_NAMES : OPT3_NAMES;
++        if (record[names] > 1) record[names] = 0;
++    }
++}
++
+ void opt_load(int game, u8 *record)
+ {
++    /* The portable runtime compares the full fixed-size buffer. */
++    for (int i = 0; i < OPTION_RECORD_MAX; i++)
++        record[i] = 0;
++    if (game < 2 || game > 4)
++        return;
+     const struct RecordPlace *place = &places[game - 2];
+     int check = HEAD + place->values, names = check + 1;
+ 
+@@ -58,11 +91,15 @@ void opt_load(int game, u8 *record)
+     }
+     if (names_are_behind(place) && ((record[names] ^ NAMES_CHECK) != record[names + 1] || record[names] > 1))
+         record[names] = 0;
++    sanitize_options(game, record);
+ }
+ 
+ /* The first letter is written last: if the power fails in between, no valid record is left. */
+ void opt_save(int game, u8 *record)
+ {
++    if (game < 2 || game > 4)
++        return;
++    sanitize_options(game, record);
+     const struct RecordPlace *place = &places[game - 2];
+     int check = HEAD + place->values, names = check + 1;
+ 
+diff --git a/source/ingame/plus_ui.c b/source/ingame/plus_ui.c
+index 503d277..959ba73 100644
+--- a/source/ingame/plus_ui.c
++++ b/source/ingame/plus_ui.c
+@@ -6,6 +6,8 @@ enum { MOST_SAVES = 2 };
+ 
+ int plus_choose_save(const struct SaveLine *saves, int count)
+ {
++    if (!saves || count < 1 || count > MOST_SAVES)
++        return -1;
+     char lines[MOST_SAVES][28];
+     const char *names[MOST_SAVES];
+ 
+@@ -20,7 +22,7 @@ int plus_choose_save(const struct SaveLine *saves, int count)
+     ui_restore(0, 0, 31, 21);
+     ui_help(UI_HELP("Its levels, things and"), UI_HELP("Meseta carry over."));
+     int chosen = ui_list(1, 2, 28, names, count, 0);
+-    return chosen < 0 ? -1 : saves[chosen].slot;
++    return chosen < 0 || chosen >= count ? -1 : saves[chosen].slot;
+ }
+ 
+ void plus_offer(int game, int (*take_over)(void))
+diff --git a/source/ingame/ps1_plus.c b/source/ingame/ps1_plus.c
+index 92a2e07..0b8cb15 100644
+--- a/source/ingame/ps1_plus.c
++++ b/source/ingame/ps1_plus.c
+@@ -18,14 +18,17 @@ static int save8(int slot, u32 address)
+ 
+ int ps1_saved_level(int slot)
+ {
+-    return save8(slot, PS1_RECORD(0) + S_LEVEL);
++    return slot >= PS1_FIRST_SAVE && slot <= PS1_LAST_SAVE ? save8(slot, PS1_RECORD(0) + S_LEVEL) : 0;
+ }
+ 
+ int ps1_is_used(int slot)
+ {
++    if (slot < PS1_FIRST_SAVE || slot > PS1_LAST_SAVE)
++        return 0;
+     int is_marked = SAVE8(0x4200 + slot) == 1, level = ps1_saved_level(slot);
+ 
+-    return is_marked && level >= 1 && level <= PS1_HIGHEST_LEVEL && save8(slot, PS1_RECORD(0) + S_MAX_HP);
++    return is_marked && level >= 1 && level <= PS1_HIGHEST_LEVEL && save8(slot, PS1_RECORD(0) + S_MAX_HP) &&
++           save8(slot, 0xC4F0) < PS1_PEOPLE && save8(slot, 0xC4E2) <= PS1_BAG_PLACES;
+ }
+ 
+ /* ---- levels ---- */
+@@ -46,7 +49,13 @@ static int value_of_worn(u32 record, int place)
+ /* the game's own routine 1940h */
+ void ps1_set_statistics(int who)
+ {
+-    u32 record = PS1_RECORD(who), row = level_row(who, Z8(record + S_LEVEL));
++    if (who < 0 || who >= PS1_PEOPLE)
++        return;
++    u32 record = PS1_RECORD(who);
++    int level = Z8(record + S_LEVEL);
++    if (level < 1 || level > PS1_HIGHEST_LEVEL)
++        return;
++    u32 row = level_row(who, level);
+ 
+     Z8(record + S_STATE) = 0;
+     Z8(record + S_MAX_HP) = PS1_ROM(3, row);
+@@ -67,6 +76,8 @@ void ps1_fill_up(int who)
+ 
+ void ps1_set_experience(int who, int level)
+ {
++    if (who < 0 || who >= PS1_PEOPLE || level < 1 || level > PS1_HIGHEST_LEVEL)
++        return;
+     u32 record = PS1_RECORD(who), row = level_row(who, level);
+ 
+     Z8(record + S_EXPERIENCE) = PS1_ROM(3, row + 4);
+@@ -85,6 +96,8 @@ static int can_be_kept(int thing)
+ 
+ void ps1_bring_along(int who)
+ {
++    if (who < 0 || who >= PS1_PEOPLE)
++        return;
+     u32 brought = BROUGHT(who), record = PS1_RECORD(who);
+     int level = Z8(brought);
+ 
+@@ -93,8 +106,11 @@ void ps1_bring_along(int who)
+     Z8(record + S_LEVEL) = level;
+     Z8(record + S_EXPERIENCE) = Z8(brought + 1);
+     Z8(record + S_EXPERIENCE + 1) = Z8(brought + 2);
+-    for (int i = 0; i < 3; i++)
+-        Z8(record + S_WORN + i) = Z8(brought + 3 + i);
++    for (int i = 0; i < 3; i++) {
++        int thing = Z8(brought + 3 + i);
++        /* Latent NG+ data can come from an earlier save, not just note_person(). */
++        Z8(record + S_WORN + i) = can_be_kept(thing) ? thing : 0;
++    }
+ }
+ 
+ static void note_person(int slot, int who)
+@@ -121,6 +137,8 @@ static void note_person(int slot, int who)
+ 
+ void ps1_take_over(int slot)
+ {
++    if (!ps1_is_used(slot))
++        return;
+     int count = save8(slot, 0xC4E2), kept = 0;
+ 
+     Z8(PLUS_CYCLE) = save8(slot, PLUS_MARK) == 'N' ? save8(slot, PLUS_CYCLE) + 1 : 1;
+diff --git a/source/ingame/ps2_nei.c b/source/ingame/ps2_nei.c
+index 26ffa3a..41d204b 100644
+--- a/source/ingame/ps2_nei.c
++++ b/source/ingame/ps2_nei.c
+@@ -303,13 +303,16 @@ static void join_party(void)
+ void nei_revive(void)
+ {
+     u32 nei = PERSON(NEI);
++    int already_migrated = has_new_things();
+ 
+     G16(nei + P_STATUS) = 0;
+     G16(nei + P_HP) = G16(nei + P_MAX_HP);
+     G16(nei + P_TP) = G16(nei + P_MAX_TP);
+     ROUTE(ROUTE_STATE) = NEI_ALIVE;
+     ROUTE(ROUTE_FLAGS) |= FLAG_NEW_THINGS;
+-    replace_old_things();
++    /* The item IDs are already in their new meaning on later NG+ cycles. */
++    if (!already_migrated)
++        replace_old_things();
+     write_tables();
+     join_party();
+ }
+diff --git a/source/ingame/ps2_nei_tools.c b/source/ingame/ps2_nei_tools.c
+index 0904f23..22cc1a0 100644
+--- a/source/ingame/ps2_nei_tools.c
++++ b/source/ingame/ps2_nei_tools.c
+@@ -29,7 +29,7 @@ static const struct UiRow tools[TOOLS] = {
+     [TOOL_WAKE_NOW] = { "NEI WAKES NOW", UI_HELP("Run the Paseo lab scene"), UI_HELP("after lab preparation.") },
+     [TOOL_NEW_THINGS] = { "NEW THINGS TO THE BAG", UI_HELP("Gives Nei her five new"), UI_HELP("things.") },
+     [TOOL_SCENES] = { "WATCH THE SCENES", UI_HELP("Shows the talks, the scenes"), UI_HELP("and the ending page.") },
+-    [TOOL_START_ANEW] = { "START ANEW", UI_HELP("Forgets everything about"), UI_HELP("this way in this game.") },
++    [TOOL_START_ANEW] = { "RESET POINTS", UI_HELP("Before Climatrol only."), UI_HELP("Keeps items and NG+ data.") },
+ };
+ 
+ /* Shows one of the scenes.  Returns 1 if the place has to be loaded again afterwards. */
+@@ -67,6 +67,22 @@ static int watch_scene(void)
+     return 0;
+ }
+ 
++/* Debug point controls cannot rewind the story or remap owned items. */
++static int can_reset_points(void)
++{
++    return ROUTE(ROUTE_STATE) == NEI_BEFORE && !CLIMATROL_OVER &&
++           !(ROUTE(ROUTE_FLAGS) & FLAG_CLIMATROL_POINT);
++}
++
++static int reset_points(void)
++{
++    if (!can_reset_points())
++        return 0;
++    ROUTE(ROUTE_TALKS) = ROUTE(ROUTE_TALKS + 1) = ROUTE(ROUTE_TALKS + 2) = 0;
++    ROUTE(ROUTE_FLAGS) &= ~FLAG_OPEN;
++    return 1;
++}
++
+ static void go_before_neifirst(void)
+ {
+     CLIMATROL_OVER = 0;
+@@ -145,12 +161,20 @@ int nei_debug(void)
+             ui_say("START now has TALK.", 0);
+             break;
+         case TOOL_ALL_TALKS:
++            if (!can_reset_points()) {
++                ui_say("Use a pre-Climatrol save.", 0);
++                break;
++            }
+             ROUTE(ROUTE_FLAGS) |= FLAG_OPEN;
+             ROUTE(ROUTE_TALKS) = ROUTE(ROUTE_TALKS + 1) = 0xFF;
+             ROUTE(ROUTE_TALKS + 2) = 0x07;
+             ui_say(nei_talks() == TALKS ? "19 qualifying points." : "Point setup failed.", "Answer No to Neifirst.");
+             break;
+         case TOOL_CLIMATROL:
++            if (!can_reset_points()) {
++                ui_say("Use a pre-Climatrol save.", 0);
++                break;
++            }
+             go_before_neifirst();
+             return 1;
+         case TOOL_IN_LABS:
+@@ -214,11 +238,10 @@ int nei_debug(void)
+                 return 1;
+             break;
+         case TOOL_START_ANEW:
+-            for (int i = 0; i < ROUTE_SIZE; i++)
+-                ROUTE(i) = 0;
+-            CLIMATROL_OVER = 0;
+-            write_tables();
+-            ui_say("Nothing has happened yet.", 0);
++            if (reset_points())
++                ui_say("Points reset.", "Items and NG+ data kept.");
++            else
++                ui_say("Use a pre-Climatrol save.", 0);
+             break;
+         }
+     }
+diff --git a/source/ingame/ps2_plus.c b/source/ingame/ps2_plus.c
+index 5f1719d..4412857 100644
+--- a/source/ingame/ps2_plus.c
++++ b/source/ingame/ps2_plus.c
+@@ -45,6 +45,17 @@ static int is_used(int slot)
+     return level >= 1 && level <= HIGHEST_LEVEL && save16(slot, 0xC684) == level;
+ }
+ 
++/* The slot sum covers the serialized bytes before the stored checksum.
++ * Do this at selection time, not in the per-frame availability probe. */
++static int save_checksum_ok(int slot)
++{
++    u32 base = 0x800 + 0x400 * slot;
++    u16 sum = 0;
++    for (u32 i = 0; i < 0x39E; i++)
++        sum += SAVE8(base + (i ^ 7));
++    return sum == ((u16)SAVE8(base + (0x39E ^ 7)) << 8 | SAVE8(base + (0x39F ^ 7)));
++}
++
+ /* ---- what stays behind ---- */
+ 
+ enum { ANYBODY = 0xFF, BAGGAGE_ROOM = PEOPLE };
+@@ -155,15 +166,23 @@ int ps2_plus(void)
+     int count = 0;
+ 
+     for (int slot = 0; slot < 2; slot++) {
+-        if (!is_used(slot))
++        if (!is_used(slot) || !save_checksum_ok(slot))
+             continue;
+         saves[count].slot = slot;
+         saves[count].level = save16(slot, PERSON(HERO) + P_LEVEL);
+         saves[count++].meseta = save32(slot, 0xC620);
+     }
++    if (!count) {
++        ui_say("No valid save.", 0);
++        return 0;
++    }
+     int slot = plus_choose_save(saves, count);
+     if (slot < 0)
+         return 0;
++    if (slot >= 2 || !is_used(slot) || !save_checksum_ok(slot)) {
++        ui_say("Save damaged.", 0);
++        return 0;
++    }
+     take_over(slot);
+     ui_restore(0, 0, 31, 21);
+     ui_say(UI_HELP("19 points before Climatrol."), UI_HELP("START: TALK with Nei."));
+diff --git a/source/ingame/ps3_plus.c b/source/ingame/ps3_plus.c
+index b8496b9..12fbcec 100644
+--- a/source/ingame/ps3_plus.c
++++ b/source/ingame/ps3_plus.c
+@@ -59,6 +59,22 @@ static int is_used(int slot)
+     return saved_level(slot, HERO3) >= 1 && saved_level(slot, HERO3) <= 99 && save16(slot, SAVE_PARTY_LAST) < PEOPLE3;
+ }
+ 
++/* Same checksum byte order as the portable cartridge converter. */
++static int save_checksum_ok(int slot)
++{
++    u16 sum = 0;
++    u8 mixed = 0;
++    if (save8(slot, 1))
++        return 0;
++    for (int i = 0x14; i < 0x7FF; i++) {
++        u8 byte = save8(slot, i);
++        sum += byte;
++        mixed ^= byte;
++    }
++    return save8(slot, 0x10) == (sum & 255) && save8(slot, 0x11) == (sum >> 8) &&
++           save8(slot, 0x12) == mixed && !save8(slot, 0x13);
++}
++
+ /* ---- taking over ---- */
+ 
+ /* Things of the story and the legendary weapons cannot be bought; they stay behind. */
+@@ -165,15 +181,23 @@ int ps3_plus(void)
+     int count = 0;
+ 
+     for (int slot = 0; slot < 2; slot++) {
+-        if (!is_used(slot))
++        if (!is_used(slot) || !save_checksum_ok(slot))
+             continue;
+         saves[count].slot = slot;
+         saves[count].level = saved_level(slot, HERO3);
+         saves[count++].meseta = save32(slot, SAVE_MESETA);
+     }
++    if (!count) {
++        ui_say("No valid save.", 0);
++        return 0;
++    }
+     int slot = plus_choose_save(saves, count);
+     if (slot < 0)
+         return 0;
++    if (slot >= 2 || !is_used(slot) || !save_checksum_ok(slot)) {
++        ui_say("Save damaged.", 0);
++        return 0;
++    }
+     take_over(slot);
+     ui_restore(0, 0, 31, 21);
+     ui_say(UI_HELP("Your party is ready."), UI_HELP("Enjoy New Game Plus!"));
+diff --git a/source/ingame/ps4_menu.c b/source/ingame/ps4_menu.c
+index 4f3e390..2787398 100644
+--- a/source/ingame/ps4_menu.c
++++ b/source/ingame/ps4_menu.c
+@@ -29,9 +29,17 @@ static int new_game_plus(void)
+         slots[count++] = slot;
+     }
+ 
++    if (!count) {
++        ps4_say("No valid save.", 0);
++        return 0;
++    }
+     int choice = ps4_list("WHICH SAVE?", rows, count, 0);
+-    if (choice < 0)
++    if (choice < 0 || choice >= count)
+         return 0;
++    if (!ps4_is_used(slots[choice])) {
++        ps4_say("Save damaged.", 0);
++        return 0;
++    }
+     ps4_take_over(slots[choice]);
+     ps4_say(HELP("Your party is ready."), HELP("Enjoy New Game Plus!"));
+     return 1;
+diff --git a/source/ingame/ps4_plus.c b/source/ingame/ps4_plus.c
+index 9b07199..b2e8455 100644
+--- a/source/ingame/ps4_plus.c
++++ b/source/ingame/ps4_plus.c
+@@ -21,16 +21,20 @@ static int save16(int slot, u32 address)
+ 
+ int ps4_saved_level(int slot)
+ {
+-    return save16(slot, P4_RECORD(0) + F_LEVEL);
++    return slot >= 0 && slot < P4_SAVES ? save16(slot, P4_RECORD(0) + F_LEVEL) : 0;
+ }
+ 
+ u32 ps4_saved_meseta(int slot)
+ {
++    if (slot < 0 || slot >= P4_SAVES)
++        return 0;
+     return (u32)save16(slot, P4_MESETA) << 16 | save16(slot, P4_MESETA + 2);
+ }
+ 
+ int ps4_is_used(int slot)
+ {
++    if (slot < 0 || slot >= P4_SAVES)
++        return 0;
+     static const char name[] = "PHANTASY STAR 4";
+     u32 sum = 0, noted = SAVE8(SAVE_SUMS + 2 * slot) << 8 | SAVE8(SAVE_SUMS + 1 + 2 * slot);
+     int level = ps4_saved_level(slot);
+@@ -81,7 +85,7 @@ static void add_up(u32 record)
+ 
+     for (int place = 0; place < P4_WORN_PLACES; place++) {
+         int thing = P4RAM(record + F_WORN + place);
+-        if (!thing)
++        if (!thing || thing > P4_LAST_THING)
+             continue;
+         strength += added_by(thing, THING_STRENGTH);
+         mental += added_by(thing, THING_MENTAL);
+@@ -109,7 +113,7 @@ static void set_elements(u32 record)
+ 
+     for (int place = 0; place < P4_WORN_PLACES; place++) {
+         int thing = P4RAM(record + F_WORN + place);
+-        if (!thing)
++        if (!thing || thing > P4_LAST_THING)
+             continue;
+         int element = P4ROM(P4_THING(thing) + THING_ELEMENT), is_hand = place < 2;
+         if (is_hand && P4ROM(P4_THING(thing) + THING_KIND) != P4_KIND_SHIELD)
+@@ -132,6 +136,9 @@ void ps4_finish_person(u32 record)
+ 
+ void ps4_wear_things(u32 record)
+ {
++    for (int place = 0; place < P4_WORN_PLACES; place++)
++        if (P4RAM(record + F_WORN + place) > P4_LAST_THING)
++            P4RAM(record + F_WORN + place) = 0;
+     add_up(record);
+     set_elements(record);
+ }
+@@ -154,6 +161,8 @@ static void take_over_person(int slot, int who)
+ 
+ void ps4_take_over(int slot)
+ {
++    if (!ps4_is_used(slot))
++        return;
+     int was_plus = save8(slot, 0xF4E4 + P4_PLUS_MARK) == 'N', kept = 0;
+     u32 meseta = ps4_saved_meseta(slot);
+ 
+diff --git a/source/ingame/ps4_ui.c b/source/ingame/ps4_ui.c
+index 07047fb..b680482 100644
+--- a/source/ingame/ps4_ui.c
++++ b/source/ingame/ps4_ui.c
+@@ -154,6 +154,10 @@ static void draw_list(const char *title, const struct Ps4Row *rows, int count, i
+ 
+ int ps4_list(const char *title, const struct Ps4Row *rows, int count, int selected)
+ {
++    if (!rows || count <= 0)
++        return -1;
++    if (selected < 0 || selected >= count)
++        selected = 0;
+     int first = 0;
+     u8 held = 0;
+ 
+diff --git a/source/ingame/ui.c b/source/ingame/ui.c
+index a9eac51..ba4ac78 100644
+--- a/source/ingame/ui.c
++++ b/source/ingame/ui.c
+@@ -191,6 +191,8 @@ int ui_ask(const char *line1, const char *line2)
+ /* The rows are drawn already.  Moves the cursor until one is chosen; rows = the descriptions, or 0. */
+ static int choose_row(int column, int first_row, const struct UiRow *rows, int count, int selected)
+ {
++    if (selected < 0 || selected >= count)
++        selected = 0;
+     for (;;) {
+         for (int i = 0; i < count; i++)
+             ui_cursor(column, first_row + i, i == selected);
+@@ -215,6 +217,8 @@ static int choose_row(int column, int first_row, const struct UiRow *rows, int c
+ 
+ int ui_list(int column, int row, int width, const char *const *names, int count, int selected)
+ {
++    if (!names || count <= 0)
++        return -1;
+     ui_window(column, row, width, count + 2);
+     for (int i = 0; i < count; i++)
+         ui_text(column + 3, row + 1 + i, names[i]);
+@@ -223,6 +227,8 @@ int ui_list(int column, int row, int width, const char *const *names, int count,
+ 
+ int ui_menu(int column, int row, int width, const struct UiRow *rows, int count, int selected)
+ {
++    if (!rows || count <= 0)
++        return -1;
+     ui_window(column, row, width, count + 2);
+     for (int i = 0; i < count; i++)
+         ui_text(column + 3, row + 1 + i, rows[i].name);
+@@ -231,6 +237,8 @@ int ui_menu(int column, int row, int width, const struct UiRow *rows, int count,
+ 
+ int ui_pick(int column, int row, int width, int visible, int count, int selected, void (*write_line)(int, char *))
+ {
++    if (!write_line || count <= 0 || visible <= 0 || width < 5 || width > 36)
++        return -1;
+     char line[32];
+     int first = 0;
+ 
+diff --git a/source/portable/collection/adventures.c b/source/portable/collection/adventures.c
+index dec5f02..8e5549e 100644
+--- a/source/portable/collection/adventures.c
++++ b/source/portable/collection/adventures.c
+@@ -25,7 +25,7 @@ static void leave_out_sum_test(uint16_t *words)
+             words[i] = 0x601E;
+ }
+ 
+-enum { GBA_ROM = 0x08000000, PIECE = 0x1000 };
++enum { GBA_ROM = ADVENTURE_ROM_BASE, PIECE = ADVENTURE_PIECE_SIZE };
+ 
+ static void copy_piece(uint16_t *words, int number, const uint8_t *bytes)
+ {
+@@ -50,7 +50,7 @@ static uint32_t long_at(uint32_t gba_address)
+  * is a list of addresses of 64 pieces of 4 KB, because the eight games have much in common; bit 0 is a mark. */
+ void adventure_image(enum AdventureNumber number, uint16_t *words)
+ {
+-    enum { LIST = 0x08005414, ENTRY = 16 };
++    enum { LIST = ADVENTURE_ROM_BASE + ADVENTURE_DIR_OFFSET, ENTRY = ADVENTURE_DIR_ENTRY };
+     uint32_t pieces = long_at(LIST + ENTRY * number + 4);
+ 
+     for (int i = 0; i < ADVENTURE_SIZE / PIECE; i++)
+diff --git a/source/portable/collection/adventures.h b/source/portable/collection/adventures.h
+index 70294ca..9f7ebc3 100644
+--- a/source/portable/collection/adventures.h
++++ b/source/portable/collection/adventures.h
+@@ -11,7 +11,8 @@ struct Z80Program;
+ extern const struct M68kProgram *const adventure_programs[ADVENTURES];
+ extern const struct Z80Program adventure_driver_program;              /* the sound program, the same for all */
+ 
+-enum { ADVENTURE_SIZE = 0x40000 };            /* bytes */
++enum { ADVENTURE_SIZE = 0x40000, ADVENTURE_PIECE_SIZE = 0x1000,
++       ADVENTURE_ROM_BASE = 0x08000000, ADVENTURE_DIR_OFFSET = 0x5414, ADVENTURE_DIR_ENTRY = 16 };            /* bytes */
+ 
+ /* Puts a cartridge image together from the collection's ROM, as 16 bit words of this computer. */
+ void adventure_image(enum AdventureNumber number, uint16_t *words);
+diff --git a/source/portable/collection/cartridge_saves.c b/source/portable/collection/cartridge_saves.c
+index 821c1ac..efccdeb 100644
+--- a/source/portable/collection/cartridge_saves.c
++++ b/source/portable/collection/cartridge_saves.c
+@@ -160,14 +160,28 @@ void saves_from_cartridge(int game, const uint8_t *cartridge)
+     uint8_t save[LARGEST];
+ 
+     if (game == PHANTASY_STAR_2)
+-        for (int i = 0; i < SAVES_2; i++)
+-            copy_turned(place_2(i), cartridge + i * SIZE_2, SIZE_2);
++        for (int i = 0; i < SAVES_2; i++) {
++            const uint8_t *primary = cartridge + i * SIZE_2;
++            const uint8_t *backup = primary + SECOND_COPIES;
++            /* Primary wins when both validate (including deliberate empty slots). */
++            const uint8_t *chosen = is_right_2(primary) ? primary : is_right_2(backup) ? backup : NULL;
++            if (chosen)
++                copy_turned(place_2(i), chosen, SIZE_2);
++            else
++                memset(place_2(i), 0, SIZE_2);
++        }
+     if (game == PHANTASY_STAR_3)
+         for (int i = 0; i < SAVES_3; i++) {
+-            memcpy(save, cartridge + i * SIZE_3, SIZE_3);
+-            if (is_right_3(save))
++            const uint8_t *primary = cartridge + i * SIZE_3;
++            const uint8_t *backup = primary + SECOND_COPIES;
++            const uint8_t *chosen = is_right_3(primary) ? primary : is_right_3(backup) ? backup : NULL;
++            if (chosen) {
++                memcpy(save, chosen, SIZE_3);
+                 change_addresses_3(save, ORIGINAL, GBA);
+-            copy_turned(save_memory + GBA_3 + i * SIZE_3, save, SIZE_3);
++                copy_turned(save_memory + GBA_3 + i * SIZE_3, save, SIZE_3);
++            } else {
++                memset(save_memory + GBA_3 + i * SIZE_3, 0, SIZE_3);
++            }
+         }
+     if (game == PHANTASY_STAR_4)
+         memcpy(save_memory + GBA_4, cartridge, GBA_4_SIZE);
+diff --git a/source/portable/collection/collection.c b/source/portable/collection/collection.c
+index 13fc817..cd4db3b 100644
+--- a/source/portable/collection/collection.c
++++ b/source/portable/collection/collection.c
+@@ -5,6 +5,7 @@
+ #include "game.h"
+ #include "gba_memory.h"
+ #include "build_kind.h"
++#include "adventures.h"
+ 
+ const uint8_t *collection_rom;
+ uint8_t save_memory[SAVE_SIZE];
+@@ -21,6 +22,31 @@ static struct {
+ static uint32_t last_picture[LARGEST_PICTURE];
+ static struct Frame last_frame;
+ 
++/* Reject out-of-range table addresses before the desktop loader opens any
++ * save files or derives host pointers. This is a structural check, not a
++ * cryptographic identity check of the collection. */
++static uint32_t little32(const uint8_t *p)
++{
++    return (uint32_t)p[0] | (uint32_t)p[1] << 8 | (uint32_t)p[2] << 16 | (uint32_t)p[3] << 24;
++}
++
++int collection_rom_layout_ok(const uint8_t *rom, size_t size)
++{
++    if (!rom || size != COLLECTION_SIZE)
++        return 0;
++    for (unsigned game = 0; game < ADVENTURES; game++) {
++        uint32_t table = little32(rom + ADVENTURE_DIR_OFFSET + ADVENTURE_DIR_ENTRY * game + 4) - ADVENTURE_ROM_BASE;
++        if (table > size - 4 * (ADVENTURE_SIZE / ADVENTURE_PIECE_SIZE))
++            return 0;
++        for (unsigned piece = 0; piece < ADVENTURE_SIZE / ADVENTURE_PIECE_SIZE; piece++) {
++            uint32_t address = (little32(rom + table + 4 * piece) & ~1u) - ADVENTURE_ROM_BASE;
++            if (address > size - ADVENTURE_PIECE_SIZE)
++                return 0;
++        }
++    }
++    return 1;
++}
++
+ void collection_start(const uint8_t *rom)
+ {
+     collection_rom = rom;
+@@ -156,19 +182,28 @@ size_t collection_state_size(void)
+     return most;
+ }
+ 
+-int collection_store_state(uint8_t *state)
++int collection_store_state_checked(uint8_t *state, size_t size)
+ {
++    size_t maximum = collection_state_size();
++    if (!state || size < maximum || !running || !visit_all(count, running) ||
++        position > maximum || position > UINT32_MAX)
++        return 0;
++    size_t used = position;
+     state_to_write = state;
+-    if (!running || !visit_all(store, running))
++    if (!visit_all(store, running) || position != used)
+         return 0;
+-    struct StateHead head = { STATE_VERSION, running - games, position };
++    /* The frontend advertises the largest state, even for smaller games. */
++    memset(state + used, 0, maximum - used);
++    struct StateHead head = { STATE_VERSION, running - games, used };
+     memcpy(state, &head, sizeof head);
+     return 1;
+ }
+ 
+-int collection_restore_state(const uint8_t *state)
++int collection_restore_state_checked(const uint8_t *state, size_t size)
+ {
+     struct StateHead head;
++    if (!state || size < sizeof head)
++        return 0;
+     uint32_t number_of_games = 0;
+ 
+     while (games[number_of_games].title)
+@@ -177,14 +212,31 @@ int collection_restore_state(const uint8_t *state)
+     if (head.version != STATE_VERSION || head.game >= number_of_games || !games[head.game].start)
+         return 0;
+     visit_all(count, &games[head.game]);
+-    if (head.size != position)
++    if (head.size != position || head.size > size)
+         return 0;
++    coroutine_stop();
+     running = &games[head.game];
+     running->start(running->number);
+-    pause_window.is_open = 0;
++    /* The displayed frame and input latches belong to the discarded
++     * timeline (possibly another game). Do not open PAUSE until the
++     * restored machine has produced its own first picture. */
++    memset(&pause_window, 0, sizeof pause_window);
++    last_frame = (struct Frame){0};
+     state_to_read = state;
+     visit_all(restore, running);
+     if (running->state_restored)
+         running->state_restored();
+     return 1;
+ }
++
++/* The original API requires a collection_state_size()-byte caller buffer;
++ * length-aware frontends must use the checked variants instead. */
++int collection_store_state(uint8_t *state)
++{
++    return collection_store_state_checked(state, collection_state_size());
++}
++
++int collection_restore_state(const uint8_t *state)
++{
++    return collection_restore_state_checked(state, collection_state_size());
++}
+diff --git a/source/portable/collection/collection.h b/source/portable/collection/collection.h
+index 5410418..3e81980 100644
+--- a/source/portable/collection/collection.h
++++ b/source/portable/collection/collection.h
+@@ -28,6 +28,7 @@ struct Frame {
+ };
+ 
+ /* buttons: those of the GBA, see gba_memory.h.  rom: 32 MB, has to stay in memory.  save_memory: filled with FF if there is no save. */
++int collection_rom_layout_ok(const uint8_t *rom, size_t size);
+ void collection_start(const uint8_t *rom);
+ struct Frame collection_run_frame(unsigned buttons, uint32_t *picture, int16_t *sound);
+ 
+@@ -38,6 +39,10 @@ const char *collection_running_game(void);    /* its title; 0: the lists are sho
+ /* Everything that a running game knows, to go on from here later.  It fits only the same version of this program.  Both return 0
+  * if it is not possible: in the lists, while the save menu of a text adventure is open, or if the state is of another version. */
+ size_t collection_state_size(void);
++/* Checked entry points for external buffers. The legacy wrappers below require
++ * a caller-allocated buffer of collection_state_size() bytes. */
++int collection_store_state_checked(uint8_t *state, size_t size);
++int collection_restore_state_checked(const uint8_t *state, size_t size);
+ int collection_store_state(uint8_t *state);
+ int collection_restore_state(const uint8_t *state);
+ #endif
+diff --git a/source/portable/collection/eightbit.c b/source/portable/collection/eightbit.c
+index cf29498..b017825 100644
+--- a/source/portable/collection/eightbit.c
++++ b/source/portable/collection/eightbit.c
+@@ -246,7 +246,11 @@ int eightbit_visit_state(Visit *visit)
+ {
+     visit(&eightbit, offsetof(struct EightBitMachine, console.rom));       /* no addresses: they are different next time */
+     visit(eightbit.page, sizeof eightbit.page);
+-    visit(&chips, sizeof chips);
++    size_t at = offsetof(struct SmsSound, loudspeaker.out);
++    uint8_t unused[sizeof chips.loudspeaker.out] = {0};
++    visit(&chips, at);
++    visit(unused, sizeof unused);
++    visit((uint8_t *)&chips + at + sizeof unused, sizeof chips - at - sizeof unused);
+     visit(&z80, sizeof z80);
+     visit(&z80_left, sizeof z80_left);
+     return 1;
+@@ -254,5 +258,6 @@ int eightbit_visit_state(Visit *visit)
+ 
+ void eightbit_state_restored(void)
+ {
++    chips.loudspeaker.out = NULL;
+     map_memory();
+ }
+diff --git a/source/portable/front/libretro.c b/source/portable/front/libretro.c
+index 32ba076..c2ae6c4 100644
+--- a/source/portable/front/libretro.c
++++ b/source/portable/front/libretro.c
+@@ -8,7 +8,7 @@
+ #include <string.h>
+ #include "adventures.h"
+ #include "collection.h"
+-#include "eightbit.h"
++#include "../collection/eightbit.h"
+ #include "gba_memory.h"
+ #include "megadrive_games.h"
+ #include "../m68000/m68k.h"
+@@ -123,7 +123,8 @@ EXPORT bool retro_load_game(const struct retro_game_info *game)
+ {
+     int format = XRGB8888;
+ 
+-    if (!game || !game->data || game->size != COLLECTION_SIZE || !environment(SET_PIXEL_FORMAT, &format))
++    if (!game || !environment || !collection_rom_layout_ok(game->data, game->size) ||
++        !environment(SET_PIXEL_FORMAT, &format))
+         return false;
+     memcpy(rom, game->data, COLLECTION_SIZE);
+     memset(save_memory, 0xFF, SAVE_SIZE);     /* the program around us puts the save file here before the first frame */
+@@ -180,5 +181,5 @@ EXPORT void retro_run(void)
+ }
+ 
+ EXPORT size_t retro_serialize_size(void) { return collection_state_size(); }
+-EXPORT bool retro_serialize(void *data, size_t size) { return size >= collection_state_size() && collection_store_state(data); }
+-EXPORT bool retro_unserialize(const void *data, size_t size) { return size >= collection_state_size() && collection_restore_state(data); }
++EXPORT bool retro_serialize(void *data, size_t size) { return collection_store_state_checked(data, size); }
++EXPORT bool retro_unserialize(const void *data, size_t size) { return collection_restore_state_checked(data, size); }
+diff --git a/source/portable/front/main.c b/source/portable/front/main.c
+index 7adad60..5fcce5a 100644
+--- a/source/portable/front/main.c
++++ b/source/portable/front/main.c
+@@ -9,6 +9,7 @@
+  *
+  * The keys are at the top of window_sdl.c and window_windows.c.  Esc goes back to the lists, and there it ends the program. */
+ #include <stdio.h>
++#include <errno.h>
+ #include <stdlib.h>
+ #include <string.h>
+ #include "collection.h"
+@@ -18,10 +19,12 @@
+ static int read_file(const char *path, void *data, size_t size)
+ {
+     FILE *file = fopen(path, "rb");
+-    int complete = file && fread(data, 1, size, file) == size;
+-
+-    if (file)
+-        fclose(file);
++    if (!file)
++        return 0;
++    int complete = data && fread(data, 1, size, file) == size &&
++                   fgetc(file) == EOF && !ferror(file);
++    if (fclose(file) != 0)
++        complete = 0;
+     return complete;
+ }
+ 
+@@ -35,14 +38,34 @@ enum { SAVE_FILES = sizeof save_files / sizeof *save_files };
+ 
+ static uint8_t stored[SAVE_SIZE];             /* what is in the files */
+ 
+-static void read_saves(void)
++static int read_collection(const char *path, void *data)
++{
++    return read_file(path, data, COLLECTION_SIZE) && collection_rom_layout_ok(data, COLLECTION_SIZE);
++}
++
++static int read_saves(void)
+ {
+     for (int i = 0; i < SAVE_FILES; i++) {
+         struct SaveFile *file = &save_files[i];
+-        if (!read_file(file->path, stored + file->start, file->size))
++        FILE *fp = fopen(file->path, "rb");
++        if (!fp) {
++            /* Only absence is a new save. Never erase a save because an
++             * existing file could not be opened. */
++            if (errno != ENOENT)
++                return 0;
+             memset(stored + file->start, 0xFF, file->size);
++            continue;
++        }
++        int valid = fread(stored + file->start, 1, file->size, fp) == file->size;
++        if (valid)
++            valid = fgetc(fp) == EOF && !ferror(fp);
++        if (fclose(fp) != 0)
++            valid = 0;
++        if (!valid)
++            return 0;
+     }
+     memcpy(save_memory, stored, SAVE_SIZE);
++    return 1;
+ }
+ 
+ static int write_saves(void)
+@@ -66,7 +89,12 @@ static char *with_ending(const char *path, const char *ending)
+ {
+     const char *dot = strrchr(path, '.'), *folder = strpbrk(dot ? dot : "", "/\\");
+     size_t length = dot && !folder ? (size_t)(dot - path) : strlen(path);
+-    char *result = malloc(length + strlen(ending) + 1);
++    size_t suffix = strlen(ending);
++    if (length > SIZE_MAX - suffix - 1)
++        return NULL;
++    char *result = malloc(length + suffix + 1);
++    if (!result)
++        return NULL;
+ 
+     memcpy(result, path, length);
+     strcpy(result + length, ending);
+@@ -81,15 +109,26 @@ int main(int count, char **words)
+     const char *rom_path = count > 1 ? words[1] : "collection.gba";
+     const char *shown = "";                   /* title of the window */
+     uint8_t *rom = malloc(COLLECTION_SIZE);
++    if (!rom) {
++        window_complain("Not enough memory to load the collection.");
++        return 1;
++    }
+ 
+-    if (!read_file(rom_path, rom, COLLECTION_SIZE) &&
+-        (count > 1 || !(rom_path = window_ask_for_rom()) || !read_file(rom_path, rom, COLLECTION_SIZE))) {
+-        window_complain("This is not the ROM of the collection (32 MB).  Usage: phantasy_star COLLECTION.gba [SAVE.sav]");
++    if (!read_collection(rom_path, rom) &&
++        (count > 1 || !(rom_path = window_ask_for_rom()) || !read_collection(rom_path, rom))) {
++        window_complain("This file has the wrong collection size or layout.  Usage: phantasy_star COLLECTION.gba [SAVE.sav]");
+         return 1;
+     }
+     save_files[0].path = count > 2 ? words[2] : with_ending(rom_path, ".sav");
+-    save_files[1].path = with_ending(save_files[0].path, "_more.sav");
+-    read_saves();
++    save_files[1].path = save_files[0].path ? with_ending(save_files[0].path, "_more.sav") : NULL;
++    if (!save_files[0].path || !save_files[1].path) {
++        window_complain("Not enough memory for save paths.");
++        return 1;
++    }
++    if (!read_saves()) {
++        window_complain("Could not read an existing save file or its size is incorrect. No save was changed. Check the save file and its _more.sav companion.");
++        return 1;
++    }
+     if (!window_open())
+         return 1;
+     collection_start(rom);
+@@ -111,6 +150,6 @@ int main(int count, char **words)
+     collection_end();
+     window_close();
+     if (!saved)
+-        window_complain("Could not write all save files. Previous valid files were kept for failed writes.");
++        window_complain("Could not confirm all save writes. Check the files before continuing.");
+     return saved ? 0 : 1;
+ }
+diff --git a/source/portable/front/save_atomic.c b/source/portable/front/save_atomic.c
+index 99d016b..783d9b5 100644
+--- a/source/portable/front/save_atomic.c
++++ b/source/portable/front/save_atomic.c
+@@ -64,7 +64,28 @@ static int publish(const char *temp, const char *path)
+ #ifdef _WIN32
+     return !!MoveFileExA(temp, path, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);
+ #else
+-    return rename(temp, path) == 0;
++    /* A synced staging file alone does not make the directory entry durable.
++     * Open and preflight the parent before replacing the destination. */
++    const char *slash = strrchr(path, '/');
++    size_t length = slash ? (size_t)(slash - path) : 0;
++    char *parent = malloc(length + 2);
++    if (!parent)
++        return 0;
++    if (length) {
++        memcpy(parent, path, length);
++        parent[length] = 0;
++    } else {
++        strcpy(parent, slash ? "/" : ".");
++    }
++    int dir = open(parent, O_RDONLY);
++    free(parent);
++    if (dir < 0)
++        return 0;
++    struct stat info;
++    int complete = fstat(dir, &info) == 0 && S_ISDIR(info.st_mode) && fsync(dir) == 0 &&
++                   rename(temp, path) == 0 && fsync(dir) == 0;
++    close(dir);
++    return complete;
+ #endif
+ }
+ 
+diff --git a/source/portable/megadrive/megadrive.c b/source/portable/megadrive/megadrive.c
+index 0019805..cb59ff8 100644
+--- a/source/portable/megadrive/megadrive.c
++++ b/source/portable/megadrive/megadrive.c
+@@ -445,7 +445,13 @@ int md_stand_still(uint32_t *picture, int16_t *sound)
+ 
+ void md_visit_state(void (*visit)(void *memory, size_t size))
+ {
+-    visit(&md, sizeof md);
++    /* Keep the legacy byte layout but never serialize or import a host audio
++     * buffer address. The pointer is rebound by the next frame. */
++    size_t at = offsetof(struct MegaDrive, sound.loudspeaker.out);
++    uint8_t unused[sizeof md.sound.loudspeaker.out] = {0};
++    visit(&md, at);
++    visit(unused, sizeof unused);
++    visit((uint8_t *)&md + at + sizeof unused, sizeof md - at - sizeof unused);
+     visit(&m68k, sizeof m68k);
+     visit(&m68k_left, sizeof m68k_left);
+     visit(m68k_ram, sizeof m68k_ram);
+@@ -455,5 +461,6 @@ void md_visit_state(void (*visit)(void *memory, size_t size))
+ 
+ void md_state_restored(void)
+ {
++    md.sound.loudspeaker.out = NULL;
+     show_battery(md.shows_battery);
+ }
