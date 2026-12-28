@@ -1,0 +1,21 @@
+{
+  "release": "R26_ASTRA2",
+  "roms": {
+    "STAGE26": {
+      "file": "PSC_0608_R26_ASTRA2_STAGE26_TA00_WIDECOHERENT.gba",
+      "crc32": "DA1C3B44",
+      "sha256": "fe95810a961a63c240d7a43b7fc2fb4afe080fcd3cd32fc55d286c51a7b47670"
+    }
+  },
+  "available": [
+    "STAGE26"
+  ],
+  "missing": [
+    "MAINLINE"
+  ],
+  "text_adventure_masks": {
+    "STAGE26": 0
+  },
+  "coherent_wide_party": true,
+  "status": "built"
+}

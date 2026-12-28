@@ -31,3 +31,9 @@ or Genesis parity qualification has been performed. Do not promote yet.
 The GBA build still needs at least one verified aggregate GBA parent; this
 is not a raw independent donor-ROM assembler. No game images or ROM data
 are included here.
+
+Independent VBA-M debug replays also verified the exact enemy IDs 12, 130
+and 132 and the same party count on both builds. Igglanova (12) was
+pixel-identical before and after on VBA-M too. The other two captured frames
+differ as expected. See the accompanying per-core receipts. These are
+entry/display smoke tests rather than complete battle completion.

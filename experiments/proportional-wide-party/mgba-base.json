@@ -1,0 +1,96 @@
+{
+  "rom": "PSC_0608_R26_ASTRA2_STAGE26_TA00.gba",
+  "sha256": "074f53137bbd5e40cf8fa65e889705b6842a17bbc2179913a01d68072e829567",
+  "state_sha256": "427c4c598c953aabbc5130bfe6e0ae306066be0bdd1d7e106acd7a1749630bb3",
+  "probe_sha256": "d40365551067436ee46714e77a4fec80fb1bbbeaec70ba99d6c8f0de80eb7768",
+  "captures": [
+    {
+      "requested": 12,
+      "observed": 12,
+      "party_count": 3,
+      "frame": 2970,
+      "png": "012.png",
+      "sha256": "14d59643febabf6df83f8b919ed19a002a41e7cebcba4aca89abd2d05ffe33f7"
+    },
+    {
+      "requested": 13,
+      "observed": 13,
+      "party_count": 3,
+      "frame": 2984,
+      "png": "013.png",
+      "sha256": "f1a0b6224e6250c07896bdf00a7791d368174b04c1d2081f2182dd9e0d13c2b0"
+    },
+    {
+      "requested": 130,
+      "observed": 130,
+      "party_count": 3,
+      "frame": 4622,
+      "png": "130.png",
+      "sha256": "1cfe5eaf0b5f31d252cfbee65aea9e2a02e2082444fe090535f7ea7842d42976"
+    },
+    {
+      "requested": 131,
+      "observed": 131,
+      "party_count": 3,
+      "frame": 4636,
+      "png": "131.png",
+      "sha256": "014e4cdb1d0a9818206f4cb94c33f609b21032c02b10896111d69d23e721b5bc"
+    },
+    {
+      "requested": 132,
+      "observed": 132,
+      "party_count": 3,
+      "frame": 4650,
+      "png": "132.png",
+      "sha256": "fb6e2f67550d02a918c9a1affb50e5ce0d53f8324b8ef31fe540ae53f44dd8b1"
+    },
+    {
+      "requested": 133,
+      "observed": 133,
+      "party_count": 3,
+      "frame": 4664,
+      "png": "133.png",
+      "sha256": "e930db243d7cae098b97facbd87ff066855c16da34b21d3de3eaccd0ac3f8699"
+    },
+    {
+      "requested": 134,
+      "observed": 134,
+      "party_count": 3,
+      "frame": 4678,
+      "png": "134.png",
+      "sha256": "39c55fe7a91b7d3ebbcebd684dfb22e1e5710c7fe77dd64ba841ef4e309a134c"
+    },
+    {
+      "requested": 135,
+      "observed": 135,
+      "party_count": 3,
+      "frame": 4692,
+      "png": "135.png",
+      "sha256": "8e95cbf0bc109fb4d6cad60a02a33044e0342c487c2b665554dc80ec6930dd0c"
+    },
+    {
+      "requested": 139,
+      "observed": 139,
+      "party_count": 3,
+      "frame": 4748,
+      "png": "139.png",
+      "sha256": "fcbd7c48d174822f893fc68bcc9ae9dfcd383a5a32410482558576fa03bfe400"
+    },
+    {
+      "requested": 140,
+      "observed": 140,
+      "party_count": 3,
+      "frame": 4762,
+      "png": "140.png",
+      "sha256": "fcbd7c48d174822f893fc68bcc9ae9dfcd383a5a32410482558576fa03bfe400"
+    },
+    {
+      "requested": 152,
+      "observed": 152,
+      "party_count": 3,
+      "frame": 4930,
+      "png": "152.png",
+      "sha256": "fe93da655fbc3a7737c8cb4149fdf21e7e97157f8f5d7e780a49f451770d6b44"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "rom": "PSC_0608_R26_ASTRA2_STAGE26_TA00.gba",
+  "sha256": "074f53137bbd5e40cf8fa65e889705b6842a17bbc2179913a01d68072e829567",
+  "records": [
+    {
+      "requested": 12,
+      "observed": 12,
+      "party_count": 3,
+      "sha256": "ede0bfec5ef68cfcf279b8fe219a1609a5726e25e78d964d34366c18b42a2218"
+    },
+    {
+      "requested": 130,
+      "observed": 130,
+      "party_count": 3,
+      "sha256": "12471e40f027fa3d95a7a25690547f6793164e4fe7a52ebd500b23ff333875b9"
+    },
+    {
+      "requested": 132,
+      "observed": 132,
+      "party_count": 3,
+      "sha256": "ccea7a2d39b271ec60ae7d63ff105dea1eb88c769785567b3e0e7be10c389ac1"
+    }
+  ]
+}
