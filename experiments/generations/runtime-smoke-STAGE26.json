@@ -1,0 +1,30 @@
+{
+  "rom": "PSC_0608_R26_ASTRA2_STAGE26_TA00.gba",
+  "sha256": "5f1dcf8ad6078e1098253d7ada81b37b4a76387b5775ee02f56264b98d5ceb8a",
+  "records": [
+    {
+      "game": "PS1",
+      "distinct_views": 4,
+      "wrap_same": true,
+      "party_bytes_same": true,
+      "view_hashes": [
+        "d080fa58b2ace0d59c5f1d691edaa971640648aa3275b1d3c8d0f4690cf4047c",
+        "5c7f99ea6e295ca4fe9b1dd592bcdeaf6c1159168ab66634cb040028b10113ca",
+        "7f1668e1f633a78dd43be4e50bb9bd5de60f3cb15f6701d8c30b90f290130219",
+        "faa7d144f4c51dd4353844a0ee2d7bdc4ef98b48b86fd205bac697e51066c7e0"
+      ]
+    },
+    {
+      "game": "PS2",
+      "distinct_views": 4,
+      "wrap_same": true,
+      "party_bytes_same": true,
+      "view_hashes": [
+        "95f353572505cdb6b0b851fbc30ca5b84332edb7eb7e14afeb3135268425987f",
+        "c3f66e079612b65dd98820183e0c077d981ee23e558b5bad3468e891e9e21721",
+        "5d1d3cc2b4eeca57ea203b1d74202117871f13c0ced73b1efffe3ce13f609e7d",
+        "37e9ad28b26c175fd73756e747dac681c6fc2f440bc289886323552f740e6848"
+      ]
+    }
+  ]
+}

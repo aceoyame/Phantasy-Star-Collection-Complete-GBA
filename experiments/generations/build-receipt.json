@@ -1,0 +1,25 @@
+{
+  "release": "R26_ASTRA2",
+  "roms": {
+    "MAINLINE": {
+      "file": "PSC_0608_R26_ASTRA2_MAINLINE_TA00.gba",
+      "crc32": "A6DE9978",
+      "sha256": "ee85b1f0a3f28a6bdc65cb480a569fad0a8503332ca05c93f8924ce45307e5c6"
+    },
+    "STAGE26": {
+      "file": "PSC_0608_R26_ASTRA2_STAGE26_TA00.gba",
+      "crc32": "B1DF151F",
+      "sha256": "5f1dcf8ad6078e1098253d7ada81b37b4a76387b5775ee02f56264b98d5ceb8a"
+    }
+  },
+  "available": [
+    "MAINLINE",
+    "STAGE26"
+  ],
+  "missing": [],
+  "text_adventure_masks": {
+    "MAINLINE": 0,
+    "STAGE26": 0
+  },
+  "status": "built"
+}
