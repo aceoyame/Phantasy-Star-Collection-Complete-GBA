@@ -1,0 +1,241 @@
+diff --git a/source/ingame/generations.h b/source/ingame/generations.h
+new file mode 100644
+index 0000000..f31da92
+--- /dev/null
++++ b/source/ingame/generations.h
+@@ -0,0 +1,23 @@
++#ifndef PSC_GENERATIONS_H
++#define PSC_GENERATIONS_H
++#include "ui.h"
++
++/* Optional field-planning aid. The threshold is a PSC design choice. */
++static inline const char *generation_advice(unsigned hp, unsigned maximum)
++{
++    if (!maximum || hp > maximum) return "CHECK HP";
++    if (!hp) return "DOWN";
++    return hp * 4u <= maximum ? "REST SOON" : "READY";
++}
++
++static inline void generation_line(char *out, unsigned slot, unsigned hp, unsigned resource, char kind)
++{
++    *out++ = '1' + slot;
++    out = fmt_dec(fmt_str(out, " HP "), hp, 1);
++    *out++ = ' ';
++    *out++ = kind;
++    *out++ = 'P';
++    *out++ = ' ';
++    fmt_dec(out, resource, 1);
++}
++#endif
+diff --git a/source/ingame/link.ld b/source/ingame/link.ld
+index 909bfe3..4fb2048 100644
+--- a/source/ingame/link.ld
++++ b/source/ingame/link.ld
+@@ -8,7 +8,7 @@ SECTIONS
+     .near 0x08045A50 : { *(.near) }
+ 
+     /* constants of the long lists: behind the room for the pictures of Nei's story (art/psc_art.py, AREAS) */
+-    .lists 0x08B92600 : { *ps4_travel*.o(.rodata*) *ps2_nei_tools*.o(.text* .rodata*) }
++    .lists 0x08B92600 : { *ps4_travel*.o(.rodata*) *ps2_nei_tools*.o(.text* .rodata*) *(.generation_helpers) }
+ 
+     /* the old cartridge image of PSIV: 68000 code that nothing reads any more (cartridge addresses 18000h to 27000h) */
+     .text 0x08B81160 : { *(.text*) *(.rodata*) *(.data*) }
+diff --git a/source/ingame/ps1_menu.c b/source/ingame/ps1_menu.c
+index ceeced9..d1fe140 100644
+--- a/source/ingame/ps1_menu.c
++++ b/source/ingame/ps1_menu.c
+@@ -5,6 +5,7 @@
+ #include "ps1.h"
+ #include "clear.h"
+ #include "build_kind.h"
++#include "generations.h"
+ 
+ /* ---- what the Z80 side and this file tell each other: C000 to DFFF is the game's work RAM, this part of it is free ---- */
+ 
+@@ -105,8 +106,8 @@ static void write_number(int row, int value)
+ 
+ /* ---- pages ---- */
+ 
+-enum PageNumber { PAGE_PLUS = 1, PAGE_MENU, PAGE_TOOLS };
+-enum MenuRow { MENU_OPTIONS, MENU_DEBUG, MENU_PLUS };
++enum PageNumber { PAGE_PLUS = 1, PAGE_MENU, PAGE_TOOLS, PAGE_GENERATIONS };
++enum MenuRow { MENU_OPTIONS, MENU_GENERATIONS, MENU_DEBUG, MENU_PLUS };
+ enum ToolRow { TOOL_LEVEL, TOOL_PARTY, TOOL_MESETA, TOOL_RESTORE, TOOL_ITEM, TOOL_GO, TOOL_FIGHT, TOOL_FINISHED, TOOLS };
+ 
+ static const char *const things[] = {
+@@ -136,7 +137,8 @@ static int row_count(void)
+     int rows = 1;
+ 
+     switch (PAGE) {
+-    case PAGE_MENU: return ps1_can_plus() ? 3 : 2;
++    case PAGE_MENU: return 2 + !!debug_is_open(CLR_PS1) + !!ps1_can_plus();
++    case PAGE_GENERATIONS: return 1;
+     case PAGE_TOOLS: return TOOLS;
+     }
+     for (int slot = PS1_FIRST_SAVE; slot <= PS1_LAST_SAVE; slot++)
+@@ -162,9 +164,30 @@ static void write_plus_page(void)
+ static void write_menu_page(void)
+ {
+     write_text(MENU_OPTIONS, 1, "Options");
+-    write_text(MENU_DEBUG, 1, "Debug");
++    write_text(MENU_GENERATIONS, 1, "Generations");
++    int row = 2;
++    if (debug_is_open(CLR_PS1))
++        write_text(row++, 1, "Debug");
+     if (ps1_can_plus())
+-        write_text(MENU_PLUS, 1, "New Game Plus");
++        write_text(row, 1, "New Game Plus");
++}
++
++/* An opt-in overview of the current party, without any changes to saves. */
++static __attribute__((noinline,section(".generation_helpers"))) void write_generations_page(void)
++{
++    char line[24];
++    int row = 0;
++    for (int who = 0; who <= PS1_PARTY_LAST && who < PS1_PEOPLE; who++) {
++        u32 person = PS1_RECORD(who);
++        if (!Z8(person + S_LEVEL))
++            continue;
++        unsigned hp = Z8(person + S_HP);
++        generation_line(line, who, hp, Z8(person + S_MP), 'M');
++        write_text(row++, 1, line);
++        write_text(row++, 2, generation_advice(hp, Z8(person + S_MAX_HP)));
++    }
++    if (!row)
++        write_text(0, 1, "No active party");
+ }
+ 
+ static void write_tools_page(void)
+@@ -198,6 +221,7 @@ static void build_window(void)
+     switch (PAGE) {
+     case PAGE_PLUS: write_plus_page(); break;
+     case PAGE_MENU: write_menu_page(); break;
++    case PAGE_GENERATIONS: write_generations_page(); break;
+     default: write_tools_page(); break;
+     }
+ }
+@@ -377,10 +401,17 @@ enum { B_DIRECTIONS = B_UP | B_DOWN | B_LEFT | B_RIGHT };
+ 
+ static void choose_menu_row(int row)
+ {
++    if (row >= row_count())
++        return;
++    if (row >= MENU_DEBUG && !debug_is_open(CLR_PS1))
++        row++;
+     switch (row) {
+     case MENU_OPTIONS:
+         RESULT = RESULT_OPTIONS;
+         return;
++    case MENU_GENERATIONS:
++        open_page(PAGE_GENERATIONS);
++        break;
+     case MENU_DEBUG:
+         open_page(PAGE_TOOLS);
+         SET_LEVEL = Z8(PS1_RECORD(0) + S_LEVEL);
+@@ -415,7 +446,12 @@ static void choose_plus_row(int row)
+ 
+ static void press(int step)
+ {
+-    if (PAGE == PAGE_TOOLS) {
++    if (PAGE == PAGE_GENERATIONS) {
++        if (!step) {
++            open_page(PAGE_MENU);
++            RESULT = RESULT_DRAW;
++        }
++    } else if (PAGE == PAGE_TOOLS) {
+         RESULT = RESULT_DRAW;
+         DONE = 0;
+         use_tool(ROW, step);
+@@ -456,6 +492,11 @@ static void handle_buttons(void)
+         ROW = turn(ROW, pressed & B_UP ? -1 : 1, 0, row_count() - 1);
+         RESULT = RESULT_DRAW;
+     } else if (pressed & B_BACK) {
++        if (PAGE == PAGE_GENERATIONS) {
++            open_page(PAGE_MENU);
++            RESULT = RESULT_DRAW;
++            return;
++        }
+         int is_offer = PAGE == PAGE_PLUS && PS1_PENDING == PS1_PENDING_OFFER;
+         if (is_offer)
+             PS1_PENDING = 0;
+@@ -480,7 +521,7 @@ void ps1_call(int number)
+     case CALL_SOMEBODY_JOINS: ps1_bring_along(JOINED >> 4 & 3); break;
+     case CALL_STAFF_ROLL: clear_set(CLR_PS1); break;
+     case CALL_MORE_THAN_OPTIONS:
+-        RESULT = debug_is_open(CLR_PS1) || ps1_can_plus();
++        RESULT = 1;  /* Generations is available without unlocking debug. */
+         ROW = 0;
+         DONE = 0;
+         HELD_KEYS = B_ALL;
+diff --git a/source/ingame/start.c b/source/ingame/start.c
+index d2252a1..4bfe2ec 100644
+--- a/source/ingame/start.c
++++ b/source/ingame/start.c
+@@ -13,6 +13,7 @@
+ #include "clear.h"
+ #include "build_kind.h"
+ #include "ps2_nei.h"
++#include "generations.h"
+ 
+ /* ---- START remembered during a step ---- */
+ 
+@@ -75,16 +76,46 @@ static int ps3_in_field(void)
+ 
+ /* ---- the menu ---- */
+ 
+-enum { ITEM_OPTIONS, ITEM_TALK, ITEM_DEBUG, ITEM_PLUS };
++enum { ITEM_OPTIONS, ITEM_TALK, ITEM_DEBUG, ITEM_PLUS, ITEM_GENERATIONS };
+ 
+ /* START opens the options.  If the game has more to offer, it opens a list first. */
++static __attribute__((noinline,section(".generation_helpers"))) void generations_page(void)
++{
++    unsigned seen = 0;
++    int row = 3;
++    char line[24];
++    ui_window(1, 1, 28, 12);
++    ui_text(3, 2, "PARTY CHECK");
++    for (int place = 0; place <= PARTY_LAST && place < BIGGEST_PARTY; place++) {
++        unsigned who = PARTY(place);
++        if (who >= PEOPLE || (seen & (1u << who)))
++            continue;
++        seen |= 1u << who;
++        u32 person = PERSON(who);
++        if (!G16(person + P_LEVEL))
++            continue;
++        unsigned hp = G16(person + P_HP);
++        generation_line(line, place, hp, G16(person + P_TP), 'T');
++        ui_text(3, row++, line);
++        ui_text(4, row++, generation_advice(hp, G16(person + P_MAX_HP)));
++    }
++    if (row == 3)
++        ui_text(3, row, "NO ACTIVE PARTY");
++    ui_help("A or B to return", 0);
++    while (!(ui_next_key() & (K_A | K_B | K_START))) {}
++}
++
+ static void show_menu(int game, int finished_bit)
+ {
+-    const char *names[4];
+-    int items[4], count = 0, selected = 0;
++    const char *names[5];
++    int items[5], count = 0, selected = 0;
+ 
+     names[count] = "OPTIONS";
+     items[count++] = ITEM_OPTIONS;
++    if (game == 2) {
++        names[count] = "GENERATIONS";
++        items[count++] = ITEM_GENERATIONS;
++    }
+     if (game == 2 && nei_route()) {
+         names[count] = "TALK";
+         items[count++] = ITEM_TALK;
+@@ -112,6 +143,9 @@ static void show_menu(int game, int finished_bit)
+         case ITEM_OPTIONS:
+             opt_page(game);
+             break;
++        case ITEM_GENERATIONS:
++            generations_page();
++            break;
+         case ITEM_TALK:
+             nei_talk();
+             return;
