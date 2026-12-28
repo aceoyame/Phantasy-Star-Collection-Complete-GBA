@@ -1,0 +1,260 @@
+diff --git a/source/adventures/save_menu.c b/source/adventures/save_menu.c
+index ed3ef94..2763cb0 100644
+--- a/source/adventures/save_menu.c
++++ b/source/adventures/save_menu.c
+@@ -320,8 +320,7 @@ static void choose(struct Window *w, u32 row)
+         break;
+     case ASK_DELETE:
+         if (row == YES) {
+-            erase_saves(w->game, save_buffer);
+-            say(w, "SAVE DELETED", 0);
++            say(w, erase_saves(w->game, save_buffer) ? "SAVE DELETED" : "COULD NOT DELETE", 0);
+         } else
+             go_back(w);
+         break;
+diff --git a/source/adventures/save_menu.ld b/source/adventures/save_menu.ld
+index c2ebdba..4b93e6b 100644
+--- a/source/adventures/save_menu.ld
++++ b/source/adventures/save_menu.ld
+@@ -1,7 +1,7 @@
+ /* save_menu.ld - the save menu is spread over three free rooms (see saves.py) */
+ SECTIONS
+ {
+-    .b 0x0920E160 : { *(.rodata*) *(.text.window_*) *(.text.load_game*) }
++    .b 0x0920E160 : { *(.rodata*) *(.text.window_*) }
+     .c 0x09211100 : { *(.hook) *(.text.show*) *(.text.draw_*) }
+     .a 0x0920E710 : { *(.text .text.*) }
+     /DISCARD/ : { *(.ARM*) *(.comment) *(.data*) *(.bss*) }
+diff --git a/source/adventures/save_records.h b/source/adventures/save_records.h
+index ef848b8..f029bce 100644
+--- a/source/adventures/save_records.h
++++ b/source/adventures/save_records.h
+@@ -473,16 +473,25 @@ static int store_game(u32 id, u8 *buffer)
+     return 1;
+ }
+ 
+-/* Every block of this game, the damaged ones too. */
+-static void erase_saves(u32 id, u8 *buffer)
++/* Verify duplicate and damaged copies have been erased before the latest. */
++static int erase_saves(u32 id, u8 *buffer)
+ {
+-    int i;
+-
+-    for (i = 0; i < BLOCKS; i++) {
+-        save_copy(buffer, SAVE(BLOCK(i)), 2);
+-        if (buffer[MARK] == 'T' && buffer[WHOSE] == (0x10 | id))
+-            save_byte(BLOCK(i), 0);
++    if (id >= sizeof games / sizeof games[0])
++        return 0;
++    int state, spare, best = find_save(id, buffer, &state, &spare);
++    for (int i = 0; i <= BLOCKS; i++) {
++        int slot = i == BLOCKS ? best : i;
++        if (slot < 0 || (i < BLOCKS && slot == best))
++            continue;
++        save_copy(buffer, SAVE(BLOCK(slot)), 2);
++        if (buffer[MARK] == 'T' && buffer[WHOSE] == (0x10 | id)) {
++            save_byte(BLOCK(slot), 0);
++            save_copy(buffer, SAVE(BLOCK(slot)), 1);
++            if (buffer[MARK] != 0)
++                return 0;
++        }
+     }
++    return 1;
+ }
+ 
+ #endif
+diff --git a/source/gaiden/bank1.asm b/source/gaiden/bank1.asm
+index d911b72..beb9db4 100644
+--- a/source/gaiden/bank1.asm
++++ b/source/gaiden/bank1.asm
+@@ -17,11 +17,15 @@ open:   call 329h
+ menu:   call 649Eh
+         xor a
+         ret
+-loaded: ld a,6Ch                ; 7AF7h: a save has been read
++; Capture the selected SRAM transfer end before invoking the host service.
++SLOT_END: equ 0DFF6h
++loaded: ld (SLOT_END),hl
++        ld a,6Ch
+         call svc
+         ld hl,0C4F9h
+         ret
+-saved:  xor a                   ; 7B44h: a save has been written
++saved:  ld (SLOT_END),de
++        xor a
+         ld (0FFFCh),a
+         ld a,6Bh
+ svc:    push bc                 ; number for hooks_8bit.s, bank of slot 2 kept
+diff --git a/source/gaiden/bank3.asm b/source/gaiden/bank3.asm
+index 441c412..f0a7fc5 100644
+--- a/source/gaiden/bank3.asm
++++ b/source/gaiden/bank3.asm
+@@ -29,7 +29,10 @@ load:   push bc
+         ld b,4
+         call sum
+         cp (hl)
+-        jr z,lok
++        jr nz,reload
++        ld hl,CACHE+1
++        call limits
++        jr nc,lok
+ reload: ld hl,0
+         push hl
+         push hl
+@@ -63,19 +66,10 @@ rcmp:   ld a,(de)
+         inc de
+         inc hl
+         djnz rcmp
+-        ld de,LIMIT             ; every value inside its list
+-        ld b,4
+         push hl
+-rlim:   ld a,(de)
+-        dec a
+-        cp (hl)
+-        jr c,rbad
+-        inc de
+-        inc hl
+-        djnz rlim
++        call limits
+         pop hl
+-        jr rset
+-rbad:   pop hl
++        jr nc,rset
+ rdef:   ld hl,DEFLT
+ rset:   ld de,CACHE+1
+         ld bc,4
+@@ -90,6 +84,7 @@ lok:    pop hl
+         pop de
+         pop bc
+         ret
++        defs 06F57h-$,0         ; preserve the existing native entry addresses
+ seal:   ld hl,CACHE             ; make the RAM copy valid
+         ld (hl),MAGIC
+         inc hl
+@@ -293,3 +288,15 @@ THIT:   defb 3,4, 1,1, 3,2, 2,1
+ ; ---- the window: frame, underline and letters are the game's own
+         include "lists.asm"
+         include "options_window.asm"
++
++; HL points at four option indices. Carry means an invalid index.
++limits: ld de,LIMIT
++        ld b,4
++rlim:   ld a,(de)
++        dec a
++        cp (hl)
++        ret c
++        inc de
++        inc hl
++        djnz rlim
++        ret
+diff --git a/source/ingame/gaiden_plus.c b/source/ingame/gaiden_plus.c
+index 04cea59..300a68e 100644
+--- a/source/ingame/gaiden_plus.c
++++ b/source/ingame/gaiden_plus.c
+@@ -113,15 +113,17 @@ static int copy_is_valid(int slot)
+     return COPY(slot, R_MARK) == 'N' && COPY(slot, R_CHECK) == (sum & 255);
+ }
+ 
+-/* the save that equals the game in work RAM, -1 = none */
+-static int save_like_game(void)
++/* The selected transfer must match work RAM, never another identical slot. */
++static int transferred_slot(void)
+ {
++    int end = z16(0xDFF6);
+     for (int slot = 0; slot < SAVES; slot++) {
+-        int i = 0;
+-        while (i < SAVE_LENGTH && save8(slot, SAVE_START + i) == Z8(SAVE_START + i))
+-            i++;
+-        if (i == SAVE_LENGTH)
+-            return slot;
++        if (end != 0x8100 + (slot + 1) * SAVE_LENGTH)
++            continue;
++        for (int i = 0; i < SAVE_LENGTH; i++)
++            if (save8(slot, SAVE_START + i) != Z8(SAVE_START + i))
++                return -1;
++        return slot;
+     }
+     return -1;
+ }
+@@ -129,7 +131,7 @@ static int save_like_game(void)
+ /* The game has just been saved: the copy of our record goes with it. */
+ void gaiden_was_saved(void)
+ {
+-    int slot = save_like_game();
++    int slot = transferred_slot();
+ 
+     if (slot < 0)
+         return;
+@@ -144,7 +146,7 @@ void gaiden_was_saved(void)
+ /* A save has just been loaded: its copy becomes our record. */
+ void gaiden_was_loaded(void)
+ {
+-    int slot = save_like_game(), is_valid = slot >= 0 && copy_is_valid(slot);
++    int slot = transferred_slot(), is_valid = slot >= 0 && copy_is_valid(slot);
+ 
+     for (int i = 0; i < R_LENGTH; i++)
+         RECORD(i) = is_valid ? COPY(slot, i) : 0;
+diff --git a/source/portable/collection/eightbit.c b/source/portable/collection/eightbit.c
+index b017825..8c1e35e 100644
+--- a/source/portable/collection/eightbit.c
++++ b/source/portable/collection/eightbit.c
+@@ -97,7 +97,13 @@ static void prepare_saves(struct EightBitMachine *m)
+     const struct EightBitGame *game = &eightbit_games[m->number];
+ 
+     if (m->number == GAIDEN && memcmp(m->save + 0x7F10, mark, sizeof mark)) {
+-        memset(m->save + game->saves, 0xFF, game->saves_size);
++        /* Normalize only blank media, preserving saves with a lost marker. */
++        uint8_t *area = m->save + game->saves;
++        uint32_t i = 0;
++        while (i < game->saves_size && !area[i])
++            i++;
++        if (i == game->saves_size)
++            memset(area, 0xFF, game->saves_size);
+         memcpy(m->save + 0x7F10, mark, sizeof mark);
+     }
+ }
+@@ -132,6 +138,8 @@ int machine_write(struct EightBitMachine *m, unsigned address, uint8_t value)
+ {
+     if (address == 0xFFFF && is_call(value)) {
+         m->console.ram[address & 0x1FFF] = value;
++        if (m == &eightbit && m->number == GAIDEN)
++            machine_gaiden_transfer(m, value, z80.de.both, z80.hl.both);
+         call_menu(m, value);
+     }
+     return sms_write(&m->console, address, value);
+diff --git a/source/portable/collection/eightbit.h b/source/portable/collection/eightbit.h
+index 0b15f65..743efc4 100644
+--- a/source/portable/collection/eightbit.h
++++ b/source/portable/collection/eightbit.h
+@@ -31,6 +31,16 @@ void machine_set_buttons(struct EightBitMachine *m, unsigned buttons);        /*
+ const uint8_t *machine_page(const struct EightBitMachine *m, int page);       /* 8 KB, for reading */
+ int machine_write(struct EightBitMachine *m, unsigned address, uint8_t value);        /* 1: the pages have changed */
+ 
++/* Support older cartridges without the transfer mailbox. */
++static inline void machine_gaiden_transfer(struct EightBitMachine *m, uint8_t service, uint16_t de, uint16_t hl)
++{
++    if (service == 0x6B || service == 0x6C) {
++        uint16_t end = service == 0x6B ? de : hl;
++        m->console.ram[0x1FF6] = end & 255;
++        m->console.ram[0x1FF7] = end >> 8;
++    }
++}
++
+ /* The memory that a menu of I or Gaiden names by its GBA address; 0: none of them runs now, or the address is another one. */
+ uint8_t *eightbit_memory(uint32_t address);
+ 
+diff --git a/source/portable/test/lockstep.c b/source/portable/test/lockstep.c
+index 72fd98e..c8a9762 100644
+--- a/source/portable/test/lockstep.c
++++ b/source/portable/test/lockstep.c
+@@ -39,6 +39,10 @@ static void original_write(uint16_t address, uint8_t value)
+ {
+     if (address >= 0xC000)
+         holds_flags[address & 0x1FFF] = 0;
++    if (original.number == GAIDEN && address == 0xFFFF && (value == 0x6B || value == 0x6C)) {
++        struct Registers r = reference_registers();
++        machine_gaiden_transfer(&original, value, r.de, r.hl);
++    }
+     machine_write(&original, address, value);
+ }
+ 

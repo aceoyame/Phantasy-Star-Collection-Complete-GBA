@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "inputs": [
+    {
+      "id": "base_mainline",
+      "filename": "PSC_0608_FM_R2_MAINLINE.gba",
+      "description": "GBA Mainline parent",
+      "bytes": 33554432,
+      "crc32": "F6572C79",
+      "sha256": "8132c80bb6bcbb81091727e26672f9597f5726063e2f9d6d45ba9241a4fdf38f",
+      "role": "required for this GBA lane"
+    },
+    {
+      "id": "base_stage26",
+      "filename": "PSC_0608_FM_R2_STAGE26.gba",
+      "description": "GBA Stage26 parent",
+      "bytes": 33554432,
+      "crc32": "489F311E",
+      "sha256": "2745b6fa6756928254bb3ac636591bdea89a64043217245675fe94d398b9d971",
+      "role": "required for this GBA lane"
+    },
+    {
+      "id": "ps2",
+      "filename": "ps2.bin",
+      "description": "Phantasy Star II (USA, Europe, Rev A)",
+      "bytes": 786432,
+      "crc32": "904FA047",
+      "sha256": "a0bd97f5aaa67301923ccc367511606bd3471ea9542919165311d4a23a2b696b",
+      "role": "optional portable/Windows"
+    },
+    {
+      "id": "ps3",
+      "filename": "ps3.bin",
+      "description": "Phantasy Star III (USA, Europe, Korea)",
+      "bytes": 786432,
+      "crc32": "C6B42B0F",
+      "sha256": "cb837a2b10b8d219d844a55d8ec25581a57152f5ee8361ab62389354170a21d5",
+      "role": "optional portable/Windows"
+    },
+    {
+      "id": "ps4",
+      "filename": "ps4.bin",
+      "description": "Phantasy Star IV (USA)",
+      "bytes": 3145728,
+      "crc32": "FE236442",
+      "sha256": "511f35cc11f88316f8b8940e28ab298bd75a4da193672a80172884d6eb913b6a",
+      "role": "optional portable/Windows"
+    }
+  ],
+  "collection_controls": {
+    "MAINLINE": {
+      "file": "PSC_0608_R26_ASTRA2_MAINLINE.gba",
+      "sha256": "fea1423106130607681d71ff0f826af3086416a50b06a547abd946d2b4a17a49",
+      "parent_sha256": "fb5fefd4c90a85fae1a92f730a4d3d74050961ed8325d4657dfcf3f68f81414d",
+      "bytes": 33554432,
+      "crc32": "395DF486",
+      "TPSC": 1,
+      "PPSC": 0
+    },
+    "MAINLINE_PRODUCTION": {
+      "file": "PSC_0608_R26_ASTRA2_MAINLINE_PRODUCTION.gba",
+      "sha256": "65326841f0e2ff6d73f7dabe7182ad1847b712d686d9116ebd0a1b88ceae28a4",
+      "parent_sha256": "2d92816456c55fba309a7aec409dcccc518bb9144cc4563261d7890f033d7d2b",
+      "bytes": 33554432,
+      "crc32": "E2300D7A",
+      "TPSC": 0,
+      "PPSC": 1
+    },
+    "STAGE26": {
+      "file": "PSC_0608_R26_ASTRA2_STAGE26.gba",
+      "sha256": "194133ee10faad7bebe96838ba3f0a86cc3f72d17f054bcf896b8e791ed006c9",
+      "parent_sha256": "8cf267a3d38655d958a3f92e81125d99d618f50ea8e3c1f4f8072d3c77ee36a7",
+      "bytes": 33554432,
+      "crc32": "DB56F019",
+      "TPSC": 1,
+      "PPSC": 0
+    },
+    "STAGE26_PRODUCTION": {
+      "file": "PSC_0608_R26_ASTRA2_STAGE26_PRODUCTION.gba",
+      "sha256": "fe2b071c3e534b260d48cebcb5538e52284526d4ebe55f6327248e99439bf15b",
+      "parent_sha256": "5adaf72c3ae5e2034f61fb420146ff4bb540511e9fd5c9ec2a3c9ebadca7fc5d",
+      "bytes": 33554432,
+      "crc32": "388E3D04",
+      "TPSC": 0,
+      "PPSC": 1
+    }
+  },
+  "embedded_inputs": {
+    "text_adventures": 8,
+    "separate_roms_supported": false,
+    "note": "The portable/Windows builder selects embedded titles from an owner-supplied aggregate collection. PS1, Adventure and Gaiden are also embedded."
+  }
+}

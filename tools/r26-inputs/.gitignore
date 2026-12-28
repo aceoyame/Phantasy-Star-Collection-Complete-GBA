@@ -1,0 +1,15 @@
+*.gba
+*.bin
+*.md
+!README.md
+*.gen
+*.sms
+*.gg
+*.srm
+*.sav
+*.zip
+*.exe
+*.dll
+*.so
+*.o
+__pycache__/
