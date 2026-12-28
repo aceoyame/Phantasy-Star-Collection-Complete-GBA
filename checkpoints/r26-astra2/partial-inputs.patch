@@ -1,0 +1,694 @@
+diff --git a/desktop_overlay/portable/collection/collection.c b/desktop_overlay/portable/collection/collection.c
+index cd4db3b..91de9f7 100644
+--- a/desktop_overlay/portable/collection/collection.c
++++ b/desktop_overlay/portable/collection/collection.c
+@@ -30,13 +30,38 @@ static uint32_t little32(const uint8_t *p)
+     return (uint32_t)p[0] | (uint32_t)p[1] << 8 | (uint32_t)p[2] << 16 | (uint32_t)p[3] << 24;
+ }
+ 
++/* Build-time/runtime inputs must agree. Uses a small stack-local table;
++ * no zlib dependency for native Windows or libretro builds. */
++#ifdef PSC_COLLECTION_CRC32
++static uint32_t collection_crc32(const uint8_t *p, size_t size)
++{
++    uint32_t table[256];
++    for (unsigned i = 0; i < 256; i++) {
++        uint32_t crc = i;
++        for (int bit = 0; bit < 8; bit++)
++            crc = (crc >> 1) ^ (0xedb88320u & (0u - (crc & 1u)));
++        table[i] = crc;
++    }
++    uint32_t crc = 0xffffffffu;
++    while (size--)
++        crc = table[(crc ^ *p++) & 255u] ^ (crc >> 8);
++    return ~crc;
++}
++#endif
++
+ int collection_rom_layout_ok(const uint8_t *rom, size_t size)
+ {
+     if (!rom || size != COLLECTION_SIZE)
+         return 0;
++#ifdef PSC_COLLECTION_CRC32
++    if (collection_crc32(rom, size) != PSC_COLLECTION_CRC32)
++        return 0;
++#endif
+     for (unsigned game = 0; game < ADVENTURES; game++) {
++        if (!TA_AVAILABLE(game))
++            continue;
+         uint32_t table = little32(rom + ADVENTURE_DIR_OFFSET + ADVENTURE_DIR_ENTRY * game + 4) - ADVENTURE_ROM_BASE;
+-        if (table > size - 4 * (ADVENTURE_SIZE / ADVENTURE_PIECE_SIZE))
++        if ((table & 3) || table > size - 4 * (ADVENTURE_SIZE / ADVENTURE_PIECE_SIZE))
+             return 0;
+         for (unsigned piece = 0; piece < ADVENTURE_SIZE / ADVENTURE_PIECE_SIZE; piece++) {
+             uint32_t address = (little32(rom + table + 4 * piece) & ~1u) - ADVENTURE_ROM_BASE;
+diff --git a/source/build.py b/source/build.py
+index 3430ed5..15fe285 100644
+--- a/source/build.py
++++ b/source/build.py
+@@ -41,6 +41,31 @@ LANES = ("MAINLINE", "STAGE26")
+ BASE = "PSC_0608_FM_R2_{lane}.gba"
+ BASE_CRC32 = {"MAINLINE": 0xF6572C79, "STAGE26": 0x489F311E}
+ ROM_SIZE = 32 * 1024 * 1024
++BASE_SHA256 = {
++    "MAINLINE": "8132c80bb6bcbb81091727e26672f9597f5726063e2f9d6d45ba9241a4fdf38f",
++    "STAGE26": "2745b6fa6756928254bb3ac636591bdea89a64043217245675fe94d398b9d971",
++}
++
++
++def verify_base(path, lane):
++    with open(path, "rb") as rom_file:
++        data = rom_file.read()
++    if len(data) != ROM_SIZE or zlib.crc32(data) != BASE_CRC32[lane] or hashlib.sha256(data).hexdigest() != BASE_SHA256[lane]:
++        raise ValueError(f"{path}: incorrect base size or hash for {lane}")
++    return data
++
++
++def available_lanes(folder):
++    available, missing = [], []
++    for lane in LANES:
++        path = os.path.join(folder, BASE.format(lane=lane))
++        if not os.path.exists(path):
++            missing.append(lane)
++            continue
++        verify_base(path, lane)
++        available.append(lane)
++    return available, missing
++
+ 
+ 
+ def load_pictures():
+@@ -55,10 +80,7 @@ def load_pictures():
+ 
+ def build_lane(lane, base, pictures, production):
+     path = os.path.join(base, BASE.format(lane=lane))
+-    with open(path, "rb") as rom_file:
+-        rom = Rom(rom_file.read(), lane)
+-    if zlib.crc32(rom.data) != BASE_CRC32[lane]:
+-        raise ValueError(f"{path} is not the base ROM (CRC32 {BASE_CRC32[lane]:08X})")
++    rom = Rom(verify_base(path, lane), lane)
+     for game in (adventures, psii, psiii, psiv, gaiden, window, psi_screen):
+         game.apply(rom)
+     room = install.apply(rom, production)
+@@ -85,25 +107,49 @@ def main():
+     parser.add_argument("base", help="folder with the base pair (R2)")
+     parser.add_argument("out", help="folder for the new pair")
+     parser.add_argument("--production", action="store_true", help="debug menus open with New Game Plus only")
++    parser.add_argument("--require-all-lanes", action="store_true", help="require both verified base files")
++    parser.add_argument("--plan-only", action="store_true", help="verify inputs and emit a report without building")
+     args = parser.parse_args()
+ 
+     os.makedirs(args.out, exist_ok=True)
+-    pictures = load_pictures()
++    try:
++        available, missing = available_lanes(args.base)
++    except (OSError, ValueError) as exc:
++        parser.error(str(exc))
++    if args.require_all_lanes and missing:
++        parser.error("missing required base lanes: " + ", ".join(missing))
++    report_name = "build_production.json" if args.production else "build.json"
++    report_path = os.path.join(args.out, report_name)
+     result = {}
++    report = {"release": RELEASE, "roms": result, "available": available,
++              "missing": missing, "status": "planned"}
++    def write_report():
++        temporary = report_path + ".tmp"
++        with open(temporary, "w", encoding="utf-8") as file:
++            json.dump(report, file, indent=2)
++        os.replace(temporary, report_path)
++    write_report()
++    print(json.dumps(report, indent=2))
++    if args.plan_only:
++        return
++    if not available:
++        parser.error("no verified base lane is available")
++    pictures = load_pictures()
+     art_report = []
+-    for lane in LANES:
++    for lane in available:
+         data, art_report = build_lane(lane, args.base, pictures, args.production)
+         name = f"PSC_0608_{RELEASE}_{lane}{'_PRODUCTION' if args.production else ''}.gba"
+         with open(os.path.join(args.out, name), "wb") as rom_file:
+             rom_file.write(data)
+         result[lane] = {"file": name, "crc32": f"{zlib.crc32(data):08X}", "sha256": hashlib.sha256(data).hexdigest()}
++        report["status"] = "incomplete"
++        write_report()
+ 
+     print("\n".join(art_report))
+     for entry in result.values():
+         print(entry["crc32"], entry["file"])
+-    report_name = "build_production.json" if args.production else "build.json"
+-    with open(os.path.join(args.out, report_name), "w", encoding="utf-8") as report:
+-        json.dump({"release": RELEASE, "roms": result}, report, indent=1)
++    report["status"] = "built"
++    write_report()
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/source/portable/build_portable.py b/source/portable/build_portable.py
+index 7b22370..951824c 100644
+--- a/source/portable/build_portable.py
++++ b/source/portable/build_portable.py
+@@ -14,6 +14,8 @@ The programs of the games are not in this folder: they are translated from the R
+ The environment variable CC names another compiler; it has to understand the options of gcc.
+ """
+ import argparse
++import hashlib
++import json
+ import os
+ import shlex
+ import struct
+@@ -23,9 +25,10 @@ import tempfile
+ import zlib
+ from concurrent.futures import ThreadPoolExecutor
+ 
++from input_selection import adventure_mask, FULL_MASK
+ import launcher_pictures
+ import ps3_texts
+-from programs import (ADVENTURES, ORIGINALS, PROGRAMS, RAM_PROGRAM, adventure_image, cartridge_image, find_originals, library_routines,
++from programs import (ADVENTURES, ORIGINALS, ORIGINAL_SHA256, PROGRAMS, RAM_PROGRAM, adventure_image, cartridge_image, find_originals, library_routines,
+                       nei_pieces, sound_driver)
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+@@ -85,7 +88,7 @@ def translate(out, name, image, processor, options):
+     return c_file
+ 
+ 
+-def translations(rom, originals, out):
++def translations(rom, originals, out, ta_mask=FULL_MASK):
+     """What has to be translated: arguments for translate()."""
+     def places(name):
+         return os.path.join(HERE, "places", name + ".txt")
+@@ -93,14 +96,18 @@ def translations(rom, originals, out):
+     for program in PROGRAMS:
+         bank = ["--bank", "7E", os.path.join(out, "ps1_window.bin")] if program.name == "phantasy_star_1" else []
+         yield out, program.name, cartridge_image(rom, program), "z80", ["--places", places(program.name), *bank]
++    driver_done = False
+     for number, name in enumerate(ADVENTURES):
++        if not ta_mask & (1 << number):
++            continue
+         image, all_places = adventure_image(rom, number), os.path.join(out, name + "_places.txt")
+         with open(places(name), encoding="ascii") as seen:
+             text = seen.read() + "".join(f"{address:06x}\n" for address in (0xFF0000, *library_routines(image)))
+         write_if_changed(all_places, text.encode())
+         yield out, name, image, "m68000", ["--places", all_places, "--ram", *RAM_PROGRAM]
+-        if number == 0:
++        if not driver_done:
+             yield out, "adventure_driver", sound_driver(image), "z80", ["--places", places("adventure_driver")]
++            driver_done = True
+     for original, image in originals:
+         hooks = os.path.join(out, original.name + "_hooks.txt")
+         write_if_changed(hooks, "".join(f"{address:06x} {name}\n" for name, address in original.hooks.items()).encode())
+@@ -123,17 +130,19 @@ def write_phantasy_star_1_codes(out):
+     write_if_changed(os.path.join(out, "phantasy_star_1_codes.h"), ("\n".join(lines) + "\n").encode())
+ 
+ 
+-def write_nei_pieces(rom, out):
++def write_nei_pieces(rom, out, ta_mask=FULL_MASK):
+     lines = ["/* made by build_portable.py - do not edit */", "static const struct {", "    uint8_t number, bytes[0x1000];", "} nei_pieces[] = {"]
+-    for number, piece in nei_pieces(rom):
++    for number, piece in (nei_pieces(rom) if ta_mask & (1 << ADVENTURES.index("nei")) else ()):
+         lines += [f"    {{ {number}, {{", *("        " + ", ".join(map(str, piece[at:at + 32])) + "," for at in range(0, len(piece), 32)), "    } },"]
+     write_if_changed(os.path.join(out, "nei_pieces.h"), ("\n".join(lines) + "\n};\n").encode())
+ 
+ 
+-def write_originals(originals, out):
++def write_originals(originals, out, ta_mask=FULL_MASK, collection_crc=None):
+     """The images as C, and a header that says which ones there are."""
+     names = [original.name for original, image in originals]
+-    lines = ["#ifndef ORIGINALS_H", "#define ORIGINALS_H"]
++    lines = ["#ifndef ORIGINALS_H", "#define ORIGINALS_H", f"#define PSC_TA_MASK 0x{ta_mask:02x}"]
++    if collection_crc is not None:
++        lines.append(f"#define PSC_COLLECTION_CRC32 0x{collection_crc:08x}u")
+     lines += [f"#define HAS_{original.name.upper()} {int(original.name in names)}" for original in ORIGINALS]
+     lines += ["enum {", *(f"    {name} = 0x{address:X}," for original in ORIGINALS for name, address in original.hooks.items()), "};", "#endif"]
+     write_if_changed(os.path.join(out, "originals.h"), ("/* made by build_portable.py - do not edit */\n" + "\n".join(lines) + "\n").encode())
+@@ -153,9 +162,16 @@ def write_other_texts(rom, originals, out):
+     write_if_changed(os.path.join(out, "ps3_other_texts.h"), ps3_texts.write_header(rom, images.get("phantasy_star_3")).encode())
+ 
+ 
+-def write_launcher_pictures(rom_path, out):
++def write_launcher_pictures(rom_path, out, complete=True):
+     """Only when the ROM is another one, because it takes some seconds."""
+     header, mark = os.path.join(out, "launcher_pictures.h"), os.path.join(out, "launcher_pictures.crc")
++    if not complete:
++        # Use the existing plain-text UI; do not launch an incomplete image
++        # just to generate decorative screenshots.
++        write_if_changed(header, b"#define HAS_LAUNCHER_PICTURES 0\n")
++        if os.path.exists(mark):
++            os.remove(mark)
++        return
+     with open(rom_path, "rb") as rom_file, open(launcher_pictures.__file__, "rb") as program:
+         crc = f"{zlib.crc32(rom_file.read() + program.read()):08X}".encode()
+     if os.path.exists(header) and os.path.exists(mark):
+@@ -166,13 +182,13 @@ def write_launcher_pictures(rom_path, out):
+     write_if_changed(mark, crc)
+ 
+ 
+-def make_c_files(rom, originals, out):
++def make_c_files(rom, originals, out, ta_mask=FULL_MASK):
+     """Everything that is made from the ROM and the originals.  Returns the translated programs and the images."""
+     write_phantasy_star_1_codes(out)
+-    write_nei_pieces(rom, out)
++    write_nei_pieces(rom, out, ta_mask)
+     write_other_texts(rom, originals, out)
+     run(sys.executable, os.path.join(HERE, "z80", "interpreter.py"), os.path.join(out, "interpreter.inc"))
+-    return write_originals(originals, out) + in_parallel(translate, list(translations(rom, originals, out)))
++    return write_originals(originals, out, ta_mask, zlib.crc32(rom)) + in_parallel(translate, list(translations(rom, originals, out, ta_mask)))
+ 
+ 
+ # ---- compiling ------------------------------------------------------------------------------------------------------------------
+@@ -270,22 +286,50 @@ def main():
+     parser.add_argument("what", nargs="*", choices=["program", "libretro", "test", []], help="default: program")
+     parser.add_argument("--windows", action="store_true")
+     parser.add_argument("--originals", metavar="DIR")
++    parser.add_argument("--adventures", choices=("auto", "none", "all"), default="auto",
++                        help="auto: include available embedded TAs; none: disable all; all: require eight")
++    parser.add_argument("--plan-only", action="store_true", help="report available inputs without translation or compilation")
++    parser.add_argument("--expected-sha256", help="optional expected collection SHA-256")
+     parser.add_argument("--require-all-games", action="store_true", help="fail unless all three exact MD donors are present")
+     args = parser.parse_args()
+     makers = {"program": make_program, "libretro": make_libretro, "test": make_tests}
+ 
+     out = os.path.abspath(args.out)
+     os.makedirs(out, exist_ok=True)
+-    with open(args.rom, "rb") as rom_file:
++    report_path = os.path.join(out, "input-report.json")
++    try:
++        with open(args.rom, "rb") as rom_file:
++            rom = rom_file.read()
++        sha = hashlib.sha256(rom).hexdigest()
++        if args.expected_sha256 and sha != args.expected_sha256.lower():
++            raise ValueError("collection SHA-256 mismatch")
++        ta_mask = adventure_mask(rom, args.adventures)
+         originals = find_originals(args.originals)
+-        if args.require_all_games and len(originals) != len(ORIGINALS):
+-            parser.error("all 14 games require all three exact PSII, PSIII and PSIV donors")
+-        programs = make_c_files(rom_file.read(), originals, out)
+-    write_launcher_pictures(args.rom, out)
++        if args.require_all_games and (len(originals) != len(ORIGINALS) or ta_mask != FULL_MASK):
++            raise ValueError("all 14 games require three exact MD donors and all eight embedded text adventures")
++    except (OSError, ValueError) as exc:
++        parser.error(str(exc))
++    names = {original.name for original, _ in originals}
++    report = {"collection": {"file": os.path.basename(args.rom), "sha256": sha, "bytes": len(rom)},
++              "text_adventure_mask": ta_mask,
++              "text_adventures": {name: bool(ta_mask & (1 << i)) for i, name in enumerate(ADVENTURES)},
++              "originals": {o.name: {"available": o.name in names, "expected_sha256": ORIGINAL_SHA256[o.name],
++                                          "expected_crc32": f"{o.crc32:08X}"} for o in ORIGINALS},
++              "status": "planned"}
++    def write_report():
++        write_if_changed(report_path, (json.dumps(report, indent=2) + "\n").encode())
++    write_report()
++    print(json.dumps(report, indent=2))
++    if args.plan_only:
++        return
++    programs = make_c_files(rom, originals, out, ta_mask)
++    write_launcher_pictures(args.rom, out, ta_mask == FULL_MASK)
+     cc = Compiler(out, args.windows)
+     collection = cc.compile_all(programs, "-O1", "-w") + cc.compile_all(MACHINES + COLLECTION + MENUS, "-O2", *WARNINGS)
+     for what in args.what or ["program"]:
+         makers[what](cc, collection)
++    report["status"] = "built"
++    write_report()
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/source/portable/collection/adventures.c b/source/portable/collection/adventures.c
+index 8e5549e..6c6a92d 100644
+--- a/source/portable/collection/adventures.c
++++ b/source/portable/collection/adventures.c
+@@ -6,12 +6,73 @@
+ #include "save_menu.h"                        /* source/adventures */
+ #include "nei_pieces.h"                       /* made by build_portable.py */
+ 
+-/* made by translate.py */
+-extern const struct M68kProgram anne_program, rudger_program, kinds_program, shilka_program, amia_program, huey_program, eusis_program,
+-    nei_program;
++/* Only selected programs are declared and referenced. */
++#if PSC_TA_MASK & (1u << 0)
++extern const struct M68kProgram anne_program;
++#endif
++#if PSC_TA_MASK & (1u << 1)
++extern const struct M68kProgram rudger_program;
++#endif
++#if PSC_TA_MASK & (1u << 2)
++extern const struct M68kProgram kinds_program;
++#endif
++#if PSC_TA_MASK & (1u << 3)
++extern const struct M68kProgram shilka_program;
++#endif
++#if PSC_TA_MASK & (1u << 4)
++extern const struct M68kProgram amia_program;
++#endif
++#if PSC_TA_MASK & (1u << 5)
++extern const struct M68kProgram huey_program;
++#endif
++#if PSC_TA_MASK & (1u << 6)
++extern const struct M68kProgram eusis_program;
++#endif
++#if PSC_TA_MASK & (1u << 7)
++extern const struct M68kProgram nei_program;
++#endif
+ 
+ const struct M68kProgram *const adventure_programs[ADVENTURES] = {
+-    &anne_program, &rudger_program, &kinds_program, &shilka_program, &amia_program, &huey_program, &eusis_program, &nei_program,
++#if PSC_TA_MASK & (1u << 0)
++    [0] = &anne_program,
++#else
++    [0] = 0,
++#endif
++#if PSC_TA_MASK & (1u << 1)
++    [1] = &rudger_program,
++#else
++    [1] = 0,
++#endif
++#if PSC_TA_MASK & (1u << 2)
++    [2] = &kinds_program,
++#else
++    [2] = 0,
++#endif
++#if PSC_TA_MASK & (1u << 3)
++    [3] = &shilka_program,
++#else
++    [3] = 0,
++#endif
++#if PSC_TA_MASK & (1u << 4)
++    [4] = &amia_program,
++#else
++    [4] = 0,
++#endif
++#if PSC_TA_MASK & (1u << 5)
++    [5] = &huey_program,
++#else
++    [5] = 0,
++#endif
++#if PSC_TA_MASK & (1u << 6)
++    [6] = &eusis_program,
++#else
++    [6] = 0,
++#endif
++#if PSC_TA_MASK & (1u << 7)
++    [7] = &nei_program,
++#else
++    [7] = 0,
++#endif
+ };
+ 
+ /* The English translation adds up the whole image and stops with a red picture if the sum is wrong.  It is, because the collection
+@@ -51,6 +112,8 @@ static uint32_t long_at(uint32_t gba_address)
+ void adventure_image(enum AdventureNumber number, uint16_t *words)
+ {
+     enum { LIST = ADVENTURE_ROM_BASE + ADVENTURE_DIR_OFFSET, ENTRY = ADVENTURE_DIR_ENTRY };
++    if ((unsigned)number >= ADVENTURES || !adventure_programs[number])
++        return;
+     uint32_t pieces = long_at(LIST + ENTRY * number + 4);
+ 
+     for (int i = 0; i < ADVENTURE_SIZE / PIECE; i++)
+@@ -104,13 +167,16 @@ static void draw_window(uint32_t *picture)
+ 
+ /* The games keep 128 bytes themselves, in a chip on their cartridge.  The collection has a place for each of the eight chips. */
+ enum { CHIPS = 0x7000, CHIPS_MARK = 0x7F00 };
++#if PSC_TA_MASK
+ static const uint8_t chips_mark[5] = { 'M', 'D', 'E', 'E', 1 };
++#endif
+ 
+ static uint8_t *place_of_chip(void)
+ {
+     return save_memory + CHIPS + running_game * sizeof md.eeprom.data;
+ }
+ 
++#if PSC_TA_MASK
+ static void read_chip(void)
+ {
+     if (memcmp(save_memory + CHIPS_MARK, chips_mark, sizeof chips_mark)) {
+@@ -120,11 +186,16 @@ static void read_chip(void)
+     memcpy(md.eeprom.data, place_of_chip(), sizeof md.eeprom.data);
+ }
+ 
++#endif
++
+ /* ---- running --------------------------------------------------------------------------------------------------------------- */
+ 
+ void adventure_start(int number)
+ {
++#if PSC_TA_MASK
+     static uint16_t image[ADVENTURE_SIZE / 2];
++    if (number < 0 || number >= ADVENTURES || !adventure_programs[number])
++        return;
+ 
+     adventure_image(number, image);
+     md_reset(image, ADVENTURE_SIZE, adventure_programs[number], &adventure_driver_program);
+@@ -132,6 +203,9 @@ void adventure_start(int number)
+     memset(&save_state, 0, sizeof save_state);
+     window.page = CLOSED;
+     read_chip();
++#else
++    (void)number;
++#endif
+ }
+ 
+ int adventure_run_frame(unsigned buttons, uint32_t *picture, int16_t *sound)
+diff --git a/source/portable/collection/adventures.h b/source/portable/collection/adventures.h
+index 9f7ebc3..e164de2 100644
+--- a/source/portable/collection/adventures.h
++++ b/source/portable/collection/adventures.h
+@@ -3,6 +3,13 @@
+ #define ADVENTURES_H
+ #include <stdint.h>
+ #include "game.h"
++#include "originals.h"
++
++/* Older generated headers had every adventure enabled. */
++#ifndef PSC_TA_MASK
++#define PSC_TA_MASK 0xff
++#endif
++#define TA_AVAILABLE(number) ((PSC_TA_MASK & (1u << (number))) != 0)
+ 
+ enum AdventureNumber { ANNE, RUDGER, KINDS, SHILKA, AMIA, HUEY, EUSIS, NEI, ADVENTURES };
+ 
+diff --git a/source/portable/collection/collection.c b/source/portable/collection/collection.c
+index cd4db3b..91de9f7 100644
+--- a/source/portable/collection/collection.c
++++ b/source/portable/collection/collection.c
+@@ -30,13 +30,38 @@ static uint32_t little32(const uint8_t *p)
+     return (uint32_t)p[0] | (uint32_t)p[1] << 8 | (uint32_t)p[2] << 16 | (uint32_t)p[3] << 24;
+ }
+ 
++/* Build-time/runtime inputs must agree. Uses a small stack-local table;
++ * no zlib dependency for native Windows or libretro builds. */
++#ifdef PSC_COLLECTION_CRC32
++static uint32_t collection_crc32(const uint8_t *p, size_t size)
++{
++    uint32_t table[256];
++    for (unsigned i = 0; i < 256; i++) {
++        uint32_t crc = i;
++        for (int bit = 0; bit < 8; bit++)
++            crc = (crc >> 1) ^ (0xedb88320u & (0u - (crc & 1u)));
++        table[i] = crc;
++    }
++    uint32_t crc = 0xffffffffu;
++    while (size--)
++        crc = table[(crc ^ *p++) & 255u] ^ (crc >> 8);
++    return ~crc;
++}
++#endif
++
+ int collection_rom_layout_ok(const uint8_t *rom, size_t size)
+ {
+     if (!rom || size != COLLECTION_SIZE)
+         return 0;
++#ifdef PSC_COLLECTION_CRC32
++    if (collection_crc32(rom, size) != PSC_COLLECTION_CRC32)
++        return 0;
++#endif
+     for (unsigned game = 0; game < ADVENTURES; game++) {
++        if (!TA_AVAILABLE(game))
++            continue;
+         uint32_t table = little32(rom + ADVENTURE_DIR_OFFSET + ADVENTURE_DIR_ENTRY * game + 4) - ADVENTURE_ROM_BASE;
+-        if (table > size - 4 * (ADVENTURE_SIZE / ADVENTURE_PIECE_SIZE))
++        if ((table & 3) || table > size - 4 * (ADVENTURE_SIZE / ADVENTURE_PIECE_SIZE))
+             return 0;
+         for (unsigned piece = 0; piece < ADVENTURE_SIZE / ADVENTURE_PIECE_SIZE; piece++) {
+             uint32_t address = (little32(rom + table + 4 * piece) & ~1u) - ADVENTURE_ROM_BASE;
+diff --git a/source/portable/collection/games.c b/source/portable/collection/games.c
+index b2b9dc2..bc24dcb 100644
+--- a/source/portable/collection/games.c
++++ b/source/portable/collection/games.c
+@@ -7,7 +7,7 @@
+ 
+ #define MASTER_SYSTEM SMS_WIDTH, SMS_HEIGHT, eightbit_start, eightbit_run_frame, eightbit_visit_state, eightbit_state_restored
+ #define GAME_GEAR     GG_WIDTH, GG_HEIGHT, eightbit_start, eightbit_run_frame, eightbit_visit_state, eightbit_state_restored
+-#define TEXT          MD_MOST_COLUMNS, MD_VISIBLE_LINES, adventure_start, adventure_run_frame, adventure_visit_state, md_state_restored
++#define TEXT(there)   MD_MOST_COLUMNS, MD_VISIBLE_LINES, there ? adventure_start : 0, adventure_run_frame, adventure_visit_state, md_state_restored
+ #define MEGA_DRIVE(there) MD_MOST_COLUMNS, MD_VISIBLE_LINES, there ? megadrive_start : 0, megadrive_run_frame, megadrive_visit_state, megadrive_state_restored
+ 
+ const struct Game games[] = {
+@@ -17,13 +17,13 @@ const struct Game games[] = {
+     { "PHANTASY STAR IV", "MEGA DRIVE", 1, PHANTASY_STAR_4, MEGA_DRIVE(HAS_PHANTASY_STAR_4) },
+     { "PHANTASY STAR ADVENTURE", "GAME GEAR", 0, ADVENTURE, GAME_GEAR },
+     { "PHANTASY STAR GAIDEN", "GAME GEAR", 0, GAIDEN, GAME_GEAR },
+-    { "PSII TEXT ADVENTURE ANNE", "MEGA CD", 0, ANNE, TEXT },
+-    { "PSII TEXT ADVENTURE RUDGER", "MEGA CD", 0, RUDGER, TEXT },
+-    { "PSII TEXT ADVENTURE KINDS", "MEGA CD", 0, KINDS, TEXT },
+-    { "PSII TEXT ADVENTURE SHILKA", "MEGA CD", 0, SHILKA, TEXT },
+-    { "PSII TEXT ADVENTURE AMIA", "MEGA CD", 0, AMIA, TEXT },
+-    { "PSII TEXT ADVENTURE HUEY", "MEGA CD", 0, HUEY, TEXT },
+-    { "PSII TEXT ADVENTURE EUSIS", "MEGA CD", 0, EUSIS, TEXT },
+-    { "PSII TEXT ADVENTURE NEI", "MEGA CD", 0, NEI, TEXT },
++    { "PSII TEXT ADVENTURE ANNE", "MEGA CD", 0, ANNE, TEXT(TA_AVAILABLE(ANNE)) },
++    { "PSII TEXT ADVENTURE RUDGER", "MEGA CD", 0, RUDGER, TEXT(TA_AVAILABLE(RUDGER)) },
++    { "PSII TEXT ADVENTURE KINDS", "MEGA CD", 0, KINDS, TEXT(TA_AVAILABLE(KINDS)) },
++    { "PSII TEXT ADVENTURE SHILKA", "MEGA CD", 0, SHILKA, TEXT(TA_AVAILABLE(SHILKA)) },
++    { "PSII TEXT ADVENTURE AMIA", "MEGA CD", 0, AMIA, TEXT(TA_AVAILABLE(AMIA)) },
++    { "PSII TEXT ADVENTURE HUEY", "MEGA CD", 0, HUEY, TEXT(TA_AVAILABLE(HUEY)) },
++    { "PSII TEXT ADVENTURE EUSIS", "MEGA CD", 0, EUSIS, TEXT(TA_AVAILABLE(EUSIS)) },
++    { "PSII TEXT ADVENTURE NEI", "MEGA CD", 0, NEI, TEXT(TA_AVAILABLE(NEI)) },
+     { 0 },
+ };
+diff --git a/source/portable/input_selection.py b/source/portable/input_selection.py
+new file mode 100644
+index 0000000..d93e57a
+--- /dev/null
++++ b/source/portable/input_selection.py
+@@ -0,0 +1,46 @@
++"""Input preflight for the portable builder.
++
++The collection image remains a shared dependency. A zero/erased directory
++entry or piece is absent. Unexpected nonzero pointers are corruption,
++not a license to swallow an input error.
++"""
++import struct
++
++COLLECTION_SIZE = 0x2000000
++BASE = 0x08000000
++TA_DIR = 0x5414
++TA_COUNT = 8
++PIECE = 0x1000
++PIECES = 64
++FULL_MASK = (1 << TA_COUNT) - 1
++ABSENT = (0, 0xffffffff)
++
++
++def adventure_mask(rom, mode="auto"):
++    if len(rom) != COLLECTION_SIZE:
++        raise ValueError("collection input must be exactly 32 MiB")
++    if mode == "none":
++        return 0
++    if mode not in ("auto", "all"):
++        raise ValueError("unknown text-adventure selection")
++    mask = 0
++    for index in range(TA_COUNT):
++        pointer, = struct.unpack_from("<I", rom, TA_DIR + 16 * index + 4)
++        if pointer in ABSENT:
++            continue
++        offset = pointer - BASE
++        if offset < 0 or offset > len(rom) - PIECES * 4 or offset & 3:
++            raise ValueError(f"text-adventure {index + 1}: invalid piece table")
++        missing = False
++        for pointer in struct.unpack_from("<64I", rom, offset):
++            if pointer in ABSENT:
++                missing = True
++                continue
++            offset = (pointer & ~1) - BASE
++            if offset < 0 or offset > len(rom) - PIECE:
++                raise ValueError(f"text-adventure {index + 1}: invalid piece address")
++        if not missing:
++            mask |= 1 << index
++    if mode == "all" and mask != FULL_MASK:
++        raise ValueError("all eight embedded text adventures are required")
++    return mask
+diff --git a/source/portable/programs.py b/source/portable/programs.py
+index ef998a5..f7e9559 100644
+--- a/source/portable/programs.py
++++ b/source/portable/programs.py
+@@ -4,6 +4,7 @@ Each one is a cartridge image inside the finished ROM.  places/NAME.txt are the
+ computed jumps; test/lockstep.c and test/lockstep_md.c collect them.
+ """
+ import os
++import hashlib
+ import struct
+ import zlib
+ from dataclasses import dataclass, field
+@@ -275,13 +276,27 @@ ORIGINALS = [
+ ]
+ 
+ 
++# SHA-256 values from the exact verified original inputs. The CRC32
++# remains a useful identification hint; it is not the identity check.
++ORIGINAL_SHA256 = {
++    "phantasy_star_2": "a0bd97f5aaa67301923ccc367511606bd3471ea9542919165311d4a23a2b696b",
++    "phantasy_star_3": "cb837a2b10b8d219d844a55d8ec25581a57152f5ee8361ab62389354170a21d5",
++    "phantasy_star_4": "511f35cc11f88316f8b8940e28ab298bd75a4da193672a80172884d6eb913b6a",
++}
++
++
+ def find_originals(folder):
+-    """The images that are there: (original, image)."""
++    """Identify available originals by exact hash, under any filename."""
+     images = {}
++    expected = {sha: name for name, sha in ORIGINAL_SHA256.items()}
++    sizes = {0xC0000, 0x300000}
+     for name in sorted(os.listdir(folder)) if folder and os.path.isdir(folder) else []:
+         path = os.path.join(folder, name)
+-        if os.path.isfile(path):
+-            with open(path, "rb") as image_file:
+-                data = image_file.read()
+-            images[zlib.crc32(data)] = data
+-    return [(original, original.changed(images[original.crc32])) for original in ORIGINALS if original.crc32 in images]
++        if not os.path.isfile(path) or os.path.getsize(path) not in sizes:
++            continue
++        with open(path, "rb") as image_file:
++            data = image_file.read()
++        identity = expected.get(hashlib.sha256(data).hexdigest())
++        if identity:
++            images[identity] = data
++    return [(o, o.changed(images[o.name])) for o in ORIGINALS if o.name in images]
+diff --git a/source/portable/test/checksums.c b/source/portable/test/checksums.c
+index 272db85..7dcd954 100644
+--- a/source/portable/test/checksums.c
++++ b/source/portable/test/checksums.c
+@@ -8,6 +8,7 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include "collection.h"
++#include "game.h"
+ #include "keys.h"
+ 
+ static uint32_t picture[MOST_PIXELS];
+@@ -67,14 +68,21 @@ int main(int count, char **words)
+     uint8_t *rom = malloc(COLLECTION_SIZE);
+     FILE *file = count > 1 ? fopen(words[1], "rb") : 0;
+ 
+-    if (!file || fread(rom, 1, COLLECTION_SIZE, file) != COLLECTION_SIZE) {
++    if (!rom || !file || fread(rom, 1, COLLECTION_SIZE, file) != COLLECTION_SIZE ||
++        fgetc(file) != EOF || !collection_rom_layout_ok(rom, COLLECTION_SIZE)) {
+         fprintf(stderr, "usage: checksums COLLECTION.gba [frames]\n");
+         return 1;
+     }
+     for (int game = 0; game < MAIN_GAMES + MORE_GAMES; game++) {
++        if (!games[game].start) {
++            printf("SKIP: %s (input disabled or missing)\n", games[game].title);
++            continue;
++        }
+         collection_start(rom);
+         play(game < MAIN_GAMES ? game : MAIN_GAMES, game < MAIN_GAMES ? -1 : game - MAIN_GAMES, frames);
+         collection_end();
+     }
++    fclose(file);
++    free(rom);
+     return 0;
+ }
+diff --git a/source/portable/test/lockstep_md.c b/source/portable/test/lockstep_md.c
+index c5b3a22..2042fe8 100644
+--- a/source/portable/test/lockstep_md.c
++++ b/source/portable/test/lockstep_md.c
+@@ -359,7 +359,7 @@ static const struct M68kProgram *start_game(const char *name)
+     static const char *const originals[MEGADRIVE_GAMES] = { "psii", "psiii", "psiv" };
+ 
+     for (int i = 0; i < ADVENTURES; i++)
+-        if (!strcmp(name, adventures[i])) {
++        if (!strcmp(name, adventures[i]) && adventure_programs[i]) {
+             adventure_start(i);
+             return adventure_programs[i];
+         }
