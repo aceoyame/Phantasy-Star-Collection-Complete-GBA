@@ -59,6 +59,7 @@ def prepare(archive, out, generations=False):
         for name, sha in expected.items():
             if digest(work/name)!=sha: raise ValueError("checkpoint mismatch: "+name)
         apply(work,CHECKPOINT/"partial-inputs.patch")
+        apply(work,CHECKPOINT/"gba-extra-selection.patch")
         shutil.copytree(CHECKPOINT/"audit",work/"audit",dirs_exist_ok=True)
         if generations:
             for name in ("generations.patch","phase2.patch"):
