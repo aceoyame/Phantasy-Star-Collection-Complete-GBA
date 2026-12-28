@@ -1,0 +1,100 @@
+diff --git a/source/ingame/generations.h b/source/ingame/generations.h
+index 36ce139..7412153 100644
+--- a/source/ingame/generations.h
++++ b/source/ingame/generations.h
+@@ -20,13 +20,19 @@ static inline void generation_line(char *out, unsigned slot, unsigned hp, unsign
+     *out++ = ' ';
+     fmt_dec(out, resource, 1);
+ }
+-enum GenerationView { GEN_HP, GEN_RESOURCE, GEN_BAG, GEN_VIEW_COUNT };
++enum GenerationView { GEN_HP, GEN_RESOURCE, GEN_BAG, GEN_GEAR, GEN_VIEW_COUNT };
+ 
+ static inline int generation_turn(int view, int step)
+ {
+     return (view + step + GEN_VIEW_COUNT) % GEN_VIEW_COUNT;
+ }
+ 
++static inline const char *generation_condition(unsigned hp, unsigned max, unsigned condition)
++{
++    if (hp && hp <= max && condition) return "CHECK STATUS";
++    return generation_advice(hp, max);
++}
++
+ static inline const char *generation_resource_advice(unsigned value, unsigned maximum)
+ {
+     if (!maximum && !value) return "NOT USED";
+@@ -46,7 +52,7 @@ static inline void generation_detail(char *out, unsigned slot, char kind, unsign
+     *out++ = '1' + slot;
+     *out++ = ' ';
+     *out++ = kind;
+-    *out++ = kind == 'B' ? 'G' : 'P';
++    *out++ = kind == 'B' ? 'G' : kind == 'E' ? 'Q' : 'P';
+     *out++ = ' ';
+     fmt_dec(fmt_str(fmt_dec(out, value, 1), " OF "), maximum, 1);
+ }
+diff --git a/source/ingame/ps1_menu.c b/source/ingame/ps1_menu.c
+index d6f71be..d5dbb55 100644
+--- a/source/ingame/ps1_menu.c
++++ b/source/ingame/ps1_menu.c
+@@ -190,12 +190,25 @@ static __attribute__((noinline,section(".generation_helpers"))) void write_gener
+         u32 person = PS1_RECORD(who);
+         if (!Z8(person + S_LEVEL))
+             continue;
+-        unsigned value = Z8(person + (view == GEN_HP ? S_HP : S_MP));
+-        unsigned maximum = Z8(person + (view == GEN_HP ? S_MAX_HP : S_MAX_MP));
+-        generation_detail(line, who, view == GEN_HP ? 'H' : 'M', value, maximum);
++        unsigned value, maximum;
++        const char *advice;
++        char kind;
++        if (view == GEN_GEAR) {
++            value = 0;
++            for (int slot = 0; slot < 3; slot++) value += !!Z8(person + S_WORN + slot);
++            maximum = 3;
++            advice = "SLOTS USED";
++            kind = 'E';
++        } else {
++            value = Z8(person + (view == GEN_HP ? S_HP : S_MP));
++            maximum = Z8(person + (view == GEN_HP ? S_MAX_HP : S_MAX_MP));
++            advice = view == GEN_HP ? generation_condition(value, maximum, Z8(person + S_STATE) || !Z8(person + S_ALIVE)) :
++                                     generation_resource_advice(value, maximum);
++            kind = view == GEN_HP ? 'H' : 'M';
++        }
++        generation_detail(line, who, kind, value, maximum);
+         write_text(row++, 1, line);
+-        write_text(row++, 2, view == GEN_HP ? generation_advice(value, maximum) :
+-                                             generation_resource_advice(value, maximum));
++        write_text(row++, 2, advice);
+     }
+     if (!row)
+         write_text(0, 1, "No active party");
+diff --git a/source/ingame/start.c b/source/ingame/start.c
+index b170b71..7ca1ec8 100644
+--- a/source/ingame/start.c
++++ b/source/ingame/start.c
+@@ -87,7 +87,7 @@ static __attribute__((noinline,section(".generation_helpers"))) void generations
+         int row = 3;
+         char line[24];
+         ui_window(1, 1, 28, 12);
+-        ui_text(3, 2, view == GEN_HP ? "PARTY HP" : view == GEN_RESOURCE ? "PARTY TP" : "PARTY BAGS");
++        ui_text(3, 2, view == GEN_HP ? "PARTY HP" : view == GEN_RESOURCE ? "PARTY TP" : view == GEN_BAG ? "PARTY BAGS" : "PARTY GEAR");
+         for (int place = 0; place <= PARTY_LAST && place < BIGGEST_PARTY; place++) {
+             unsigned who = PARTY(place);
+             if (who >= PEOPLE || (seen & (1u << who)))
+@@ -104,10 +104,16 @@ static __attribute__((noinline,section(".generation_helpers"))) void generations
+                 maximum = THING_PLACES;
+                 advice = generation_bag_advice(value, maximum);
+                 kind = 'B';
++            } else if (view == GEN_GEAR) {
++                value = 0;
++                for (int slot = 0; slot < WORN_PLACES; slot++) value += !!(G8(person + P_WORN + slot) & ITEM_MASK);
++                maximum = WORN_PLACES;
++                advice = "SLOTS USED";
++                kind = 'E';
+             } else {
+                 value = G16(person + (view == GEN_HP ? P_HP : P_TP));
+                 maximum = G16(person + (view == GEN_HP ? P_MAX_HP : P_MAX_TP));
+-                advice = view == GEN_HP ? generation_advice(value, maximum) : generation_resource_advice(value, maximum);
++                advice = view == GEN_HP ? generation_condition(value, maximum, G16(person + P_STATUS)) : generation_resource_advice(value, maximum);
+                 kind = view == GEN_HP ? 'H' : 'T';
+             }
+             generation_detail(line, place, kind, value, maximum);

@@ -62,7 +62,7 @@ def prepare(archive, out, generations=False):
         apply(work,CHECKPOINT/"gba-extra-selection.patch")
         shutil.copytree(CHECKPOINT/"audit",work/"audit",dirs_exist_ok=True)
         if generations:
-            for name in ("generations.patch","phase2.patch"):
+            for name in ("generations.patch","phase2.patch","phase3.patch"):
                 apply(work,EXPERIMENT/name)
             for name in ("generations_fixture.c","run_generations.sh"):
                 shutil.copyfile(EXPERIMENT/name,work/"audit"/name)
