@@ -1,0 +1,197 @@
+diff --git a/source/build.py b/source/build.py
+index 15fe285..444b953 100644
+--- a/source/build.py
++++ b/source/build.py
+@@ -26,6 +26,8 @@ import zlib
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.path[:0] = [HERE, os.path.join(HERE, "ingame"), os.path.join(HERE, "art")]
+ 
++import gba_extra_selection
++from portable.input_selection import adventure_mask
+ import adventures                                         # noqa: E402  (the path has to be set first)
+ import install                                            # noqa: E402
+ import native8                                            # noqa: E402
+@@ -78,10 +80,12 @@ def load_pictures():
+     return pictures
+ 
+ 
+-def build_lane(lane, base, pictures, production):
++def build_lane(lane, base, pictures, production, ta_mask=0xFF):
+     path = os.path.join(base, BASE.format(lane=lane))
+     rom = Rom(verify_base(path, lane), lane)
+-    for game in (adventures, psii, psiii, psiv, gaiden, window, psi_screen):
++    if ta_mask:
++        adventures.apply(rom)
++    for game in (psii, psiii, psiv, gaiden, window, psi_screen):
+         game.apply(rom)
+     room = install.apply(rom, production)
+     art_report = psc_art.put(rom.data, pictures)
+@@ -97,7 +101,9 @@ def build_lane(lane, base, pictures, production):
+ 
+     if len(rom.data) != ROM_SIZE:
+         raise ValueError("the ROM must be exactly 32 MiB")
+-    adventures.check(rom)
++    if ta_mask:
++        adventures.check(rom)
++    gba_extra_selection.apply(rom, ta_mask)
+     print(f"{lane}: {rom.changes} changes, menus {room['bytes of code']} bytes, {room['bytes left']} bytes left")
+     return rom.data, art_report
+ 
+@@ -109,20 +115,34 @@ def main():
+     parser.add_argument("--production", action="store_true", help="debug menus open with New Game Plus only")
+     parser.add_argument("--require-all-lanes", action="store_true", help="require both verified base files")
+     parser.add_argument("--plan-only", action="store_true", help="verify inputs and emit a report without building")
++    parser.add_argument("--adventures", choices=("auto", "none", "all"), default="auto",
++                        help="auto: available embedded adventures; none: disable all; all: require all eight")
++    parser.add_argument("--ta-mask", type=lambda s: int(s, 0), metavar="MASK",
++                        help="optional eight-bit inclusion mask, bit 0=Anne, bit 7=Nei")
+     args = parser.parse_args()
++    if args.ta_mask is not None and (not 0 <= args.ta_mask <= 0xff or args.adventures == "all"):
++        parser.error("--ta-mask requires 0..255 and cannot be used with --adventures all")
+ 
+     os.makedirs(args.out, exist_ok=True)
+     try:
+         available, missing = available_lanes(args.base)
+     except (OSError, ValueError) as exc:
+         parser.error(str(exc))
++    masks = {}
++    try:
++        for lane in available:
++            data = verify_base(os.path.join(args.base, BASE.format(lane=lane)), lane)
++            selected = adventure_mask(data, args.adventures)
++            masks[lane] = selected if args.ta_mask is None else selected & args.ta_mask
++    except (OSError, ValueError) as exc:
++        parser.error(str(exc))
+     if args.require_all_lanes and missing:
+         parser.error("missing required base lanes: " + ", ".join(missing))
+     report_name = "build_production.json" if args.production else "build.json"
+     report_path = os.path.join(args.out, report_name)
+     result = {}
+     report = {"release": RELEASE, "roms": result, "available": available,
+-              "missing": missing, "status": "planned"}
++              "missing": missing, "text_adventure_masks": masks, "status": "planned"}
+     def write_report():
+         temporary = report_path + ".tmp"
+         with open(temporary, "w", encoding="utf-8") as file:
+@@ -137,8 +157,9 @@ def main():
+     pictures = load_pictures()
+     art_report = []
+     for lane in available:
+-        data, art_report = build_lane(lane, args.base, pictures, args.production)
+-        name = f"PSC_0608_{RELEASE}_{lane}{'_PRODUCTION' if args.production else ''}.gba"
++        data, art_report = build_lane(lane, args.base, pictures, args.production, masks[lane])
++        suffix = "" if masks[lane] == 0xff else f"_TA{masks[lane]:02X}"
++        name = f"PSC_0608_{RELEASE}_{lane}{'_PRODUCTION' if args.production else ''}{suffix}.gba"
+         with open(os.path.join(args.out, name), "wb") as rom_file:
+             rom_file.write(data)
+         result[lane] = {"file": name, "crc32": f"{zlib.crc32(data):08X}", "sha256": hashlib.sha256(data).hexdigest()}
+diff --git a/source/gba_extra_selection.py b/source/gba_extra_selection.py
+new file mode 100644
+index 0000000..40b62cb
+--- /dev/null
++++ b/source/gba_extra_selection.py
+@@ -0,0 +1,79 @@
++"""Index-stable availability gate for the existing 'More games' launcher.
++
++The R2 parents have a ten-row table (Adventure, Gaiden and eight TA rows).
++Disabled TA entries retain their original slot number; attempting to select
++one returns to the input loop before cartridge parameters are written.
++No game data is erased or relocated. The aggregate parent is still required.
++"""
++from struct import pack, unpack_from
++from rompatch import ROM_BASE, PatchError
++
++TABLE = ROM_BASE + 0x53F4
++HOOK = ROM_BASE + 0x5180
++CAVE = ROM_BASE + 0x5770
++CAVE_END = ROM_BASE + 0x5890
++LOOP = ROM_BASE + 0x510C
++CONTINUE = ROM_BASE + 0x5184
++NAMES = ("ANNE", "RUDGER", "KINDS", "SHILKA", "AMIA", "HUEY", "EUSIS", "NEI")
++MARKER = b"PTA1"
++
++def branch(src, dst):
++    delta = dst - (src + 4)
++    if delta % 2 or not -2048 <= delta <= 2046:
++        raise PatchError("launcher branch out of range")
++    return 0xE000 | ((delta // 2) & 0x7FF)
++
++def ldr_literal(at, rd, target):
++    delta = target - ((at + 4) & ~3)
++    if delta < 0 or delta > 1020 or delta % 4:
++        raise PatchError("launcher literal out of range")
++    return 0x4800 | rd << 8 | delta // 4
++
++def conditional(src, dst, opcode):
++    delta = dst - (src + 4)
++    if delta % 2 or not -256 <= delta <= 254:
++        raise PatchError("launcher conditional branch out of range")
++    return opcode | ((delta // 2) & 0xff)
++
++def gate_code(mask):
++    if not 0 <= mask <= 0xFF:
++        raise ValueError("TA mask must fit eight bits")
++    nav, literal, disabled = CAVE + 28, CAVE + 32, CAVE + 22
++    code = (
++        ldr_literal(CAVE, 1, nav), 0x6848,                   # r1=menu state, r0=selected row
++        0x2809, conditional(CAVE+6, disabled, 0xD800),    # reject invalid index
++        ldr_literal(CAVE+8, 2, literal), 0x40C2,           # r2=availability >> row
++        0x2101, 0x420A,                                   # test low bit
++        conditional(CAVE+16, disabled, 0xD000),
++        ldr_literal(CAVE+18, 1, nav), branch(CAVE+20, CONTINUE),
++        0x0030, branch(CAVE+24, LOOP), 0x46C0,             # restore held keys; stay in menu
++    )
++    return pack("<14HII", *code, 0x02000000, (mask << 2) | 3) + MARKER + bytes([mask, mask ^ 0xff])
++
++def apply(rom, mask):
++    if mask == 0xFF:
++        return
++    # Full parent SHA-256 is checked by build.py. Also fail closed on a relocated
++    # launcher or already-used cave, and verify the expected dispatcher bytes.
++    if rom.read(HOOK, 4) != bytes.fromhex("1a494868"):
++        raise PatchError("additional-games launcher hook not recognized")
++    if any(rom.read(CAVE, CAVE_END-CAVE)):
++        raise PatchError("additional-games launcher cave is occupied")
++    data = bytearray(gate_code(mask))
++    names = []
++    for i, name in enumerate(NAMES):
++        if mask & (1 << i):
++            continue
++        at=TABLE + 16*(i+2)
++        old=rom.read(at,4)
++        pointer,=unpack_from("<I",old)
++        if not ROM_BASE+0x5600 <= pointer < CAVE:
++            raise PatchError("additional-games title pointer not recognized")
++        names.append((at,old,pack("<I",CAVE+len(data))))
++        data.extend(("MISSING " + name).encode("ascii")+b"\0")
++    if CAVE + len(data) > CAVE_END:
++        raise PatchError("additional-games gate does not fit")
++    rom.place(CAVE,bytes(data),CAVE_END)
++    for at,old,new in names:
++        rom.replace(at,old,new)
++    rom.replace(HOOK,bytes.fromhex("1a494868"),pack("<HH",branch(HOOK,CAVE),0x46C0))
+diff --git a/source/portable/input_selection.py b/source/portable/input_selection.py
+index d93e57a..09f360b 100644
+--- a/source/portable/input_selection.py
++++ b/source/portable/input_selection.py
+@@ -14,6 +14,8 @@ PIECE = 0x1000
+ PIECES = 64
+ FULL_MASK = (1 << TA_COUNT) - 1
+ ABSENT = (0, 0xffffffff)
++GBA_SELECTION = 0x5794
++GBA_MARKER = b"PTA1"
+ 
+ 
+ def adventure_mask(rom, mode="auto"):
+@@ -41,6 +43,11 @@ def adventure_mask(rom, mode="auto"):
+                 raise ValueError(f"text-adventure {index + 1}: invalid piece address")
+         if not missing:
+             mask |= 1 << index
++    if rom[GBA_SELECTION:GBA_SELECTION+4] == GBA_MARKER:
++        declared, check = rom[GBA_SELECTION+4:GBA_SELECTION+6]
++        if declared ^ check != FULL_MASK:
++            raise ValueError("invalid GBA availability marker")
++        mask &= declared
+     if mode == "all" and mask != FULL_MASK:
+         raise ValueError("all eight embedded text adventures are required")
+     return mask
