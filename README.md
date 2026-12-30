@@ -2,7 +2,7 @@
 
 It always bugged me that the GBA got a Phantasy Star Collection and they left IV off of it. So I added IV. At some point I figured if I was going to call it complete I might as well put the Game Gear games and all eight of the Phantasy Star II Text Adventures on there as well.
 
-That puts it at 14 games in one 32 MB GBA ROM. There are also Windows and Linux versions, RetroArch cores, and experimental DS and 3DS builds. To re-iterate, any platform that is not GBA is experimental and needs testing. Nothing bad should happen of course but I can't vouch for the quality of those yet as I did all of my testing in GBA
+That puts it at 14 games on one 32 MB GBA ROM. There are also Windows and Linux versions, RetroArch cores, and experimental DS and 3DS builds. To re-iterate, any platform that is not GBA is experimental and needs testing. Nothing bad should happen of course but I can't vouch for the quality of those yet as I did all of my testing in GBA
 
 
 ## AI Disclosure - This was an AI assisted project done over the course of 6 months with heavy personal involvement. 
