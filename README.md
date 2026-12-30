@@ -4,7 +4,7 @@ It always bugged me that the GBA got a Phantasy Star Collection and they left IV
 
 That puts it at 14 games in one 32 MB GBA ROM. I still want this to work on an actual GBA, right down to the Micro. There are also Windows and Linux versions, RetroArch cores for both, and experimental DS and 3DS builds.
 
-This is R26. I'm still testing it. Back up your save before trying a new build.
+This is the 1.0 launch of Phantasy Star Collection Complete, based on R26. Back up your save before switching builds. The DS and 3DS versions remain experimental, and the latest 3DS display changes are available in source.
 
 ## What's on here
 
