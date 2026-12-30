@@ -1,4 +1,4 @@
-"""IV-16. Restore breath sequences and remove Mainline background row stalls."""
+"""IV-16. Restore breath sequences and remove Resized background row stalls."""
 from pathlib import Path
 import hashlib
 import json
@@ -99,7 +99,7 @@ def install_rows(rom):
 
     def place(addr, data):
         if addr % 4 or addr < 0x09F40000 or addr + len(data) > 0x0A000000:
-            raise PatchError("Invalid mainline row placement")
+            raise PatchError("Invalid resized row placement")
         rom.replace(addr, b"\xff" * len(data), data)
 
     rows = bytearray()
@@ -138,5 +138,5 @@ def install_rows(rom):
 
 def apply(rom):
     install_poses(rom)
-    if rom.lane == "MAINLINE":
+    if rom.lane == "RESIZED":
         install_rows(rom)

@@ -17,7 +17,7 @@ phantasy_star/collection.sav           your save, the same file as on the GBA; c
 
 Buttons are those of the GBA. X and Y do nothing.
 
-**The upper screen** shows the game. **LARGE** on the lower screen fills it (254 x 183 dots); **SHARP** goes back to the exact 240 x 160. The choice is kept.
+**The upper screen** shows the game. **LARGE** on the lower screen uses the near-full-screen renderer (254 x 183 pixels) and **SHARP** goes back to the exact 240 x 160. The DS LCD is 256 x 192 (4:3). LARGE uses the existing near-full-screen affine display path, with a narrow border to keep its two alternating rendering paths aligned. The choice is kept.
 
 **The lower screen** shows
 

@@ -29,5 +29,19 @@ int main(int argc,char **argv) {
     uint8_t out[2];file_fill(argv[2],3,7);assert(!read_file(argv[2],out,2));
     file_fill(argv[2],1,7);assert(!read_file(argv[2],out,2));
     file_fill(argv[2],2,7);assert(read_file(argv[2],out,2)&&out[0]==7&&out[1]==7);
-    puts("PASS: exact-size file reads; missing/malformed/oversized/unreadable saves; valid atomic round trip");
+    window_file=argv[1];
+    FILE *settings=fopen(window_file,"w"); assert(settings);
+    fputs("picture=1 full=1\n",settings); assert(!fclose(settings));
+    read_window();
+    assert(picture_mode==PICTURE_4_3 && is_full_screen==1 && filter==FILTER_NEAREST && scanlines==0 && resolution==0);
+    settings=fopen(window_file,"w"); assert(settings);
+    fputs("picture=2 full=0\nfilter=1 scanlines=2 resolution=3\n",settings); assert(!fclose(settings));
+    read_window();
+    assert(picture_mode==PICTURE_FULL && !is_full_screen && filter==FILTER_LINEAR && scanlines==SCANLINES_STRONG && resolution==3);
+    settings=fopen(window_file,"w"); assert(settings);
+    fputs("picture=99 full=0\nfilter=9 scanlines=-1 resolution=42\n",settings); assert(!fclose(settings));
+    read_window();
+    assert(picture_mode==PICTURE_FULL && filter==FILTER_LINEAR && scanlines==SCANLINES_STRONG && resolution==3);
+    assert(!remove(window_file));
+    puts("PASS: exact-size file reads; missing/malformed/oversized/unreadable saves; valid atomic round trip; old/new display settings");
 }

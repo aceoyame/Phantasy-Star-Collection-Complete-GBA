@@ -1,12 +1,12 @@
-"""fields - the battlefields of Phantasy Star IV as pictures: the small ones that the GBA version has, and those of Stage26.
+"""fields - the battlefields of Phantasy Star IV as pictures: the small ones that the GBA version has, and those of Scaled.
 
 The GBA version keeps 32 finished pictures of 240 x 160 dots: the battlefields of the original squeezed to three quarters across and
-five sevenths down.  Stage26 throws them away and unpacks the battlefields of the original while a fight begins (battle_background.c).
-This module makes the same picture as Stage26 while the ROM is built, and packs it in the form of the GBA version.  So a ROM whose
-fights are those of Mainline can have the battlefields of Stage26 without a line of new code.
+five sevenths down.  Scaled throws them away and unpacks the battlefields of the original while a fight begins (battle_background.c).
+This module makes the same picture as Scaled while the ROM is built, and packs it in the form of the GBA version.  So a ROM whose
+fights are those of Resized can have the battlefields of Scaled without a line of new code.
 
     small(rom, n)      the picture that the ROM has now: 160 lines of 240 colour numbers
-    full_size(rom, n)  the picture of Stage26: battlefields.h says which 140 lines of the original it shows
+    full_size(rom, n)  the picture of Scaled: battlefields.h says which 140 lines of the original it shows
     pack(pictures)     all 32 in the form of the ROM
 
 How the GBA version packs: 32 words, for each picture its place; at that place 160 halfwords, for each line its place behind the
@@ -78,7 +78,7 @@ def small(rom, number):
     return [unpack_line(data, struct.unpack_from("<H", data, 2 * line)[0]) for line in range(HEIGHT)]
 
 
-# ---- the pictures of Stage26 ----
+# ---- the pictures of Scaled ----
 
 def shown_lines():
     """battlefields.h: {number of the battlefield: the 140 lines of the original that are shown}"""
@@ -157,7 +157,7 @@ def shared_numbers(rom, number):
 
 
 def in_shared_colours(rom, number, picture):
-    """A picture of Stage26 with the colour numbers of the GBA version."""
+    """A picture of Scaled with the colour numbers of the GBA version."""
     numbers = shared_numbers(rom, number)
     table = bytes(numbers) + bytes([BLACK]) * (256 - len(numbers))
     return [line.translate(table) for line in picture]
@@ -236,7 +236,7 @@ def pack(pictures):
 
 
 def replace(rom, full, wanted=range(COUNT)):
-    """Packs all battlefields again, those with the numbers in `full` as Stage26 shows them.  Nobody needs those that are not wanted: they
+    """Packs all battlefields again, those with the numbers in `full` as Scaled shows them.  Nobody needs those that are not wanted: they
     become black.  Returns the room that is left behind them."""
     pictures = [[bytes([BLACK]) * WIDTH] * HEIGHT if number not in wanted else
                 in_shared_colours(rom, number, full_size(rom, number, keep_first=True)) if number in full else small(rom, number) for number in range(COUNT)]

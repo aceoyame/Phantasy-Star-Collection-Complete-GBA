@@ -1,5 +1,5 @@
 /*
- * battle_destruct.c - Stage26 combination effects hooked around 0x0866AAF8 (0x087F8574):
+ * battle_destruct.c - Scaled combination effects hooked around 0x0866AAF8 (0x087F8574):
  *
  *   DESTRUCT (14) - matches BattleObj_Destruct in ps4.asm (line 82676):
  *     - Uses the resident 9-frame OBJ sheet through orb_picture() so an
@@ -223,7 +223,7 @@ static void begin_combo(u32 combination)
 }
 
 /* loc_3FD38 selects map +0A on the fighter's art list (+0E for Wren).
- * The normal Stage26 tile drawer can render each one at its own party
+ * The normal Scaled tile drawer can render each one at its own party
  * position by giving it that map for the current idle cache entry.
  * Invalidate each borrowed entry immediately. The eighth row of the
  * status panel and all non-party colours are left alone. */
@@ -279,7 +279,7 @@ static void end_combo(void)
     }
 }
 
-/* Hook replacing the direct call to 0x0866AAF8 at 0x087F8574 (Stage26 only). */
+/* Hook replacing the direct call to 0x0866AAF8 at 0x087F8574 (Scaled only). */
 u32 check_combination(u32 a, u32 b, u32 c, u32 combination, u32 target, const u32 *slots, u32 count)
 {
     u32 result;

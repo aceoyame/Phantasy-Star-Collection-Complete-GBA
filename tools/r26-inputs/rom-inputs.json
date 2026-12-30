@@ -2,18 +2,20 @@
   "schema": 1,
   "inputs": [
     {
-      "id": "base_mainline",
+      "id": "base_resized",
       "filename": "PSC_0608_FM_R2_MAINLINE.gba",
-      "description": "GBA Mainline parent",
+      "canonical_filename": "PSC_0608_FM_R2_RESIZED.gba",
+      "description": "GBA resized parent",
       "bytes": 33554432,
       "crc32": "F6572C79",
       "sha256": "8132c80bb6bcbb81091727e26672f9597f5726063e2f9d6d45ba9241a4fdf38f",
       "role": "required for this GBA lane"
     },
     {
-      "id": "base_stage26",
+      "id": "base_scaled",
       "filename": "PSC_0608_FM_R2_STAGE26.gba",
-      "description": "GBA Stage26 parent",
+      "canonical_filename": "PSC_0608_FM_R2_SCALED.gba",
+      "description": "GBA scaled parent",
       "bytes": 33554432,
       "crc32": "489F311E",
       "sha256": "2745b6fa6756928254bb3ac636591bdea89a64043217245675fe94d398b9d971",

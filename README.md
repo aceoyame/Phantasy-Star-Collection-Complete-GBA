@@ -10,17 +10,16 @@ This is R26. I'm still testing it. Back up your save before trying a new build.
 
 - **Phantasy Star I, II, III and IV.** They're on the first page of the launcher.
 - **Phantasy Star Adventure and Phantasy Star Gaiden.** Both Game Gear games are under More Games.
-- **Phantasy Star II Text Adventures.** Anne, Rudger, Kinds, Shilka, Amia, Huey, Eusis and Nei. They're under More Games too.
+- **Phantasy Star II Text Adventures.** All eight are under More Games too.
 
 ## What I've added
 
 - **Dungeon maps.** Hit L in a dungeon in I through IV and you'll see where you are and where you've been. You can turn this off in each game's options. IV's world map is separate.
 - **Script.** I left the original scripts selected by default. In I and II you can switch to Generations for extra dialogue, scenes and party conversations. Pick Talk in the game menu or press L outside a dungeon. In II you can put the people you leave at home to work or have them train. III has an Improved option using [ExcalZ's retranslation](https://github.com/ExcalZ/ps3-retranslation).
-- **Generations.** I put the [dialogue and quests](docs/SCRIPT_OPTION.md) from the PS2 remakes of I and II in the source. That includes the town dialogue and shopkeepers. You don't need either disc or a separate download for the scripts.
-- **Nei.** Yes, you can save her in II. You can do it on your first playthrough with either script. You have to actually take her places and talk to people. I put the [details here](docs/PLAYERS_GUIDE.md#saving-nei-phantasy-star-ii) if you want the spoilers.
+- **Generations.** There are extra quests and conversations when you select the Generations script in I or II. That includes the town dialogue and shopkeepers. You don't need either disc or a separate download for the scripts.
 - **Options and New Game Plus.** There are settings for things like experience, money, encounters and names depending on the game. Gaiden in particular needed an encounter rate option. I, II, III, IV and Gaiden have New Game Plus.
 - **Text Adventure saves.** Hit Start at the command list to save, load or delete a save. Each of the eight has its own progress.
-- **Phantasy Star IV.** Start brings up the menu with Save and Options. R is your party menu. I also kept a few different ways to size the battles since fitting a Genesis game on a GBA screen is a bit of a tradeoff.
+- **Phantasy Star IV.** Start brings up the menu with Save and Options. R is your party menu. There are also a few ways to size the battles. Fitting a Genesis game on a GBA screen is a bit of a tradeoff.
 - **DS and 3DS.** I put the dungeon map and party info on the bottom screen. The DS version runs the GBA ROM. The 3DS version is a separate build of the portable code.
 
 The [player's guide](docs/PLAYERS_GUIDE.md) covers the controls and settings in more detail. Here's [what still needs testing](docs/OPEN_ISSUES.md).
@@ -36,15 +35,15 @@ The packages are [build-essential](https://packages.debian.org/trixie/build-esse
 
 ### Which ROMs do I need?
 
-If you're just building the merged GBA version, all you need is the Stage26 R2 file. Mainline is for the resized and proportional layouts. These are earlier builds of this project. The retail GBA cartridge won't work here. The desktop, RetroArch and 3DS builds also use the three Genesis ROMs below.
+If you're just building the merged GBA version, all you need is the scaled R2 file. The resized R2 file is for the resized and proportional layouts. The build accepts the old filenames in the ZIP or the renamed files, PSC_0608_FM_R2_RESIZED.gba and PSC_0608_FM_R2_SCALED.gba. These are earlier builds of this project. The retail GBA cartridge won't work here. The desktop, RetroArch and 3DS builds also use the three Genesis ROMs below.
 
 I keep mine in `PSC_R26_ROMs.zip`. These are the exact filenames and SHA-256 sums so you can check what you've got. The ROMs aren't hosted in this repo. You can use loose files. The ZIP hash changes if you repack it, even if the ROMs are identical.
 
 | ZIP or file inside it | What it's for | SHA-256 |
 | --- | --- | --- |
 | `PSC_R26_ROMs.zip` | Whole archive | `379f34859190cda9ea5e35abb7ff60d6a3fec5254c9cd4aae5809958bbaa0d9a` |
-| `BASE/PSC_0608_FM_R2_MAINLINE.gba` | Mainline resized and proportional | `8132c80bb6bcbb81091727e26672f9597f5726063e2f9d6d45ba9241a4fdf38f` |
-| `BASE/PSC_0608_FM_R2_STAGE26.gba` | Merged and Stage26 scaled | `2745b6fa6756928254bb3ac636591bdea89a64043217245675fe94d398b9d971` |
+| `BASE/PSC_0608_FM_R2_MAINLINE.gba` | Resized and proportional | `8132c80bb6bcbb81091727e26672f9597f5726063e2f9d6d45ba9241a4fdf38f` |
+| `BASE/PSC_0608_FM_R2_STAGE26.gba` | Merged and scaled | `2745b6fa6756928254bb3ac636591bdea89a64043217245675fe94d398b9d971` |
 | `donors/ps2.bin` | Phantasy Star II, USA/Europe Rev A | `a0bd97f5aaa67301923ccc367511606bd3471ea9542919165311d4a23a2b696b` |
 | `donors/ps3.bin` | Phantasy Star III, USA/Europe/Korea | `cb837a2b10b8d219d844a55d8ec25581a57152f5ee8361ab62389354170a21d5` |
 | `donors/ps4.bin` | Phantasy Star IV, USA | `511f35cc11f88316f8b8940e28ab298bd75a4da193672a80172884d6eb913b6a` |
@@ -57,7 +56,7 @@ The [checksum list](tools/r26-inputs/R26_SHA256SUMS.txt) covers the ZIP and each
 
 1. Put the R2 files in `BASE` next to this README. If you have the ZIP, extract it here and the folders will line up.
 2. Run `bash rebuild.sh gba` for the merged version. This checks the finished ROM against the hash above. For all four layouts run `bash rebuild.sh gba-all`.
-3. Look in `out` for the .gba. I use the merged one. It has the Stage26 battle sizes and bosses and keeps the Mainline backgrounds for The Edge.
+3. Look in `out` for the .gba. I use the merged one. It has the scaled battle sizes and bosses and keeps the resized backgrounds for The Edge.
 
 I included the scene pictures, IV effects and both Generations scripts. The game starts on Original. Choose Generations under Script in I or II, or Improved in III. You can change it back whenever you want.
 
@@ -75,7 +74,17 @@ Put the three matching Genesis images for II, III and IV in `donors`. [These are
     python3 source/portable/build_portable.py "$ROM" out/linux program libretro --originals donors --require-all-games --simple-launcher
     python3 source/portable/build_portable.py "$ROM" out/windows program libretro --windows --originals donors --require-all-games --simple-launcher
 
-[SDL2](https://packages.debian.org/trixie/libsdl2-dev) is for the Linux window. [MinGW-w64](https://packages.debian.org/trixie/gcc-mingw-w64-x86-64) builds the Windows files. For the original launcher graphics, run `bash tests/build_vbam.sh` first and leave off `--simple-launcher`. That builds [VBA-M](https://github.com/libretro/vbam-libretro) to capture the launcher. Press F2 to change the picture size and F11 for full screen in the standalone versions.
+[SDL2](https://packages.debian.org/trixie/libsdl2-dev) is for the Linux window. [MinGW-w64](https://packages.debian.org/trixie/gcc-mingw-w64-x86-64) builds the Windows files. For the original launcher graphics, run `bash tests/build_vbam.sh` first and leave off `--simple-launcher`. That builds [VBA-M](https://github.com/libretro/vbam-libretro) to capture the launcher. The standalone versions have display settings that are saved between sessions.
+
+| Key | What it does |
+| --- | --- |
+| F2 | Switch between integer scaling, 4:3, full window and original aspect ratio |
+| F3 | Switch between nearest-neighbor and smooth texture filtering |
+| F4 | Scanlines off, light or strong |
+| F5 | Cycle window resolutions (640×480, 960×720, 1280×960, 1920×1080) |
+| F11 | Toggle fullscreen at the desktop resolution |
+
+RetroArch already provides these settings through its Video and Shader menus.
 
 ### DS and 3DS
 
@@ -90,7 +99,7 @@ For the 3DS, install [devkitARM and libctru](https://devkitpro.org/wiki/Getting_
 
     python3 source/portable/build_portable.py "$ROM" out/3ds --3ds --originals donors --require-all-games --simple-launcher
 
-Put the .3dsx and matching collection.gba in `/3ds/phantasy_star/`. See [3DS setup](docs/NINTENDO_3DS.md) for sound and controls.
+Put the .3dsx and matching collection.gba in `/3ds/phantasy_star/`. Tap Display on the bottom screen to change scaling, texture filtering, scanlines or the size of the viewport. See [3DS setup](docs/NINTENDO_3DS.md) for sound and controls.
 
 ### Patches
 
@@ -108,20 +117,20 @@ The separate `PSC_R26_SuperFW.zip` has the same ROM and patch in its top folder 
 
 I rebuilt all four layouts and verified the dialogue in each ROM against the extracted lines. I also built the merged version without the editable dialogue files to make sure the compiled tables were enough. It matched the original R26 merged build byte for byte. Its CRC32 is `2E429C3A`.
 
-I ran the merged game in mGBA and VBA-M. I checked the Script options, menu rows, dungeon map switches and Nei's first playthrough route in both. I also checked the Linux core and moving saves between versions. I caught a [DS crash in IV](docs/NINTENDO_DS.md#psiv-dungeon-crash-in-r26) in the Tonoe basement. The same walk now works in the test build of melonDS and I can switch the bottom screen between the party and the map in all four games.
+I ran the merged game in mGBA and VBA-M. I checked the Script options, menu rows and dungeon map switches in both. I also checked the Linux core and moving saves between versions. I caught a [DS crash in IV](docs/NINTENDO_DS.md#psiv-dungeon-crash-in-r26) in the Tonoe basement. The same walk now works in the test build of melonDS and I can switch the bottom screen between the party and the map in all four games.
 
 I still need time on the actual consoles, SuperFW, Delta and Windows. I haven't played all 14 games start to finish on this build. Back up your saves.
 
 ### SHA-256 for all four production builds
 
-These are the outputs of `bash rebuild.sh gba-all`. The merged file is the one I renamed `PSC_R26.gba` in the ZIP.
+These are the expected hashes for the four R26 production layouts. Resized and scaled replace the old build names. The names are different, but the GBA layout settings are unchanged. The merged file is the one I renamed `PSC_R26.gba` in the ZIP.
 
 | File | SHA-256 |
 | --- | --- |
-| `PSC_R26-mainline-resized-verbatim-5ae4fbbac78a-production.gba` | `a69b23857e0227bb8d75db6b5055c50e79ea7653ee934cd164116a07c86e1912` |
+| `PSC_R26-resized-verbatim-5ae4fbbac78a-production.gba` | `a69b23857e0227bb8d75db6b5055c50e79ea7653ee934cd164116a07c86e1912` |
 | `PSC_R26-merged-experiment-verbatim-5ae4fbbac78a-production.gba` | `f5cb0beed8f42c0f43a93e7bf9ed971d01d90e539d9e94bf72d7232ab0e7b877` |
 | `PSC_R26-proportional-verbatim-5ae4fbbac78a-production.gba` | `1c9a01e4ffaa24c5e64b925d2d1e626246af57a89832314deeb4d9f277c2e529` |
-| `PSC_R26-stage26-scaled-verbatim-5ae4fbbac78a-production.gba` | `16485547e6686dfe0b6d776bafbcf160058a714e15230eb414f03fd7bfd782f7` |
+| `PSC_R26-scaled-verbatim-5ae4fbbac78a-production.gba` | `16485547e6686dfe0b6d776bafbcf160058a714e15230eb414f03fd7bfd782f7` |
 
 ## Older builds
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Builds the Phantasy Star Collection ROM pair from the base pair (R2).
 
-    python3 build.py BASE_DIR OUT_DIR                 test build: the debug menus are always open.  PSC_R26-mainline-resized.gba and
-                                                      PSC_R26-stage26-scaled.gba
+    python3 build.py BASE_DIR OUT_DIR                 test build: the debug menus are always open.  PSC_R26-resized.gba and
+                                                      PSC_R26-scaled.gba
     python3 build.py BASE_DIR OUT_DIR --production    production build: a debug menu opens when its game has been finished
                                                       once, together with New Game Plus
     python3 build.py BASE_DIR OUT_DIR --preset merged-experiment        one ROM with other battles in IV (battle_choice.py)
@@ -12,11 +12,11 @@
 What is added to the base, in this order (every part explains itself in its own files):
     adventures/  the eight text adventures: sound, speed, saves
     repairs/     repairs and options of the other games
-    window/      PSIV in the GBA's window: camera, story pictures, text window (Stage26)
+    window/      PSIV in the GBA's window: camera, story pictures, text window (Scaled)
     psi_screen/  PSI on the small screen: which lines are shown, clear letters
     ingame/      the menus behind START: options, debug, New Game Plus, the way to save Nei
     art/         the pictures of Nei's story
-    native8/     I, Phantasy Star Adventure and Gaiden as native code instead of interpreted (Stage26)
+    native8/     I, Phantasy Star Adventure and Gaiden as native code instead of interpreted (Scaled)
 
 Needs Python 3 with Pillow, arm-none-eabi-gcc and z80asm (see README.md).
 """
@@ -47,14 +47,23 @@ from repairs import gaiden, psii, psiii, psiv             # noqa: E402
 from rompatch import Rom                                  # noqa: E402
 
 RELEASE = "R26"
-LANES = ("MAINLINE", "STAGE26")
+LANES = ("RESIZED", "SCALED")
 BASE = "PSC_0608_FM_R2_{lane}.gba"
-BASE_CRC32 = {"MAINLINE": 0xF6572C79, "STAGE26": 0x489F311E}
+BASE_CRC32 = {"RESIZED": 0xF6572C79, "SCALED": 0x489F311E}
 ROM_SIZE = 32 * 1024 * 1024
 BASE_SHA256 = {
-    "MAINLINE": "8132c80bb6bcbb81091727e26672f9597f5726063e2f9d6d45ba9241a4fdf38f",
-    "STAGE26": "2745b6fa6756928254bb3ac636591bdea89a64043217245675fe94d398b9d971",
+    "RESIZED": "8132c80bb6bcbb81091727e26672f9597f5726063e2f9d6d45ba9241a4fdf38f",
+    "SCALED": "2745b6fa6756928254bb3ac636591bdea89a64043217245675fe94d398b9d971",
 }
+
+
+# Original R2 archives must remain usable without renaming the files in them.
+def base_path(folder, lane):
+    current = os.path.join(folder, BASE.format(lane=lane))
+    if os.path.exists(current):
+        return current
+    legacy = {"RESIZED": "MAINLINE", "SCALED": "STAGE26"}
+    return os.path.join(folder, BASE.format(lane=legacy[lane]))
 
 
 def verify_base(path, lane):
@@ -68,7 +77,7 @@ def verify_base(path, lane):
 def available_lanes(folder):
     available, missing = [], []
     for lane in LANES:
-        path = os.path.join(folder, BASE.format(lane=lane))
+        path = base_path(folder, lane)
         if not os.path.exists(path):
             missing.append(lane)
             continue
@@ -89,7 +98,7 @@ def load_pictures():
 
 
 def build_lane(lane, base, pictures, production, ta_mask=0xFF, battles=None, generations=True, script_headers=None):
-    path = os.path.join(base, BASE.format(lane=lane))
+    path = base_path(base, lane)
     rom = Rom(verify_base(path, lane), lane)
     rom.battles = None if battles is None or battles.is_lane(lane) else battles
     if ta_mask:
@@ -121,7 +130,7 @@ def build_lane(lane, base, pictures, production, ta_mask=0xFF, battles=None, gen
         # Flash and Rajago store their holds in space reserved by install_poses.
         # Leave all three intact if the extra artwork isn't locally available.
         print(f"{lane}: using base IV breath, Flash and Rajago effects (see tools/import_poses.py)")
-        if rom.lane == "MAINLINE":
+        if rom.lane == "RESIZED":
             psiv_breath.install_rows(rom)
 
     if len(rom.data) != ROM_SIZE:
@@ -133,7 +142,7 @@ def build_lane(lane, base, pictures, production, ta_mask=0xFF, battles=None, gen
     return rom.data, art_report
 
 
-LANE_NAMES = {"MAINLINE": "mainline-resized", "STAGE26": "stage26-scaled"}
+LANE_NAMES = {"RESIZED": "resized", "SCALED": "scaled"}
 
 
 def file_name(lane, choice, args, ta_mask):
@@ -172,7 +181,7 @@ def main():
     battles.add_argument("--preset", choices=tuple(battle_choice.PRESETS), help="a complete choice; the options below change single parts of it")
     battles.add_argument("--battle-backgrounds", choices=battle_choice.SIDES)
     battles.add_argument("--normal-enemies", choices=battle_choice.SIDES)
-    battles.add_argument("--party-render-size", choices=tuple(battle_choice.PARTY_WORDS), help="resized = mainline, scaled = stage26")
+    battles.add_argument("--party-render-size", choices=tuple(battle_choice.PARTY_WORDS), help="match the ordinary enemy layout")
     battles.add_argument("--bosses", choices=battle_choice.SIDES)
     battles.add_argument("--edge-backgrounds", choices=(*battle_choice.SIDES, battle_choice.INHERIT), help="only the battlefield of The Edge")
     battles.add_argument("--all-combinations", action="store_true", help="every combination that exists, one ROM for each")
@@ -204,7 +213,7 @@ def main():
     masks = {}
     try:
         for lane in available:
-            data = verify_base(os.path.join(args.base, BASE.format(lane=lane)), lane)
+            data = verify_base(base_path(args.base, lane), lane)
             selected = adventure_mask(data, args.adventures)
             masks[lane] = selected if args.ta_mask is None else selected & args.ta_mask
     except (OSError, ValueError) as exc:

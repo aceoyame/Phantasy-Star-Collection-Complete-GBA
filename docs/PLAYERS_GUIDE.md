@@ -1,6 +1,6 @@
 # What is in this build, for the player
 
-All ROMs (Mainline, Stage26 and merged) have the same new parts. Old save files keep working.
+All ROMs (Resized, Scaled and merged) have the same new parts. Old save files keep working.
 
 ## Buttons that are new or changed
 
@@ -25,8 +25,8 @@ All settings start at the values of the original games.
 
 ## New: larger pictures on the PC, versions for the Nintendo DS and 3DS
 
-- **Windows and Linux:** F2 changes the size of the picture (whole steps, 4:3, full, as large as fits), F11 is full screen. Both are remembered. RetroArch has its own settings for that.
-- **Nintendo 3DS:** a program for the Homebrew Launcher with the map of the dungeon and the party on the lower screen: [NINTENDO_3DS.md](NINTENDO_3DS.md). Nobody has tried it on a console yet.
+- **Windows and Linux:** F2 changes scaling (integer, 4:3, full, fit); F3 changes texture filtering; F4 changes scanlines; F5 changes window resolution; F11 toggles fullscreen. These settings are remembered. RetroArch has its own settings for that.
+- **Nintendo 3DS:** a program for the Homebrew Launcher with the dungeon map, party and Display settings on the lower screen: [NINTENDO_3DS.md](NINTENDO_3DS.md). Nobody has tried it on a console yet.
 - **Nintendo DS:** a program for flash cards, and for DSi and 3DS through TWiLight Menu++. It runs the GBA ROM from the card at its normal speed, with the map and the party on the lower screen: [NINTENDO_DS.md](NINTENDO_DS.md). Nobody has tried it on a console yet either.
 
 ## New: Dungeon Map
@@ -61,7 +61,7 @@ Battles are not changed. It can be changed at any time. With ORIGINAL nothing is
 ## New in R17
 
 - **Phantasy Star I:** dungeons run at full speed again, with FM and with PSG sound.
-- **Phantasy Star IV, Stage26:** the picture no longer jumps when somebody begins to talk in a scene.
+- **Phantasy Star IV, Scaled:** the picture no longer jumps when somebody begins to talk in a scene.
 - **Phantasy Star IV:** SELECT opens CONTINUE / QUIT also during dialogue and scenes. DEBUG, TRAVEL, WARP asks for the region, the town or dungeon, and the room. DEBUG, MUSIC
   names every piece.
 - **Windows and RetroArch:** the options MAP WARP and NAMES of IV work, the title and the lists look like those of the GBA, and SELECT (Backspace) opens CONTINUE / QUIT in every game.
@@ -78,7 +78,7 @@ Battles are not changed. It can be changed at any time. With ORIGINAL nothing is
 
 - **Phantasy Star I:** new letters, clear on the small screen (an 8 is an 8). On the map every line of the picture is shown, so nothing trembles when you walk up and down; you see 16 lines less at the top and at the bottom than before. Everywhere else the whole height is shown.
 - **Phantasy Star IV, both ROMs:** story pictures and the faces of speakers at the size of the original, the map stays behind the story pictures, menus open in one step, no short gaps in the sound while walking or opening a menu.
-- **Phantasy Star IV, Stage26 only:** battles at the size of the original, the last fight runs at full speed and without black places between the party.
+- **Phantasy Star IV, Scaled only:** battles at the size of the original, the last fight runs at full speed and without black places between the party.
 
 ## New Game Plus and the debug pages
 

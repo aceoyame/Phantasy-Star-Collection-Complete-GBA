@@ -17,7 +17,7 @@
 enum { PLANETS = 3, COLUMNS = 30, ROWS = 20, PART = 8, EXPLORED = 0xF180, EXPLORED_SIZE = COLUMNS * ROWS / 8 };
 
 /* The data of the collection.  It stands at another address in each of the two ROMs: pictures (16 colours, 600 tiles), then the towns. */
-enum { IN_MAINLINE = 0x09238000, IN_STAGE26 = 0x09260000, PICTURE_SIZE = 32 + 32 * COLUMNS * ROWS, TOWNS = 0xE200, TOWN_ROOM = 16, TOWN_SIZE = 8 };
+enum { IN_RESIZED = 0x09238000, IN_SCALED = 0x09260000, PICTURE_SIZE = 32 + 32 * COLUMNS * ROWS, TOWNS = 0xE200, TOWN_ROOM = 16, TOWN_SIZE = 8 };
 
 /* From dots of the world to dots of the picture: from this corner on, times factor / 10000h, and there */
 static const struct Planet { int left, top, factor, x, y, width, height; } planets[PLANETS] = {
@@ -27,7 +27,7 @@ static const struct Planet { int left, top, factor, x, y, width, height; } plane
 static u32 find_data(void)
 {
     static const u8 first_town[] = { 0x00, 0x2E, 0x00, 0x8E, 0x00, 0x00 };           /* Piata */
-    static const u32 places[] = { IN_MAINLINE, IN_STAGE26 };
+    static const u32 places[] = { IN_RESIZED, IN_SCALED };
 
     for (int i = 0; i < 2; i++) {
         unsigned k = 0;

@@ -25,7 +25,7 @@ The first start checks the ROM; that takes some seconds and happens once. If the
 
 - the map of the dungeon you are in, with your way, when DUNGEON MAP is on in OPTIONS (I, II, III and IV; it is the same record that the map on the GBA shows),
 - the party with level, HP and TP,
-- buttons to touch: **PICTURE** changes between EXACT, 4:3 and FULL (kept in `settings.txt`), **LIGHT OFF** darkens the lower screen until it is touched, **QUIT** saves and leaves. QUIT is there only in the
+- buttons to touch: **DISPLAY** opens scaling (EXACT, 4:3, FULL or FIT), texture filtering (NEAREST, LINEAR or SHARP), scanlines (OFF, LIGHT or STRONG) and viewport settings (400×240, 320×240 or 256×192). FULL fills the selected viewport. The physical top LCD stays at 400×240. Tap BACK to return to the map and party. These settings are kept in `settings.txt`, **LIGHT OFF** darkens the lower screen until it is touched, **QUIT** saves and leaves. QUIT is there only in the
   lists: in a game SELECT, QUIT leads back to them.
 
 Saves are written to a new file first, which then takes the place of the old one.

@@ -1,6 +1,6 @@
 /* window_sdl.c - window.h with the library SDL2 (libsdl.org), which exists for nearly every computer and telephone.
  *
- * Arrows; X = A, Z = B, Enter = START, Backspace = SELECT, A = L, S = R; F2 = size of the picture, F11 = full screen. */
+ * Arrows; X = A, Z = B, Enter = START, Backspace = SELECT, A = L, S = R; F2 = scaling, F3 = filtering, F4 = scanlines, F5 = window resolution, F11 = full screen. */
 #include <SDL.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,6 +14,7 @@ static SDL_Window *window;
 static SDL_Renderer *renderer;
 static SDL_Texture *texture;
 static int texture_width, texture_height, picture_mode = PICTURE_FIT;
+static int filter_mode, scanline_mode;
 static SDL_AudioDeviceID audio;
 static double next_frame;                     /* when it is due, in milliseconds */
 static long frames_left = -1;                 /* environment variable FRAMES, for tests: closes the window after so many frames */
@@ -89,6 +90,9 @@ struct WindowInput window_input(void)
         input.close |= event.type == SDL_QUIT;
         input.leave |= event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_ESCAPE;
         input.next_picture |= event.type == SDL_KEYDOWN && !event.key.repeat && event.key.keysym.sym == SDLK_F2;
+        input.next_filter |= event.type == SDL_KEYDOWN && !event.key.repeat && event.key.keysym.sym == SDLK_F3;
+        input.next_scanlines |= event.type == SDL_KEYDOWN && !event.key.repeat && event.key.keysym.sym == SDLK_F4;
+        input.next_resolution |= event.type == SDL_KEYDOWN && !event.key.repeat && event.key.keysym.sym == SDLK_F5;
         input.other_screen |= event.type == SDL_KEYDOWN && !event.key.repeat && event.key.keysym.sym == SDLK_F11;
         for (unsigned i = 0; i < sizeof keys / sizeof *keys; i++)          /* perhaps it is released again already */
             if (event.type == SDL_KEYDOWN && (int)event.key.keysym.scancode == keys[i].key)
@@ -107,6 +111,18 @@ void window_set_picture(int mode)
     picture_mode = mode;
 }
 
+void window_set_filter(int mode)
+{
+    filter_mode = mode;
+    if (texture) SDL_SetTextureScaleMode(texture, mode == FILTER_LINEAR ? SDL_ScaleModeLinear : SDL_ScaleModeNearest);
+}
+void window_set_scanlines(int mode) { scanline_mode = mode; }
+void window_set_resolution(int mode)
+{
+    int w, h;
+    desktop_resolution(mode, &w, &h);
+    if (w && h) SDL_SetWindowSize(window, w, h);
+}
 void window_set_full_screen(int on)
 {
     SDL_SetWindowFullscreen(window, on ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0);
@@ -121,6 +137,8 @@ static void show_picture(const uint32_t *picture, int width, int height)
         if (texture)
             SDL_DestroyTexture(texture);
         texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_BGR888, SDL_TEXTUREACCESS_STREAMING, width, height);
+        if (!texture) return;
+        window_set_filter(filter_mode);
         texture_width = width;
         texture_height = height;
     }
@@ -129,6 +147,19 @@ static void show_picture(const uint32_t *picture, int width, int height)
     SDL_GetRendererOutputSize(renderer, &wide, &high);
     picture_place(wide, high, width, height, picture_mode, &place.x, &place.y, &place.w, &place.h);
     SDL_RenderCopy(renderer, texture, 0, &place);
+    if (scanline_mode) {
+        SDL_Rect lines[128];
+        int n = 0;
+        SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, scanline_alpha(scanline_mode, 1));
+        for (int y = 1; y < place.h; y += 2) {
+            lines[n++] = (SDL_Rect){place.x, place.y + y, place.w, 1};
+            if (n == 128) { SDL_RenderFillRects(renderer, lines, n); n = 0; }
+        }
+        if (n) SDL_RenderFillRects(renderer, lines, n);
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+        SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_NONE);
+    }
     SDL_RenderPresent(renderer);
 }
 

@@ -166,9 +166,16 @@ static void draw_button(int number, const char *text)
     write_in_middle(x, BUTTONS_TOP + 6, BUTTON_WIDTH, text, TEXT);
 }
 
+enum { DISPLAY_X = 20, DISPLAY_Y = 36, DISPLAY_W = 280, DISPLAY_H = 30, DISPLAY_STEP = 38 };
+
 enum Touched second_screen_touch(const struct SecondScreen *s, int x, int y)
 {
     static const enum Touched buttons[] = { TOUCHED_PICTURE, TOUCHED_LIGHT, TOUCHED_QUIT };
+    if (s->show_display && x >= DISPLAY_X && x < DISPLAY_X + DISPLAY_W && y >= DISPLAY_Y) {
+        int option = (y - DISPLAY_Y) / DISPLAY_STEP;
+        if (option < 4 && (y - DISPLAY_Y) % DISPLAY_STEP < DISPLAY_H)
+            return (enum Touched)(TOUCHED_SCALE + option);
+    }
     int number = (x - BUTTONS_LEFT) / BUTTON_STEP;
 
     if (y < BUTTONS_TOP || y >= BUTTONS_TOP + BUTTON_HEIGHT || x < BUTTONS_LEFT || number > 2 ||
@@ -194,11 +201,21 @@ static void draw_help(const struct SecondScreen *s)
 void second_screen_draw(const struct SecondScreen *s, uint16_t *pixels)
 {
     enum { TITLE_HEIGHT = 14, MAP_HEIGHT = 160, PEOPLE_TOP = 176 };
-    char button[24];
 
     screen = pixels;
     box(0, 0, SECOND_WIDTH, SECOND_HEIGHT, NIGHT);
-    if (s->live.game && s->live.has_map) {
+    if (s->show_display) {
+        const char *const labels[] = {"SCALING", "FILTER", "SCANLINES", "VIEWPORT"};
+        const char *const values[] = {s->picture_mode, s->filter_name, s->scanline_name, s->resolution_name};
+        write_in_middle(0, 14, SECOND_WIDTH, "DISPLAY SETTINGS", TEXT);
+        for (int i = 0; i < 4; i++) {
+            char text[40];
+            int y = DISPLAY_Y + i * DISPLAY_STEP;
+            snprintf(text, sizeof text, "%s: %s", labels[i], values[i] ? values[i] : "");
+            frame(DISPLAY_X, y, DISPLAY_W, DISPLAY_H, BUTTON);
+            write_in_middle(DISPLAY_X, y + 11, DISPLAY_W, text, TEXT);
+        }
+    } else if (s->live.game && s->live.has_map) {
         draw_map(&s->live, TITLE_HEIGHT, MAP_HEIGHT, s->blink);
         box(0, 0, SECOND_WIDTH, TITLE_HEIGHT, PANEL);
         write(6, 4, "DUNGEON MAP", TEXT);
@@ -212,8 +229,7 @@ void second_screen_draw(const struct SecondScreen *s, uint16_t *pixels)
     }
     if (s->message)
         write_in_middle(0, 200, SECOND_WIDTH, s->message, WARNING);
-    snprintf(button, sizeof button, "PICTURE: %s", s->picture_mode);
-    draw_button(0, button);
+    draw_button(0, s->show_display ? "BACK" : "DISPLAY");
     draw_button(1, "LIGHT OFF");
     if (!s->title)
         draw_button(2, "QUIT");

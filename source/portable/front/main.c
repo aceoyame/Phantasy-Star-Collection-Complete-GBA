@@ -7,8 +7,7 @@
  * SAVE.sav is the save file of the collection, the same one that an emulator uses.  Without a name it is called like the ROM, with
  * the ending .sav.  Beside it there is SAVE_more.sav for what the GBA version has no room for.
  *
- * The keys are at the top of window_sdl.c and window_windows.c.  Esc goes back to the lists, and there it ends the program.  F2 changes
- * the size of the picture (scale.h) and F11 fills the screen; both are kept in SAVE_window.txt. */
+ * The keys are at the top of window_sdl.c and window_windows.c.  Esc goes back to the lists, and there it ends the program.  F2-F5 change the display settings and F11 fills the screen. Settings are kept in SAVE_window.txt. */
 #include <stdio.h>
 #include <errno.h>
 #include <stdlib.h>
@@ -106,7 +105,7 @@ static char *with_ending(const char *path, const char *ending)
 /* ---- the window: remembered in a file of its own, which may be missing ---- */
 
 static const char *window_file;
-static int picture_mode = PICTURE_FIT, is_full_screen;
+static int picture_mode = PICTURE_FIT, is_full_screen, filter, scanlines, resolution;
 
 static void read_window(void)
 {
@@ -119,24 +118,41 @@ static void read_window(void)
         picture_mode = mode;
         is_full_screen = full != 0;
     }
+    int f, s, r;
+    if (fscanf(file, " filter=%d scanlines=%d resolution=%d", &f, &s, &r) == 3) {
+        if (f >= FILTER_NEAREST && f <= FILTER_LINEAR) filter = f;
+        if (s >= 0 && s < SCANLINE_MODES) scanlines = s;
+        if (r >= 0 && r < DESKTOP_RESOLUTIONS) resolution = r;
+    }
     fclose(file);
 }
 
-static void change_window(int next_picture, int other_screen, const char *title)
+static void change_window(struct WindowInput input, const char *title, int initial)
 {
-    char text[96];
+    char text[256];
 
-    if (next_picture)
+    if (input.next_filter) filter = (filter + 1) % 2;
+    if (input.next_scanlines) scanlines = (scanlines + 1) % SCANLINE_MODES;
+    if (input.next_resolution) resolution = resolution % (DESKTOP_RESOLUTIONS - 1) + 1;
+    if (input.next_picture)
         picture_mode = (picture_mode + 1) % PICTURE_MODES;
-    if (other_screen)
+    if (input.other_screen)
         is_full_screen = !is_full_screen;
     window_set_picture(picture_mode);
+    window_set_filter(filter);
+    window_set_scanlines(scanlines);
     window_set_full_screen(is_full_screen);
-    snprintf(text, sizeof text, "%s  -  picture: %s", title, picture_mode_names[picture_mode]);
+    if (!is_full_screen && (initial || input.next_resolution || input.other_screen))
+        window_set_resolution(resolution);
+    snprintf(text, sizeof text, "%s | F2 %s | F3 %s | F4 Scanlines %s | F5 %s | F11 Fullscreen",
+             title, picture_mode_names[picture_mode], filter_names[filter], scanline_names[scanlines],
+             is_full_screen ? "DESKTOP" : desktop_resolution_names[resolution]);
     window_title(text);
+    if (!input.next_picture && !input.other_screen && !input.next_filter && !input.next_scanlines && !input.next_resolution)
+        return;
     FILE *file = window_file ? fopen(window_file, "w") : 0;
     if (file) {
-        fprintf(file, "picture=%d full=%d\n", picture_mode, is_full_screen);
+        fprintf(file, "picture=%d full=%d\nfilter=%d scanlines=%d resolution=%d\n", picture_mode, is_full_screen, filter, scanlines, resolution);
         fclose(file);
     }
 }
@@ -173,8 +189,7 @@ int main(int count, char **words)
         return 1;
     window_file = with_ending(save_files[0].path, "_window.txt");
     read_window();
-    window_set_picture(picture_mode);
-    window_set_full_screen(is_full_screen);
+    change_window((struct WindowInput){0}, "Phantasy Star Collection", 1);
     collection_start(rom);
     for (long frame = 1;; frame++) {
         struct WindowInput input = window_input();
@@ -184,10 +199,10 @@ int main(int count, char **words)
             collection_leave_game();
         struct Frame shape = collection_run_frame(input.buttons, picture, sound);
         const char *title = collection_running_game() ? collection_running_game() : "Phantasy Star Collection";
-        if (title != shown)
-            window_title(shown = title);
-        if (input.next_picture || input.other_screen)
-            change_window(input.next_picture, input.other_screen, title);
+        if (title != shown || input.next_picture || input.other_screen || input.next_filter || input.next_scanlines || input.next_resolution) {
+            shown = title;
+            change_window(input, title, 0);
+        }
         window_show(picture, &shape, sound);
         if (frame % SAVE_EVERY == 0)
             write_saves();

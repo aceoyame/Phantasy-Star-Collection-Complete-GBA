@@ -1,8 +1,8 @@
-"""mixed - fights of the GBA version, with some enemies as in Stage26 (battle_choice.py says which).
+"""mixed - fights of the GBA version, with some enemies as in Scaled (battle_choice.py says which).
 
-Stage26 replaces the whole battle picture.  Here both ways to draw a fight stay in the ROM, and every fight takes one of them: with one of
+Scaled replaces the whole battle picture.  Here both ways to draw a fight stay in the ROM, and every fight takes one of them: with one of
 the chosen enemies in it, it is drawn by our routines (battle*.c with MIXED_BATTLES), otherwise by the game's own ones, exactly as in
-Mainline.  battle_mixed.s has the ways in, battle.c decides (choose_renderer), battle.h explains.
+Resized.  battle_mixed.s has the ways in, battle.c decides (choose_renderer), battle.h explains.
 
     battlefields   fields.py packs them again.  Our routines unpack those of the original themselves
     code           stands behind the packed battlefields

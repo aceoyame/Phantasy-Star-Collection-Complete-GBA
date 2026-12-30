@@ -6,7 +6,7 @@
 #include "live.h"
 
 enum { SECOND_WIDTH = 320, SECOND_HEIGHT = 240 };
-enum Touched { TOUCHED_NOTHING, TOUCHED_PICTURE, TOUCHED_LIGHT, TOUCHED_QUIT };
+enum Touched { TOUCHED_NOTHING, TOUCHED_PICTURE, TOUCHED_LIGHT, TOUCHED_QUIT, TOUCHED_SCALE, TOUCHED_FILTER, TOUCHED_SCANLINES, TOUCHED_RESOLUTION };
 
 struct SecondScreen {
     const char *title;                        /* of the running game, or 0 */
@@ -14,6 +14,8 @@ struct SecondScreen {
     const char *message;                      /* in the place of the help, or 0 */
     int blink;                                /* the party on the map: 0 or 1 */
     struct Live live;
+    int show_display;
+    const char *filter_name, *scanline_name, *resolution_name;
 };
 
 void second_screen_draw(const struct SecondScreen *s, uint16_t *pixels);

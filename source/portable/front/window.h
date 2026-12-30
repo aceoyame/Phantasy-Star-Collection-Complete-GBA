@@ -7,7 +7,7 @@
 struct WindowInput {
     unsigned buttons;                         /* of the GBA, see gba_memory.h */
     int leave, close;                         /* Esc; the window was closed */
-    int next_picture, other_screen;           /* F2: another size of the picture; F11: full screen or window */
+    int next_picture, other_screen, next_filter, next_scanlines, next_resolution;           /* F2: another size of the picture; F11: full screen or window */
 };
 
 int window_open(void);                        /* 0: it did not work */
@@ -18,6 +18,9 @@ const char *window_ask_for_rom(void);         /* path of a file that the player 
 struct WindowInput window_input(void);
 void window_set_picture(int mode);            /* enum PictureMode in scale.h */
 void window_set_full_screen(int on);
+void window_set_filter(int mode);
+void window_set_scanlines(int mode);
+void window_set_resolution(int mode);
 
 /* Shows a picture, plays a sound, and waits until the next frame is due. */
 void window_show(const uint32_t *picture, const struct Frame *frame, const int16_t *sound);

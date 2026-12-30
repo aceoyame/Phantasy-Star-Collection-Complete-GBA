@@ -32,12 +32,12 @@ import programs                                            # noqa: E402  (portab
 ENGINE_ENTRY = 0x086D47C0                                  # the interpreter; the engine copies it to 03000000
 ENGINE_FIRST = "f04f2de9"                                  # PUSH {R4-R11,LR}
 
-# Free places, (start, end).  The first is the room of the small story pictures of PSIV, which window/ has emptied (in Mainline its
-# code stands before it).  Behind it Stage26 had some at full size; Mainline never used the rest.  The last one: Stage26 behind the code of
-# the battles (window/, BATTLEFIELDS[1]), Mainline the end of the room for the pictures of Nei's story (art/psc_art.py).
+# Free places, (start, end).  The first is the room of the small story pictures of PSIV, which window/ has emptied (in Resized its
+# code stands before it).  Behind it Scaled had some at full size; Resized never used the rest.  The last one: Scaled behind the code of
+# the battles (window/, BATTLEFIELDS[1]), Resized the end of the room for the pictures of Nei's story (art/psc_art.py).
 ROOMS = {
-    "STAGE26": [(0x091A10CC, 0x09202A34), (0x0922B000, 0x0924CE40), (0x08BE0000, 0x08BF5FC0)],
-    "MAINLINE": [(0x091A3400, 0x09202A34), (0x0922DC00, 0x09237FF0), (0x09247B00, 0x0924D900), (0x0924DC00, 0x092501A0),
+    "SCALED": [(0x091A10CC, 0x09202A34), (0x0922B000, 0x0924CE40), (0x08BE0000, 0x08BF5FC0)],
+    "RESIZED": [(0x091A3400, 0x09202A34), (0x0922DC00, 0x09237FF0), (0x09247B00, 0x0924D900), (0x0924DC00, 0x092501A0),
                  (0x09260000, 0x0926FAC0), (0x08B95E00, 0x08B96600)],
 }
 # More room: instructions of the 68000 in the old cartridge image of PSIV, see dead_code.txt.  The image stands backwards.
@@ -213,7 +213,7 @@ def without(rooms, taken):
 
 
 def small_rooms(taken=()):
-    """(for the native games of Mainline, for the texts of ps3_improved.py): no more for the games than they need, because a call into a
+    """(for the native games of Resized, for the texts of ps3_improved.py): no more for the games than they need, because a call into a
     far room takes a detour.  taken: what something else is in; the last of these rooms are behind the code of the menus, which grows."""
     rooms = far_rooms((), MORE_DEAD_CODE)
     return [[(start, end) for start, end in part if not any(start < last and first < end for first, last in taken)]
@@ -224,7 +224,7 @@ def apply(rom, taken=()):
     """Returns what is left at the ends of the rooms, (start, end)."""
     rooms = without(ROOMS[rom.lane], taken) + far_rooms(taken)
     reserve = 2048
-    if taken and rom.lane == "MAINLINE":
+    if taken and rom.lane == "RESIZED":
         rooms += small_rooms(taken)[0]
         reserve += 4096
     with tempfile.TemporaryDirectory() as folder:

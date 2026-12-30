@@ -67,9 +67,9 @@ Encounters per 1,000 steps inside the collection, battle start replaced by a cou
 | Setting | Off | 12.5% | 25% | 50% | 75% | 100% | 150% | 200% |
 |---|---|---|---|---|---|---|---|---|
 | expected from the game's own rate | 0 | 14.6 | 29.3 | 58.6 | 87.9 | 117.2 | 175.8 | 234.4 |
-| Mainline, pacing | 0 | 12.3 | 35.0 | 60.0 | 83.7 | 123.3 | 170.0 | 248.3 |
-| Mainline, walking on | 0 | 13.3 | 28.7 | 59.0 | 88.3 | 116.3 | 173.0 | 234.0 |
-| Stage26, uneven steps | 0 | 11.3 | 31.0 | 58.7 | 88.3 | 122.0 | 184.0 | 235.3 |
+| Resized, pacing | 0 | 12.3 | 35.0 | 60.0 | 83.7 | 123.3 | 170.0 | 248.3 |
+| Resized, walking on | 0 | 13.3 | 28.7 | 59.0 | 88.3 | 116.3 | 173.0 | 234.0 |
+| Scaled, uneven steps | 0 | 11.3 | 31.0 | 58.7 | 88.3 | 122.0 | 184.0 | 235.3 |
 | dungeon, both lanes (700 checks per value) | 0 | 11.4 | 31.4 | 52.9 | 108.6 | 117.1 | 177.1 | 230.0 |
 
 **Gaiden had no random battles at all in every earlier build of the collection.** The game asks the processor's refresh register for its random number and the 8-bit engine answered with a value that never fell below the limit. This build gives it a real random source, always, whatever the setting.

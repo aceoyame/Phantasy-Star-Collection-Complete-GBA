@@ -31,7 +31,7 @@ FLAGS = ("-mcpu=arm7tdmi -mthumb -Os -ffreestanding -fno-builtin -fno-common -fn
          "-Wall -Wextra -Werror").split()
 
 # The code stands in a part of the old cartridge image of PSIV that nothing reads any more.
-LISTS_START, LISTS_END, FREE_END = 0x08B92600, 0x08B95E00, 0x08B96600    # the last part: native8, ROOMS of Mainline
+LISTS_START, LISTS_END, FREE_END = 0x08B92600, 0x08B95E00, 0x08B96600    # the last part: native8, ROOMS of Resized
 CODE_START, CODE_END = 0x08B81160, 0x08B8F960      # behind it: window/__init__.py, SHOP_ROOM
 # Short hooks that have to be near the code of PSII and PSIII: zeros between two routines.
 NEAR_START, NEAR_END = 0x08045A50, 0x08045C00
@@ -184,7 +184,7 @@ def place_people(rom, rooms, people):
 
 
 def apply(rom, production=False, generations=False, script_headers=None):
-    sections, symbols = compile_menus(rom.lane == "STAGE26", generations, script_headers)
+    sections, symbols = compile_menus(rom.lane == "SCALED", generations, script_headers)
     for name, (start, end) in {**MAP_ROOMS, **(GENERATIONS_ROOMS if generations else PLAIN_ROOMS)}.items():
         if len(sections[name]) > end - start:
             raise ValueError(f"{name}: {len(sections[name])} bytes, there is room for {end - start}")

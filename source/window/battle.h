@@ -29,13 +29,13 @@
 #include "original.h"
 
 /*
- * Three flags say what is different from Stage26.  Without any of them this is Stage26, byte for byte.
+ * Three flags say what is different from Scaled.  Without any of them this is Scaled, byte for byte.
  *
  *     MIXED_BATTLES     see below
  *     SMALL_FIELDS      some battlefields stay as the GBA version has them, a bit for each: battle_background.c
  *     IGGLANOVA_TOO     the first story fight is drawn like all others: battle.c
  *
- * MIXED_BATTLES: the ROM keeps the fights of the GBA version, with their smaller picture, and only some enemies are shown as in Stage26
+ * MIXED_BATTLES: the ROM keeps the fights of the GBA version, with their smaller picture, and only some enemies are shown as in Scaled
  * (battle_choice.py says which ones; mixed.py puts this into the ROM).  Then every fight belongs either to the game's own routines or to
  * ours, and that is decided when its first picture begins: battle.c, choose_renderer().  Every way from the game into these files asks
  * WHOSE_FIGHT first.  Party, windows and effects stand where the GBA version has them, so in our fights, too, the enemies' feet are in

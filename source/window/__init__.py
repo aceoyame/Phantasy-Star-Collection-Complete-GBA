@@ -1,7 +1,7 @@
 """window - Phantasy Star IV in the GBA's window: as much of the original picture as fits.
 
 The original draws 320x224 dots, the GBA shows 240x160.  Earlier builds solved that in two ways that both lose something: the
-fields showed the upper left part of the original picture, and the story pictures were scaled down.  Stage26 is the ROM in
+fields showed the upper left part of the original picture, and the story pictures were scaled down.  Scaled is the ROM in
 which this is done better.  Until R13 it had a shifted camera and 40 story pictures at full size; this module completes it:
 
     camera          the leader stands in the middle of our window, as he does in the original's
@@ -30,11 +30,11 @@ FLAGS = ("-mcpu=arm7tdmi -mthumb -Os -ffreestanding -fno-builtin -fno-common -fn
 
 # What nothing reads any more, because we draw it from the original's data:
 STORY_PICTURES = ((0x091A10CC, 0x09202A34), (0x092701F8, 0x09271438))         # the small ones, and their colours
-FULL_SIZE_PICTURES = ((0x0922B000, 0x0924CE40),)      # Stage26 had the first 40 at full size
+FULL_SIZE_PICTURES = ((0x0922B000, 0x0924CE40),)      # Scaled had the first 40 at full size
 # Small battlefields, packed.  They stand from 08BA815C to 08BF82C8.
 BATTLEFIELDS = ((0x08BACCFC, 0x08BC969A), (0x08BCC520, 0x08BF5FDC))
-NATIVE8_IN_STAGE26 = 0x08BE0000                          # from here on that room belongs to native8/ (ROOMS)
-NATIVE8_IN_MAINLINE = 0x091A3400                         # the same, in STORY_PICTURES[0]
+NATIVE8_IN_SCALED = 0x08BE0000                          # from here on that room belongs to native8/ (ROOMS)
+NATIVE8_IN_RESIZED = 0x091A3400                         # the same, in STORY_PICTURES[0]
 # The last KiB of the room of the in-game code (ingame/install.py), in the old cartridge image where nothing reads it.
 SHOP_ROOM = (0x08B8F960, 0x08B9015B)
 
@@ -45,12 +45,12 @@ BATTLE_SOURCES = ("battle.c", "battle_background.c", "battle_end.c", "battle_ene
 
 
 def apply(rom):
-    """Both versions show the story pictures at full size.  Stage26 also gets the new camera and the battles at full size.
+    """Both versions show the story pictures at full size.  Scaled also gets the new camera and the battles at full size.
     rom.battles: None, or a battle_choice.Choice that is not what this lane always was."""
     rom.free_rooms = []                                   # what nothing else needs, (start, end): install.place_far_texts()
     if getattr(rom, "battles", None):
         address = choose_battles(rom)
-    elif rom.lane == "STAGE26":
+    elif rom.lane == "SCALED":
         move_camera(rom)
         # Of the two parts of BATTLEFIELDS only the second is overwritten; the game's own routines see nothing of it any more.
         make_empty(rom, STORY_PICTURES + FULL_SIZE_PICTURES + BATTLEFIELDS[1:])
@@ -119,20 +119,20 @@ ALSO_ELSEWHERE = {0, 1, 16, 31}
 
 
 def choose_battles(rom):
-    """Battles that are neither those of Mainline nor those of Stage26: battle_choice.py"""
+    """Battles that are neither those of Resized nor those of Scaled: battle_choice.py"""
     choice = rom.battles
     if choice.lane() != rom.lane:
         raise ValueError(f"{choice.label()} is built on {choice.lane()}")
-    return stage26_battles(rom, choice) if rom.lane == "STAGE26" else mainline_battles(rom, choice)
+    return scaled_battles(rom, choice) if rom.lane == "SCALED" else resized_battles(rom, choice)
 
 
-def stage26_battles(rom, choice):
-    """All fighters at full size, but some battlefields may stay as they are in Mainline."""
+def scaled_battles(rom, choice):
+    """All fighters at full size, but some battlefields may stay as they are in Resized."""
     move_camera(rom)
     make_empty(rom, STORY_PICTURES + FULL_SIZE_PICTURES)
     small = set(range(fields.COUNT)) - choice.full_size_fields()
     room = fields.replace(rom, set(), small | ALSO_ELSEWHERE)
-    room = (room[0], min(room[1], NATIVE8_IN_STAGE26))
+    room = (room[0], min(room[1], NATIVE8_IN_SCALED))
     settings, room = small_fields(rom, small, room)
     address = put_code(rom, STORY_SOURCES + BATTLE_SOURCES + igglanova.SOURCES, room, ("-DFULL_SIZE_BATTLES", *settings, *igglanova.SETTINGS))
     connect_full_size_battles(rom, address)
@@ -150,10 +150,10 @@ def small_fields(rom, small, room):
     return (f"-DSMALL_FIELDS={bits:#x}u", f"-DSMALL_FIELD_COLOURS_AT={room[0]:#x}"), (room[0] + len(numbers), room[1])
 
 
-def mainline_battles(rom, choice):
-    """Ordinary fights are those of Mainline.  The battlefields, and how bosses look, may be those of Stage26: mixed.py"""
+def resized_battles(rom, choice):
+    """Ordinary fights are those of Resized.  The battlefields, and how bosses look, may be those of Scaled: mixed.py"""
     import battle_choice
-    chosen = battle_choice.bosses(rom) if choice.bosses == battle_choice.STAGE26 else frozenset()
+    chosen = battle_choice.bosses(rom) if choice.bosses == battle_choice.SCALED else frozenset()
     make_empty(rom, STORY_PICTURES)
     room = fields.replace(rom, choice.full_size_fields())
     if not chosen:
@@ -165,7 +165,7 @@ def mainline_battles(rom, choice):
     rom.place(room[0], small, room[1])
     address = put_code(rom, STORY_SOURCES + SMALL_BATTLE_SOURCES + mixed.SOURCES + igglanova.SOURCES, (room[0] + len(small), room[1]),
                        (*mixed.flags(chosen, room[0]), *settings, *igglanova.SETTINGS))
-    rom.free_rooms = [rom.room_behind_code, (STORY_PICTURES[0][0], NATIVE8_IN_MAINLINE)]
+    rom.free_rooms = [rom.room_behind_code, (STORY_PICTURES[0][0], NATIVE8_IN_RESIZED)]
     mixed.apply(rom, chosen, groups, address)
     igglanova.apply(rom, address)
     return address
@@ -228,7 +228,7 @@ def move_camera(rom):
     for axis, copy in enumerate(SCENE_WALKS):
         for at, instruction in copy:
             rom.replace(at, (instruction | ORIGINAL_CAMERA[axis]).to_bytes(2, "little"), (instruction | OUR_CAMERA[axis]).to_bytes(2, "little"))
-    # Stage26 moved the finished picture by (16, 8), without telling the edges of the maps.  Not needed any more.
+    # Scaled moved the finished picture by (16, 8), without telling the edges of the maps.  Not needed any more.
     rom.replace(0x08C4D198, arm_branch(0x08C4D198, 0x0924D8D0), words(0xE92D0030))
     rom.replace(0x08C7D4F4, arm_branch(0x08C7D4F4, 0x0924D8C0, link=True), arm_branch(0x08C7D4F4, 0x08C4D13C, link=True))
 

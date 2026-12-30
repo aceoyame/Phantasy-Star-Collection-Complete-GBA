@@ -53,12 +53,12 @@ class Rom:
 
     def __init__(self, data, lane):
         self.data = bytearray(data)
-        self.lane = lane                                  # "MAINLINE" or "STAGE26"
+        self.lane = lane                                  # "RESIZED" or "SCALED"
         self.changes = 0
 
-    def by_lane(self, mainline, stage26):
+    def by_lane(self, resized, scaled):
         """Some parts stand at different addresses in the two ROMs."""
-        return mainline if self.lane == "MAINLINE" else stage26
+        return resized if self.lane == "RESIZED" else scaled
 
     def read(self, address, length):
         return bytes(self.data[address - ROM_BASE:address - ROM_BASE + length])

@@ -1,4 +1,4 @@
-/* PSIV Stage26. Reuse the cartridge's OBJ loader, tile budget and VBlank
+/* PSIV Scaled. Reuse the cartridge's OBJ loader, tile budget and VBlank
  * scheduler. The turn queue and damage calculation stay in the engine. */
 #include "battle.h"
 

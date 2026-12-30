@@ -8,9 +8,11 @@ Pick the matching [BPS patch](../patches/). Open [patcher.html](../tools/patcher
 
 | Patch name contains | Start with |
 | --- | --- |
-| mainline-resized or proportional | PSC_0608_FM_R2_MAINLINE.gba |
-| stage26-scaled or merged-experiment | PSC_0608_FM_R2_STAGE26.gba |
+| resized or proportional | PSC_0608_FM_R2_RESIZED.gba |
+| scaled or merged-experiment | PSC_0608_FM_R2_SCALED.gba |
 | rollback | The exact R26 ROM named by the patch. This restores the base. |
+
+The original R2 archive still has the old MAINLINE and STAGE26 filenames for the resized and scaled bases respectively. The BPS patcher checks the contents, not the base filename.
 
 Don't stack patches. Keep your originals. The retail GBA cartridge won't match either of those bases.
 

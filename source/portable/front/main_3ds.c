@@ -98,8 +98,7 @@ static int write_saves(void)
 
 /* ---- settings ---- */
 
-enum { MODES = PICTURE_FIT };                  /* that one would be nearly the same as 4:3 on this screen */
-static int picture_mode = PICTURE_4_3;
+static int picture_mode = PICTURE_4_3, filter = FILTER_SHARP, scanlines, resolution;
 
 static void read_settings(void)
 {
@@ -108,18 +107,23 @@ static void read_settings(void)
 
     if (!file)
         return;
-    if (fscanf(file, "picture=%d", &mode) == 1 && mode >= 0 && mode < MODES)
+    if (fscanf(file, "picture=%d", &mode) == 1 && mode >= 0 && mode < PICTURE_MODES)
         picture_mode = mode;
+    int f, s, r;
+    if (fscanf(file, " filter=%d scanlines=%d resolution=%d", &f, &s, &r) == 3) {
+        if (f >= 0 && f < FILTER_MODES) filter = f;
+        if (s >= 0 && s < SCANLINE_MODES) scanlines = s;
+        if (r >= 0 && r < HANDHELD_RESOLUTIONS) resolution = r;
+    }
     fclose(file);
 }
-
 static void write_settings(void)
 {
     FILE *file = fopen(FOLDER "settings.txt", "w");
 
     if (!file)
         return;
-    fprintf(file, "picture=%d\n", picture_mode);
+    fprintf(file, "picture=%d\nfilter=%d scanlines=%d resolution=%d\n", picture_mode, filter, scanlines, resolution);
     fclose(file);
 }
 
@@ -265,7 +269,7 @@ static uint32_t pictures[2][MOST_PIXELS];     /* one is shown while the other on
 static struct Job {
     const uint32_t *picture;
     struct Frame shape;
-    int mode, has_new_second;                 /* the lower screen changes rarely */
+    int mode, filter, scanlines, resolution, has_new_second;                 /* the lower screen changes rarely */
     struct SecondScreen second;
 } job;
 static LightEvent job_is_there, job_is_done;
@@ -279,7 +283,7 @@ static void paint(void)
     static uint16_t second[SECOND_WIDTH * SECOND_HEIGHT];
     uint16_t *screen = (uint16_t *)gfxGetFramebuffer(GFX_TOP, GFX_LEFT, 0, 0);
 
-    if (scaler_prepare(&scaler, 400, 240, job.shape.width, job.shape.height, job.mode))
+    if (scaler_prepare_display(&scaler, 400, 240, job.shape.width, job.shape.height, job.mode, job.filter, job.scanlines, job.resolution))
         must_clear = 2;                       /* both pages */
     if (must_clear) {
         memset(screen, 0, 400 * 240 * sizeof *screen);
@@ -346,6 +350,9 @@ static void give_job(const uint32_t *picture, struct Frame shape, const struct S
     job.picture = picture;
     job.shape = shape;
     job.mode = picture_mode;
+    job.filter = filter;
+    job.scanlines = scanlines;
+    job.resolution = resolution;
     job.has_new_second = second != 0;
     if (second)
         job.second = *second;
@@ -358,7 +365,7 @@ static void give_job(const uint32_t *picture, struct Frame shape, const struct S
 /* ---- the lower screen ---- */
 
 static struct SecondScreen second;
-static int has_light = 1;
+static int has_light = 1, display_open;
 
 static void set_light(int on)
 {
@@ -382,6 +389,10 @@ static const struct SecondScreen *look_at_game(long frame, int is_saved)
     collection_live(&second.live);
     second.title = collection_running_game();
     second.picture_mode = picture_mode_names[picture_mode];
+    second.show_display = display_open;
+    second.filter_name = filter_names[filter];
+    second.scanline_name = scanline_names[scanlines];
+    second.resolution_name = handheld_resolution_names[resolution];
     second.blink = second.live.has_map ? frame / BLINK_EVERY % 2 == 0 : 0;
     second.message = !is_saved ? "THE SAVE FILE CANNOT BE WRITTEN" : rom_failed ? "THE ROM CANNOT BE READ" : has_sound || second.live.game ? 0 :
                      "NO SOUND: DSPFIRM.CDC IS MISSING";
@@ -405,7 +416,22 @@ static int read_touch(void)
     hidTouchRead(&at);
     switch (second_screen_touch(&second, at.px, at.py)) {
     case TOUCHED_PICTURE:
-        picture_mode = (picture_mode + 1) % MODES;
+        display_open = !display_open;
+        break;
+    case TOUCHED_SCALE:
+        picture_mode = (picture_mode + 1) % PICTURE_MODES;
+        write_settings();
+        break;
+    case TOUCHED_FILTER:
+        filter = (filter + 1) % FILTER_MODES;
+        write_settings();
+        break;
+    case TOUCHED_SCANLINES:
+        scanlines = (scanlines + 1) % SCANLINE_MODES;
+        write_settings();
+        break;
+    case TOUCHED_RESOLUTION:
+        resolution = (resolution + 1) % HANDHELD_RESOLUTIONS;
         write_settings();
         break;
     case TOUCHED_LIGHT:

@@ -272,7 +272,7 @@ ally_cursor_start_entry:
  ldr pc,=0x08CB0774
  .ltorg
 
-@ ---- Hide offscreen battle effect sprites before 9-bit OAM X wrap (fixes Alys/Kyra slasher triple-pass on STAGE26) ----
+@ ---- Hide offscreen battle effect sprites before 9-bit OAM X wrap (fixes Alys/Kyra slasher triple-pass on SCALED) ----
 @ Hooked at 0x08844610: r1 = signed left edge X, r3 = sprite width in pixels.
  .arm
  .align 2

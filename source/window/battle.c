@@ -69,7 +69,7 @@ void choose_renderer(void)
 #ifdef IGGLANOVA_TOO
 /*
  * The first story fight, in Piata's basement, and its like in Zema: Igglanova between two places for her Xanafalgues.  The GBA version shows
- * these three as finished small sprites, and everywhere asks EVENT_FIGHT == 0 for it; so in Stage26 she still has the size of the older
+ * these three as finished small sprites, and everywhere asks EVENT_FIGHT == 0 for it; so in Scaled she still has the size of the older
  * releases.  Here EVENT_FIGHT gets a number that means nothing, and the fight is drawn like all others.  Two things have to be remembered:
  * the battlefield, which the game finds by that number (battle_igglanova.s), and that it is this fight, for the rules of calling back a
  * Xanafalgue (igglanova.py lets them read NOT_IGGLANOVAS_FIGHT).
@@ -134,7 +134,7 @@ _Static_assert(PLACES * DRAWN_SIZE >= 3 + MOST_CELLS_OF_A_WIDE_ONE, "a wide enem
 
 /*
  * For a few enemy moves the game pastes pictures that were made for the small screen.  Over our full-size battle they are
- * rubbish, so Stage26 calls these instead.  Earthquake: King Rappy lies down (sprites); take the standing one off the screen.
+ * rubbish, so Scaled calls these instead.  Earthquake: King Rappy lies down (sprites); take the standing one off the screen.
  * The game copies the whole page again when the move ends.
  */
 void paste_nothing(const u8 *from, u8 *to, u32 bytes) { (void)from; (void)to; (void)bytes; }

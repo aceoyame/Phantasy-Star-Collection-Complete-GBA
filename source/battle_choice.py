@@ -1,18 +1,18 @@
 """battle_choice - what the battles of Phantasy Star IV look like: four choices that do not depend on each other, and one exception.
 
-    backgrounds  mainline: the battlefields squeezed to the GBA's screen     stage26: a part of them at full size
-    enemies      mainline: ordinary enemies at three quarters                stage26: at full size
+    backgrounds  resized: the battlefields squeezed to the GBA's screen     scaled: a part of them at full size
+    enemies      resized: ordinary enemies at three quarters                scaled: at full size
     bosses       the same choice for the bosses of the story
-    party        resized: the party at three quarters (mainline)             scaled: at full size (stage26)
-    edge         the battlefield of The Edge, the last dungeon: mainline, stage26, or inherit = as the other battlefields
+    party        resized: the party at three quarters (resized)             scaled: at full size (scaled)
+    edge         the battlefield of The Edge, the last dungeon: resized, scaled, or inherit = as the other battlefields
 
-The presets "mainline" and "stage26" are the two ROMs as they always were, byte for byte: for them nothing here changes the build.
+The presets "resized" and "scaled" are the two ROMs as they always were, byte for byte: for them nothing here changes the build.
 
 Ordinary enemies, the party, and the places and sizes of all effects belong together: they are what the whole layout of a fight is made
 for.  Therefore `enemies` and `party` must agree, and they also say on which lane the ROM is built (lane()):
 
-    both of Mainline   on Mainline.  Battlefields and bosses may be those of either side.  Then each fight takes one of two renderers: mixed.py
-    both of Stage26    on Stage26.   The battlefields may be those of either side.  Bosses are those of Stage26
+    both of Resized   on Resized.  Battlefields and bosses may be those of either side.  Then each fight takes one of two renderers: mixed.py
+    both of Scaled    on Scaled.   The battlefields may be those of either side.  Bosses are those of Scaled
 
 Who is a boss?  The data of the original decide, see bosses().
 """
@@ -21,18 +21,18 @@ import itertools
 
 from window import fields
 
-MAINLINE, STAGE26, INHERIT, RESIZED, SCALED = "mainline", "stage26", "inherit", "resized", "scaled"
-SIDES = (MAINLINE, STAGE26)
+RESIZED, SCALED, INHERIT = "resized", "scaled", "inherit"
+SIDES = (RESIZED, SCALED)
 # other words for the same: the party's sizes under the names of the lanes
-PARTY_WORDS = {RESIZED: RESIZED, MAINLINE: RESIZED, SCALED: SCALED, STAGE26: SCALED}
+PARTY_WORDS = {side: side for side in SIDES}
 
 
 @dataclasses.dataclass(frozen=True)
 class Choice:
-    backgrounds: str = MAINLINE
-    enemies: str = MAINLINE
+    backgrounds: str = RESIZED
+    enemies: str = RESIZED
     party: str = RESIZED
-    bosses: str = MAINLINE
+    bosses: str = RESIZED
     edge: str = INHERIT
 
     def __post_init__(self):
@@ -47,22 +47,22 @@ class Choice:
 
     def lane(self):
         """The lane it is built on.  ValueError if this combination does not exist."""
-        full = self.enemies == STAGE26
+        full = self.enemies == SCALED
         if full != (self.party == SCALED):
             raise ValueError("ordinary enemies and the party must have the same size: a fight has one layout for both")
-        if full and self.bosses != STAGE26:
+        if full and self.bosses != SCALED:
             raise ValueError("small bosses among full-size enemies do not exist")
-        return "STAGE26" if full else "MAINLINE"
+        return "SCALED" if full else "RESIZED"
 
     def full_size_fields(self):
-        """Numbers of the battlefields that are shown as in Stage26."""
-        chosen = set(range(fields.COUNT)) if self.backgrounds == STAGE26 else set()
+        """Numbers of the battlefields that are shown as in Scaled."""
+        chosen = set(range(fields.COUNT)) if self.backgrounds == SCALED else set()
         chosen.discard(fields.THE_EDGE)
-        return chosen | ({fields.THE_EDGE} if self.edge_side == STAGE26 else set())
+        return chosen | ({fields.THE_EDGE} if self.edge_side == SCALED else set())
 
     def is_lane(self, lane):
         """Is this what the lane always was?"""
-        wanted = PRESETS["mainline" if lane == "MAINLINE" else "stage26"]
+        wanted = PRESETS["resized" if lane == "RESIZED" else "scaled"]
         return dataclasses.replace(self, edge=self.edge_side) == dataclasses.replace(wanted, edge=wanted.edge_side)
 
     def name(self):
@@ -73,24 +73,24 @@ class Choice:
         return self.label()
 
     def label(self):
-        """For the name of the file: m or s for battlefields, enemies, party, bosses and The Edge."""
+        """For the name of the file: r or s for battlefields, enemies, party, bosses and The Edge."""
         return "bg{}-en{}-pt{}-bo{}-ed{}".format(*(word[0] for word in (
-            self.backgrounds, self.enemies, {RESIZED: MAINLINE, SCALED: STAGE26}[self.party], self.bosses, self.edge_side)))
+            self.backgrounds, self.enemies, self.party, self.bosses, self.edge_side)))
 
 
 PRESETS = {
-    "mainline": Choice(MAINLINE, MAINLINE, RESIZED, MAINLINE),
-    "stage26": Choice(STAGE26, STAGE26, SCALED, STAGE26),
-    # the owner's choice of 28 December 2026: everything at the size of Stage26, but The Edge with Mainline's calm colours.  Igglanova has
+    "resized": Choice(RESIZED, RESIZED, RESIZED, RESIZED),
+    "scaled": Choice(SCALED, SCALED, SCALED, SCALED),
+    # the owner's choice of 28 December 2026: everything at the size of Scaled, but The Edge with Resized's calm colours.  Igglanova has
     # her full size in the story, too
-    "merged-experiment": Choice(STAGE26, STAGE26, SCALED, STAGE26, MAINLINE),
-    # the battlefields and bosses of Stage26, but ordinary enemies and the party as small as in Mainline
-    "proportional": Choice(STAGE26, MAINLINE, RESIZED, STAGE26, MAINLINE),
+    "merged-experiment": Choice(SCALED, SCALED, SCALED, SCALED, RESIZED),
+    # the battlefields and bosses of Scaled, but ordinary enemies and the party as small as in Resized
+    "proportional": Choice(SCALED, RESIZED, RESIZED, SCALED, RESIZED),
 }
 
 
 def every_combination():
-    """All that exist (Choice.lane), The Edge as Mainline or as Stage26."""
+    """All that exist (Choice.lane), The Edge as Resized or as Scaled."""
     result = []
     for parts in itertools.product(SIDES, SIDES, (RESIZED, SCALED), SIDES, SIDES):
         choice = Choice(*parts)
@@ -123,7 +123,7 @@ def groups(rom, at):
 
 def bosses(rom):
     """Whom the story lets fight alone, and nobody meets by chance.  Three Dominators or four Prophallus are not bosses: at full size they
-    would not fit side by side between Mainline's places."""
+    would not fit side by side between Resized's places."""
     by_chance = {kind for at in RANDOM_GROUPS for group in groups(rom, at) for kind in group}
     alone = {group[0] for group in groups(rom, EVENT_GROUPS) if len(group) == 1}
     return frozenset(alone - by_chance | {IGGLANOVA, GUILGENOVA, *LATER_FORMS})
@@ -142,4 +142,4 @@ def from_arguments(args):
     single = {name: value for name, value in single.items() if value}
     if not args.preset and not single:
         return None
-    return dataclasses.replace(PRESETS[args.preset or "mainline"], **single)
+    return dataclasses.replace(PRESETS[args.preset or "resized"], **single)

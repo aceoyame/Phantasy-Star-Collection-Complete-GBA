@@ -1,4 +1,4 @@
-# As dead_code.txt, the pieces from 128 to 399 bytes.  Only Mainline with Script: Generations needs them, because that has two of
+# As dead_code.txt, the pieces from 128 to 399 bytes.  Only Resized with Script: Generations needs them, because that has two of
 # the large ones.  Written by tools/native8/find_dead_code.py with SHORTEST = 128, from a ROM with everything but native8/.
 005E06 398
 0012C8 396

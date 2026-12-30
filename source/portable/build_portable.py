@@ -305,7 +305,7 @@ def reference_68000(out):
 
 def make_program(cc, collection):
     if cc.windows:
-        window, libraries = [cc.compile("front/window_windows.c", "-O2", *WARNINGS)], ["-static", "-mwindows", "-lgdi32", "-lwinmm", "-lcomdlg32"]
+        window, libraries = [cc.compile("front/window_windows.c", "-O2", *WARNINGS)], ["-static", "-mwindows", "-lgdi32", "-lmsimg32", "-lwinmm", "-lcomdlg32"]
     else:
         sdl = [shlex.split(subprocess.run(["sdl2-config", what], check=True, capture_output=True, text=True).stdout) for what in ("--cflags", "--libs")]
         window, libraries = [cc.compile("front/window_sdl.c", "-O2", *WARNINGS, *sdl[0])], sdl[1]

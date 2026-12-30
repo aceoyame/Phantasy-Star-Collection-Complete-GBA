@@ -27,7 +27,7 @@ class Gate(unittest.TestCase):
     def test_selection_and_stable_pointers(self):
         data=fixture()
         for mask in (0,0x84,0xff):
-            rom=Rom(data,"MAINLINE")
+            rom=Rom(data,"RESIZED")
             apply(rom,mask)
             self.assertEqual(adventure_mask(rom.data),mask)
             for i in range(8):
@@ -41,5 +41,5 @@ class Gate(unittest.TestCase):
     def test_refuse_wrong_hook_and_cave(self):
         for at in (HOOK,CAVE):
             data=fixture();data[at-ROM_BASE]^=1
-            with self.assertRaises(PatchError):apply(Rom(data,"MAINLINE"),0)
+            with self.assertRaises(PatchError):apply(Rom(data,"RESIZED"),0)
 if __name__=="__main__":unittest.main()

@@ -1,6 +1,6 @@
 /* window_windows.c - window.h with nothing but Windows itself: no other library is needed.
  *
- * Arrows; X = A, Z = B, Enter = START, Backspace = SELECT, A = L, S = R; F2 = size of the picture, F11 = full screen. */
+ * Arrows; X = A, Z = B, Enter = START, Backspace = SELECT, A = L, S = R; F2 = scaling, F3 = filtering, F4 = scanlines, F5 = window resolution, F11 = full screen. */
 #include <windows.h>
 #include <commdlg.h>
 #include <mmsystem.h>
@@ -13,7 +13,7 @@ enum { FIRST_WIDTH = 960, FIRST_HEIGHT = 672 };           /* of the picture in t
 static HWND window;
 static unsigned held;                         /* buttons of the GBA */
 static unsigned tapped;                       /* pressed since the last window_input(), perhaps released again already */
-static int leave, closed, next_picture, other_screen;     /* since the last window_input() */
+static int leave, closed, next_picture, other_screen, next_filter, next_scanlines, next_resolution;     /* since the last window_input() */
 
 /* ---- messages from Windows -------------------------------------------------------------------------------------------------------- */
 
@@ -43,6 +43,9 @@ static LRESULT CALLBACK on_message(HWND handle, UINT message, WPARAM wide, LPARA
         leave |= wide == VK_ESCAPE;
         if (!(longer >> 30 & 1)) {            /* not when the key repeats itself */
             next_picture |= wide == VK_F2;
+            next_filter |= wide == VK_F3;
+            next_scanlines |= wide == VK_F4;
+            next_resolution |= wide == VK_F5;
             other_screen |= wide == VK_F11;
         }
         return 0;
@@ -67,9 +70,9 @@ struct WindowInput window_input(void)
         TranslateMessage(&message);
         DispatchMessageA(&message);
     }
-    struct WindowInput input = { held | tapped, leave, closed, next_picture, other_screen };
+    struct WindowInput input = { held | tapped, leave, closed, next_picture, other_screen, next_filter, next_scanlines, next_resolution };
     tapped = 0;
-    leave = next_picture = other_screen = 0;
+    leave = next_picture = other_screen = next_filter = next_scanlines = next_resolution = 0;
     return input;
 }
 
@@ -131,7 +134,55 @@ static int play(const int16_t *sound, int count)
 
 /* ---- picture ----------------------------------------------------------------------------------------------------------------------------- */
 
-static int picture_mode = PICTURE_FIT;
+static int picture_mode = PICTURE_FIT, filter_mode, scanline_mode;
+static HDC stripes_dc;
+static HBITMAP stripes_bitmap;
+static HGDIOBJ stripes_original;
+static int stripes_height, stripes_strength;
+
+static void free_stripes(void)
+{
+    if (stripes_dc) {
+        SelectObject(stripes_dc, stripes_original);
+        DeleteObject(stripes_bitmap);
+        DeleteDC(stripes_dc);
+    }
+    stripes_dc = 0;
+    stripes_bitmap = 0;
+}
+
+static void draw_stripes(HDC dc, int x, int y, int w, int h)
+{
+    if (!scanline_mode || w <= 0 || h <= 0) return;
+    if (!stripes_dc || stripes_height != h || stripes_strength != scanline_mode) {
+        free_stripes();
+        BITMAPINFO info = { .bmiHeader = { .biSize = sizeof(BITMAPINFOHEADER), .biWidth = 1, .biHeight = -h,
+                                          .biPlanes = 1, .biBitCount = 32, .biCompression = BI_RGB } };
+        uint32_t *pixels;
+        stripes_dc = CreateCompatibleDC(dc);
+        if (!stripes_dc) return;
+        stripes_bitmap = CreateDIBSection(dc, &info, DIB_RGB_COLORS, (void **)&pixels, 0, 0);
+        if (!stripes_bitmap) { DeleteDC(stripes_dc); stripes_dc = 0; return; }
+        stripes_original = SelectObject(stripes_dc, stripes_bitmap);
+        for (int i = 0; i < h; i++) pixels[i] = scanline_alpha(scanline_mode, i) << 24;
+        stripes_height = h;
+        stripes_strength = scanline_mode;
+    }
+    BLENDFUNCTION blend = { AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
+    AlphaBlend(dc, x, y, w, h, stripes_dc, 0, 0, 1, h, blend);
+}
+
+void window_set_filter(int mode) { filter_mode = mode; }
+void window_set_scanlines(int mode) { scanline_mode = mode; }
+void window_set_resolution(int mode)
+{
+    int w, h;
+    desktop_resolution(mode, &w, &h);
+    if (!w || !h) return;
+    RECT size = {0, 0, w, h};
+    AdjustWindowRect(&size, (DWORD)GetWindowLongPtrA(window, GWL_STYLE), FALSE);
+    SetWindowPos(window, 0, 0, 0, size.right - size.left, size.bottom - size.top, SWP_NOMOVE | SWP_NOZORDER);
+}
 
 void window_set_picture(int mode)
 {
@@ -173,8 +224,10 @@ static void show_picture(const uint32_t *picture, int width, int height)
     PatBlt(dc, left + shown_width, 0, wide - left - shown_width, high, BLACKNESS);
     PatBlt(dc, left, 0, shown_width, top, BLACKNESS);
     PatBlt(dc, left, top + shown_height, shown_width, high - top - shown_height, BLACKNESS);
-    SetStretchBltMode(dc, COLORONCOLOR);
+    SetStretchBltMode(dc, filter_mode == FILTER_LINEAR ? HALFTONE : COLORONCOLOR);
+    if (filter_mode == FILTER_LINEAR) SetBrushOrgEx(dc, 0, 0, 0);
     StretchDIBits(dc, left, top, shown_width, shown_height, 0, 0, width, height, picture, (BITMAPINFO *)&info, DIB_RGB_COLORS, SRCCOPY);
+    draw_stripes(dc, left, top, shown_width, shown_height);
     ReleaseDC(window, dc);
 }
 
@@ -235,6 +288,7 @@ void window_close(void)
         waveOutReset(speaker);
         waveOutClose(speaker);
     }
+    free_stripes();
     DestroyWindow(window);
     timeEndPeriod(1);
 }
