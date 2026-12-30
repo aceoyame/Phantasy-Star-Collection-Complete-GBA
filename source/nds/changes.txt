@@ -496,6 +496,10 @@ a 263 2
     f_lseek(&gFile, 0);
     return f_read(&gFile, &gRomHeader, sizeof(GbaHeader), &br) == FR_OK && br == sizeof(GbaHeader);
 d 283 47
+d 335 1
+a 335 2
+    // IV rewrites and executes stack code in IWRAM. Fetch the new instructions on each call.
+    mpu_setRegionInstructionCacheEnable(MPU_REGION_GBA_IWRAM, false);
 d 369 14
 d 443 1
 a 443 1

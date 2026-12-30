@@ -20,6 +20,8 @@ work=$(cd "${1:-$here/work}" && pwd)
 "$here/toolkit.sh" "$work"
 . "$work/environment"
 
+# An old runner keeps its old patched main.cpp even when the collection files change.
+inputs=$(cd "$here" && sha256sum versions changes.py changes.txt removed)
 if [ ! -d "$work/GBARunner3" ]; then
     runner=$(mktemp -d "$work/runner.XXXXXX")
     trap 'rm -rf "$runner"' EXIT
@@ -28,7 +30,11 @@ if [ ! -d "$work/GBARunner3" ]; then
     fetch "$runner/GBARunner3/code/libs/libtwl" https://github.com/Gericom/libtwl "$LIBTWL"
     (cd "$runner/GBARunner3" && xargs rm < "$here/removed" && find code -type d -empty -delete)
     python3 "$here/changes.py" apply "$runner/GBARunner3" < "$here/changes.txt"
+    printf '%s\n' "$inputs" > "$runner/GBARunner3/.psc-inputs"
     mv "$runner/GBARunner3" "$work/GBARunner3"
+elif [ ! -f "$work/GBARunner3/.psc-inputs" ] || [ "$(cat "$work/GBARunner3/.psc-inputs")" != "$inputs" ]; then
+    echo "The cached DS runner is from a different build. Use a fresh work folder, e.g. bash source/nds/build.sh work/ds-r26." >&2
+    exit 1
 fi
 code="$work/GBARunner3/code"
 mkdir -p "$code/core/arm9/source/Collection" "$code/core/arm7/source/Collection"

@@ -77,3 +77,15 @@ Ask Gericom before you publish it.
 ## Building from cached sources
 
 If you already have the eight matching source archives, set `PSC_NDS_ARCHIVES` to their absolute directory before running the build. Use GitHub tar archives named REPOSITORY-VERSION.tar.gz, with repository names as in the clone URLs and versions as listed in `source/nds/versions`. Start with a fresh work directory when you change versions. Without this setting the builder fetches the pinned versions with Git.
+
+## PSIV dungeon crash in R26
+
+During the Tonoe basement walk the ARM9 fetched ten old instructions starting at 0x03007850 after IV reused the same stack area for different code. Execution jumped to 0xE55EC000 and the translator stopped. The DS build now leaves the instruction cache off for GBA IWRAM. The translated ROM and EWRAM keep their existing cache settings. This can affect speed. Check battles and sound on a console.
+
+Use a fresh work directory for this update. The builder checks the runner patch inputs and will tell you if a local work directory predates this fix. Your save is separate.
+
+The focused regression needs the matching arm9.elf next to the .nds, the PSIV level 1 save under tests/saves, [melonDS](https://github.com/melonDS-emu/melonDS) with the included test patch, [dosfstools](https://packages.debian.org/trixie/dosfstools) and [mtools](https://packages.debian.org/trixie/mtools). It checks the map, switches to the party and back, and checks for stale instructions.
+
+    bash source/nds/build.sh work/ds
+    bash tests/nds/build.sh
+    python3 tests/nds/run.py work/ds/phantasy_star.nds collection.gba --iv-map
