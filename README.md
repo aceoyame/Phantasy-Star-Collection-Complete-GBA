@@ -1,30 +1,39 @@
-# Phantasy Star Collection Complete
+## About Phantasy Star Collection Complete
 
 It always bugged me that the GBA got a Phantasy Star Collection and they left IV off of it. So I added IV. At some point I figured if I was going to call it complete I might as well put the Game Gear games and all eight of the Phantasy Star II Text Adventures on there as well.
 
-That puts it at 14 games in one 32 MB GBA ROM. I still want this to work on an actual GBA, right down to the Micro. There are also Windows and Linux versions, RetroArch cores for both, and experimental DS and 3DS builds.
+That puts it at 14 games in one 32 MB GBA ROM. There are also Windows and Linux versions, RetroArch cores, and experimental DS and 3DS builds. To re-iterate, any platform that is not GBA is experimental and needs testing. Nothing bad should happen of course but I can't vouch for the quality of those yet as I did all of my testing in GBA
 
-This is the 1.0 launch of Phantasy Star Collection Complete, based on R26. Back up your save before switching builds. The DS and 3DS versions remain experimental, and the updated 3DS display build is included in the handheld package.
 
-## What's on here
+## AI Disclosure - This was an AI assisted project done over the course of 6 months with heavy personal involvement. This series of games is quite dear to me and I will be damned if it came out as slop. There are a few pieces of AI generated art in the added content I ported over that I would LOVE if someone replaced with handmade pieces. Those are placeholders derived from the Generations games as I do not have funds for paying for art unfortunately and I am well, not an artist.
 
-- **Phantasy Star I, II, III and IV.** They're on the first page of the launcher.
-- **Phantasy Star Adventure and Phantasy Star Gaiden.** Both Game Gear games are under More Games.
-- **Phantasy Star II Text Adventures.** All eight are under More Games too.
+## Licensing - Anyone is free to use any aspect of this for any purpose. This is for the people. I spent real time on it and I hope people enjoy it.
+
+## What this project contains
+
+- **Phantasy Star I, II, III and IV** They're on the first page of the launcher.
+- **Phantasy Star Adventure and Phantasy Star Gaiden** Both Game Gear games are under More Games.
+- **Phantasy Star II Text Adventures** All eight are under More Games too.
+- **Native ARM & x86 code**  for these games. This is all cleanroom engineered. Future projects can based on this code to be free of any legal issues. Assets are still needed to be provided via way of roms. If you do not have any it should still compile just without the games you did not provide. A full romset is floating around. In case you want to use your own roms, the SHA256-sums of the roms needed is included here below.
+- **GBA SuperFW patches** Needed that way you can run it on an actual GBA, those are here as well.
 
 ## What I've added
 
-- **Dungeon maps.** Hit L in a dungeon in I through IV and you'll see where you are and where you've been. You can turn this off in each game's options. IV's world map is separate.
-- **Script.** I left the original scripts selected by default. In I and II you can switch to Generations for extra dialogue, scenes and party conversations. Pick Talk in the game menu or press L outside a dungeon. In II you can put the people you leave at home to work or have them train. III has an Improved option using [ExcalZ's retranslation](https://github.com/ExcalZ/ps3-retranslation).
-- **Generations.** There are extra quests and conversations when you select the Generations script in I or II. That includes the town dialogue and shopkeepers. You don't need either disc or a separate download for the scripts.
-- **Options and New Game Plus.** There are settings for things like experience, money, encounters and names depending on the game. Gaiden in particular needed an encounter rate option. I, II, III, IV and Gaiden have New Game Plus.
-- **Text Adventure saves.** Hit Start at the command list to save, load or delete a save. Each of the eight has its own progress.
-- **Phantasy Star IV.** Start brings up the menu with Save and Options. R is your party menu. There are also a few ways to size the battles. Fitting a Genesis game on a GBA screen is a bit of a tradeoff.
-- **DS and 3DS.** I put the dungeon map and party info on the bottom screen. The DS version runs the GBA ROM. The 3DS version is a separate build of the portable code.
+- **Dungeon maps** Hit L in a dungeon in I through IV and you'll see where you are and where you've been. You can turn this off in each game's options. 
+- **Script changes** I left the original scripts selected by default. In I and II you can switch to Generations for extra dialogue, scenes and party conversations. Pick Talk in the game menu or press L outside a dungeon. III has an improved translation option using [ExcalZ's retranslation](https://github.com/ExcalZ/ps3-retranslation).
+- **Generations** There are extra quests and conversations when you select the Generations script in I or II. That includes the town dialogue and shopkeepers.
+- **Names** There is a toggle in all the games to use the Japanese names for characters instead of their English names
+- **Options and New Game Plus** There are settings for things like experience, money, encounters and names depending on the game. I, II, III, IV and Gaiden have New Game Plus.
+- **Text Adventure saves** Hit Start at the command list to save, load or delete a save. Each of the eight has its own progress.
+- **Phantasy Star IV** This is a complete new port optimized heavily for the GBA. This is where my project started from initially. As a port of IV.
+- **Cut Content** I tried to restore as much known beta and cut content as possible. This is an optional toggle in the game options. This includes things like enemies removed in Phantasy Star IV's localization, a couple of spells in II and the snowgem in III. The gem is placed in the game and is functional.
+- **Ryuka / Maps** Again, toggle-able. I took a little inspiration from when I played DQ XI again recently to have locations show up on the map if enabled. The map only shows where you have been. Helps that apparently maps were cut content. I used the one motavia map that was there, restored the missing sections of the dezoris map and of course had to make one for Rykros.
+- **PC, Linux and Retroarch cores** My biggest goal was preservation by making new source code, especially with newer architectures that do not require knowing how the VDP works along with Motorola 68k or z80 assembly. We now have native arm code and x86. With that said, I have built versions for what I could.
+- **DS and 3DS.** I put the dungeon map and party info on the bottom screen. The DS version runs the GBA ROM. The 3DS version is a separate build of the portable code. I will be improving the DS one by hand next as I actually have a DSi I obtained a while ago as well. The 3DS one is basically just a shell that punts the whole GBA one into ram since it's so much more powerful than the GBA.
 
-The [player's guide](docs/PLAYERS_GUIDE.md) covers the controls and settings in more detail. Here's [what still needs testing](docs/OPEN_ISSUES.md).
+The [player's guide](docs/PLAYERS_GUIDE.md) covers the controls and settings in more detail.
 
-## Building it
+## Building it - This needs a complete overhaul here but, it IS build-able right now. Hate to say it but telling an AI what to do with this is probably the easiest at the moment. I need to clean up the build a lot. I wanted to get this 1.0 build out for the new year as a gift to everyone.
 
 These commands use Debian 13 packages and Arm GCC 14.2. On Windows I'd do this in [WSL](https://learn.microsoft.com/windows/wsl/install). Run these commands from the top of the repo.
 
@@ -41,7 +50,7 @@ I keep mine in `PSC_R26_ROMs.zip`. These are the exact filenames and SHA-256 sum
 
 | ZIP or file inside it | What it's for | SHA-256 |
 | --- | --- | --- |
-| `PSC_R26_ROMs.zip` | Whole archive | `379f34859190cda9ea5e35abb7ff60d6a3fec5254c9cd4aae5809958bbaa0d9a` |
+| `PSC_R26_ROMs.zip` | Whole archive | `379f34859190cda9ea5e35abb7ff60d6a3fec5254c9cd4aae5809958bbaa0d9a` |  THIS IS A WHOLE ZIP. YOU WILL BE ABLE TO FIND IT
 | `BASE/PSC_0608_FM_R2_MAINLINE.gba` | Resized and proportional | `8132c80bb6bcbb81091727e26672f9597f5726063e2f9d6d45ba9241a4fdf38f` |
 | `BASE/PSC_0608_FM_R2_STAGE26.gba` | Merged and scaled | `2745b6fa6756928254bb3ac636591bdea89a64043217245675fe94d398b9d971` |
 | `donors/ps2.bin` | Phantasy Star II, USA/Europe Rev A | `a0bd97f5aaa67301923ccc367511606bd3471ea9542919165311d4a23a2b696b` |
@@ -113,20 +122,7 @@ Run `bash rebuild.sh superfw` to rebuild the merged ROM and generate the matchin
 
 The separate `PSC_R26_SuperFW.zip` has the same ROM and patch in its top folder as `PSC_R26.gba` and `PSC_R26.patch`. The hashes for those two files are in the table above. The ZIP's SHA-256 is `1c30d6f621a720851171c291209037e866f2f74ce373dac706346f357136e5f7`.
 
-## What I tested
-
-[Build checks and test commands](docs/R26_BUILD_CHECKS.md)
-
-I rebuilt all four layouts and verified the dialogue in each ROM against the extracted lines. I also built the merged version without the editable dialogue files to make sure the compiled tables were enough. It matched the original R26 merged build byte for byte. Its CRC32 is `2E429C3A`.
-
-I ran the merged game in mGBA and VBA-M. I checked the Script options, menu rows and dungeon map switches in both. I also checked the Linux core and moving saves between versions. I caught a [DS crash in IV](docs/NINTENDO_DS.md#psiv-dungeon-crash-in-r26) in the Tonoe basement. The same walk now works in the test build of melonDS and I can switch the bottom screen between the party and the map in all four games.
-
-I still need time on the actual consoles, SuperFW, Delta and Windows. I haven't played all 14 games start to finish on this build. Back up your saves.
-
-### SHA-256 for all four production builds
-
-These are the expected hashes for the four R26 production layouts. Resized and scaled replace the old build names. The names are different, but the GBA layout settings are unchanged. The merged file is the one I renamed `PSC_R26.gba` in the ZIP.
-
+### SHA-256 for all four production builds if built correctly.
 | File | SHA-256 |
 | --- | --- |
 | `PSC_R26-resized-verbatim-5ae4fbbac78a-production.gba` | `a69b23857e0227bb8d75db6b5055c50e79ea7653ee934cd164116a07c86e1912` |
