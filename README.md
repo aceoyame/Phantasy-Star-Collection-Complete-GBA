@@ -88,6 +88,14 @@ If you have the finished .gba you're done. A .bps is another way to get the same
 
 I put the [SuperFW .patch files here](flashcart/README.md). You can also [download both in one ZIP](flashcart/PSC_R26_SuperFW_Patches.zip). Put the matching .patch beside the .gba with the same name, for example `collection.gba` and `collection.patch`. Don't feed it to the BPS patcher. See [patch tools](docs/PATCHES.md).
 
+## What I tested
+
+I built this with the disc dialogue and again with just the R2 base. If you build the merged version from this checkout with just Stage26 you should get CRC32 `0D83053C`. With the disc pack, pictures and updated IV effects I got `2E429C3A`.
+
+I ran the merged game in mGBA and VBA-M. I checked the Script options, menu rows, dungeon map switches and Nei's first playthrough route in both. I also checked the Linux core and moving saves between versions. I caught a [DS crash in IV](docs/NINTENDO_DS.md#psiv-dungeon-crash-in-r26) in the Tonoe basement. The same walk now works in the test build of melonDS and I can switch the bottom screen between the party and the map in all four games.
+
+I still need time on the actual consoles, SuperFW, Delta and Windows. I haven't played all 14 games start to finish on this build. Back up your saves.
+
 ## Older builds
 
-The [R26 checkpoint](checkpoints/r26-astra2/), [Release 48](Release48/BUILD.md) and [CP58 notes](CP58_HANDOFF.md) are still here. The commands above use the current source directory.
+The [R26 checkpoint](https://github.com/aceoyame/Phantasy-Star-Collection-Complete-GBA/tree/r26-candidate/checkpoints/r26-astra2/), [Release 48](https://github.com/aceoyame/Phantasy-Star-Collection-Complete-GBA/blob/r26-candidate/Release48/BUILD.md) and [CP58 notes](https://github.com/aceoyame/Phantasy-Star-Collection-Complete-GBA/blob/r26-candidate/CP58_HANDOFF.md) are still here. The commands above use the current source directory.
