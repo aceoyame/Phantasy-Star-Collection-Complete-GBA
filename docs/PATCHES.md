@@ -28,6 +28,7 @@ Back up your save first. Put the finished .gba and the matching .patch together 
 If you change the build, regenerate the sidecar with [gba-patch-gen](https://github.com/davidgfnet/gba-patch-gen) and Python 3. The wrapper checks the Script build marker and SRAM detection. It leaves the in-game menu and RTC patches off. This command writes collection.patch beside collection.gba.
 
     git clone https://github.com/davidgfnet/gba-patch-gen work/gba-patch-gen
+    git -C work/gba-patch-gen checkout b236c0084ffc5c236924c3ba3d5d4a8f53abe8c7
     PYTHONPATH=work/gba-patch-gen/tools python3 tools/superfw.py collection.gba
     python3 work/gba-patch-gen/tools/dump_patch.py collection.patch
 

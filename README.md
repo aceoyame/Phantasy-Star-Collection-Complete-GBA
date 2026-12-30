@@ -86,7 +86,7 @@ If you have the finished .gba you're done. A .bps is another way to get the same
 
     python3 tools/bps.py apply BASE/PSC_0608_FM_R2_STAGE26.gba merged.bps collection.gba
 
-A SuperFW .patch does something else. Put it beside the .gba with the same name, for example `collection.gba` and `collection.patch`. Don't feed it to the BPS patcher. See [patch tools](docs/PATCHES.md).
+I put the [SuperFW .patch files here](flashcart/README.md). Put it beside the .gba with the same name, for example `collection.gba` and `collection.patch`. Don't feed it to the BPS patcher. See [patch tools](docs/PATCHES.md).
 
 ## Older builds
 

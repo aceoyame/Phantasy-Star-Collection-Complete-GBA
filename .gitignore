@@ -111,3 +111,4 @@ tests/nds/libds.so
 !source/portable/front/icon_3ds.png
 /dependencies/
 !tests/deep/vbam_deep.patch
+!flashcart/*.patch
