@@ -1,0 +1,2913 @@
+{
+ "edition": "Generation 2 English 4.00",
+ "entries": [
+  {
+   "id": "G2-E001-000992-0",
+   "text": "The Biosystems Lab... My mission is to recover the System Recorder and investigate the accident. This will not be easy!"
+  },
+  {
+   "id": "G2-E001-000992-1",
+   "text": "So, you're worried about Shelley, too?"
+  },
+  {
+   "id": "G2-E001-000992-2",
+   "text": "Yes, I hope she's safe and sound. She's been gone a long time. Anyhow, let's prepare for our journey. We should gather any information we can."
+  },
+  {
+   "id": "G2-E001-000992-3",
+   "text": "Right!"
+  },
+  {
+   "id": "G2-E001-000F2A-0",
+   "text": "We must hurry to Nido Tower! I'm worried that Teim is being held hostage there."
+  },
+  {
+   "id": "G2-E001-000F2A-1",
+   "text": "But we need Dynamite to get in. What can we do?"
+  },
+  {
+   "id": "G2-E001-000F2A-2",
+   "text": "There's probably some hidden in the Scoundrels' hideout. We should go and find it!"
+  },
+  {
+   "id": "G2-E001-001226-0",
+   "text": "Yes! We found the Dynamite. We must hurry to Nido Tower! I'm worried that Teim is being held hostage there."
+  },
+  {
+   "id": "G2-E001-0013FA-0",
+   "text": "Let's head to the North Bridge! Hurry!"
+  },
+  {
+   "id": "G2-E007-000E88-0",
+   "text": "M-Miss Teim!"
+  },
+  {
+   "id": "G2-E007-000E88-1",
+   "text": "How tragic. After all they went through to be reunited..."
+  },
+  {
+   "id": "G2-E007-000E88-2",
+   "text": "..."
+  },
+  {
+   "id": "G2-E007-000E88-3",
+   "text": "We can cross the North Bridge now. I've had enough of this madness. We must restore the peace!"
+  },
+  {
+   "id": "G2-E007-000E88-4",
+   "text": "Mmm-hmm!"
+  },
+  {
+   "id": "G2-E001-002A3E-0",
+   "text": "So, Uzo Island is where we can find Maerla Leaves."
+  },
+  {
+   "id": "G2-E001-002A8A-0",
+   "text": "Okay, let's harvest some Maerla Leaves."
+  },
+  {
+   "id": "G2-E001-00153E-0",
+   "text": "What's wrong, Nei?"
+  },
+  {
+   "id": "G2-E001-00153E-1",
+   "text": "Oh, nothing. Just thinking about the past..."
+  },
+  {
+   "id": "G2-E001-00153E-2",
+   "text": "Nei..."
+  },
+  {
+   "id": "G2-E001-00153E-3",
+   "text": "..."
+  },
+  {
+   "id": "G2-E001-00153E-4",
+   "text": "..."
+  },
+  {
+   "id": "G2-E001-00153E-5",
+   "text": "Um, Eusis?"
+  },
+  {
+   "id": "G2-E001-00153E-6",
+   "text": "Yes?"
+  },
+  {
+   "id": "G2-E001-00153E-7",
+   "text": "What are \"parents\"?"
+  },
+  {
+   "id": "G2-E001-00153E-8",
+   "text": "... Um, uh... My parents died when I was young. It's hard to talk about. Here's what I can say... There are people in the world, like our friends and me, that care about you more than a parent ever could!"
+  },
+  {
+   "id": "G2-E001-00153E-9",
+   "text": "Eusis... Thank you! So, I'll never be alone again?"
+  },
+  {
+   "id": "G2-E001-00153E-10",
+   "text": "That's right. We'll always have each other."
+  },
+  {
+   "id": "G2-E001-001D92-0",
+   "text": "Yes, we've recovered the System Recorder! Let's bring it to Governor O'Connor!"
+  },
+  {
+   "id": "G2-E001-002CA6-0",
+   "text": "We're inside AMeDAS. Be careful, everyone."
+  },
+  {
+   "id": "G2-E001-002AC6-0",
+   "text": "Yes! We finally found some Maerla Leaves!"
+  },
+  {
+   "id": "G2-E001-002B06-0",
+   "text": "Hmm, I wonder if anyone in Kueris will have use for these Maerla Leaves?"
+  },
+  {
+   "id": "G2-E001-0034BE-0",
+   "text": "Tyler suggested we go to Dezoris. Should we trust him?"
+  },
+  {
+   "id": "G2-E001-002B9A-0",
+   "text": "It just dawned on me that we can use the Maerla Gum to breathe underwater for quite some time. Come on, let's look for any strange spots in the ocean and try it out!"
+  },
+  {
+   "id": "G2-E001-0035E2-0",
+   "text": "I'm the descendant of Alisa, the legendary hero... Me!"
+  },
+  {
+   "id": "G2-E001-0035A2-0",
+   "text": "We did it! We found all of the Nei Equipment!"
+  },
+  {
+   "id": "G2-E018-000E44-0",
+   "text": "Huh? For me?"
+  },
+  {
+   "id": "G2-E018-000E44-1",
+   "text": "Well, of course! Governor O'Connor has been really worried about you, too. Why haven't you reported in?"
+  },
+  {
+   "id": "G2-E018-000E44-2",
+   "text": "Wha...what are you talking about? I've been reporting in regularly. What in Algol do you mean?"
+  },
+  {
+   "id": "G2-E018-000E44-3",
+   "text": "What did you say? What's going on?"
+  },
+  {
+   "id": "G2-E018-000E44-4",
+   "text": "I went and checked out the Biosystems Lab. I found out the system wasn't working properly... So I hurried over to inspect AMeDAS. However, I couldn't find an entrance to the undersea cave, so I gave up and started checking out the Control Tower. But...I recorded my progress at the Data Memory terminal just before coming here. Are you telling me you never got my reports?"
+  },
+  {
+   "id": "G2-E018-000E44-5",
+   "text": "Someone must be intercepting them."
+  },
+  {
+   "id": "G2-E018-000E44-6",
+   "text": "Intercepting my reports? What for?"
+  },
+  {
+   "id": "G2-E018-000E44-7",
+   "text": "I don't know. One thing's for sure: someone is working against us from behind the scenes."
+  },
+  {
+   "id": "G2-E018-000E44-8",
+   "text": "Are you certain?"
+  },
+  {
+   "id": "G2-E018-000E44-9",
+   "text": "I'm positive! ...Right then! Shelley, return to Paseo as soon as you can! You have to let Governor O'Connor know what's going on!"
+  },
+  {
+   "id": "G2-E018-000E44-10",
+   "text": "Eusis, what about you?"
+  },
+  {
+   "id": "G2-E018-000E44-11",
+   "text": "I've got to open the dams! That's our top priority right now."
+  },
+  {
+   "id": "G2-E018-000E44-12",
+   "text": "Understood! Be careful, Eusis!"
+  },
+  {
+   "id": "G2-E018-000E44-13",
+   "text": "Don't worry about me. I'll be fine."
+  },
+  {
+   "id": "G2-E018-000E44-14",
+   "text": "In order to open the four dams, you'll need to retrieve cards stored in this tower's consoles! You'll need to activate the keyboard first. Here, take this!"
+  },
+  {
+   "id": "G2-E018-001406-0",
+   "text": "And this is...?"
+  },
+  {
+   "id": "G2-E018-001406-1",
+   "text": "The key that activates the keyboard. If you have a Digital Music Score, the keyboard will play it for you automatically! The pieces that you play may have a mysterious effect. I bet it'll help you, somehow!"
+  },
+  {
+   "id": "G2-E018-001406-2",
+   "text": "I see. Thanks."
+  },
+  {
+   "id": "G2-E018-001406-3",
+   "text": "By the way, in order to get into the Control Room where the consoles are, you'll need to use a technique at the keyboard!"
+  },
+  {
+   "id": "G2-E018-001406-4",
+   "text": "A technique?"
+  },
+  {
+   "id": "G2-E018-001406-5",
+   "text": "Yeah, Maestro Aventino's technique."
+  },
+  {
+   "id": "G2-E018-001406-6",
+   "text": "Thanks for everything. By the way, I really am glad you're okay!"
+  },
+  {
+   "id": "G2-E018-001406-7",
+   "text": "I have a lot to tell you, but it'll have to wait. Eusis, take care of yourself. I mean it. Come back safe and sound!"
+  },
+  {
+   "id": "G2-E018-001406-8",
+   "text": "Okay, we're running out of time. You'd better go, Shelley!"
+  },
+  {
+   "id": "G2-E018-001406-9",
+   "text": "Eusis..."
+  },
+  {
+   "id": "G2-E001-000B0A-0",
+   "text": "Alright, do we have everything we need to fight Biomonsters? We won't last long if we're not prepared."
+  },
+  {
+   "id": "G2-E001-000B0A-1",
+   "text": "That's true."
+  },
+  {
+   "id": "G2-E001-001C7A-0",
+   "text": "How strange. The Biosystems Lab is unusually quiet. Is it even operational?"
+  },
+  {
+   "id": "G2-E001-000ECE-0",
+   "text": "We have no choice but to find their leader. We must put a stop to their evil!"
+  },
+  {
+   "id": "G2-E001-0012AA-0",
+   "text": "Where's Teim being imprisoned?"
+  },
+  {
+   "id": "G2-E001-001436-0",
+   "text": "I need to cross the North Bridge in order to reach the Biosystems Lab. This isn't going to be easy."
+  },
+  {
+   "id": "G2-E001-000E47-0",
+   "text": "I've heard rumors about rogues squatting in the Old Shuren Factory. It's probably the hideout of the Scoundrels."
+  },
+  {
+   "id": "G2-E002-0002A7-0",
+   "text": "The water looks different here. Maybe it's due to an underwater cave."
+  },
+  {
+   "id": "G2-E001-0014B2-0",
+   "text": "We can't mourn forever. We should stop by Optano and see if we can learn anything else about the Biosystems Lab."
+  },
+  {
+   "id": "G2-E001-0019FB-0",
+   "text": "Speaking of Optano, there's an exemplary music teacher there named Aventino! It'd be great if you could get a lesson with him; he can teach you the Musik technique."
+  },
+  {
+   "id": "G2-E002-0002FF-0",
+   "text": "Hmm? The color of the water is strange. I wonder why that is?"
+  },
+  {
+   "id": "G2-E001-0019A2-0",
+   "text": "I wonder if anyone has stopped by to visit us back home. Should we check?"
+  },
+  {
+   "id": "G2-E002-00034F-0",
+   "text": "The water is discolored. Perhaps it is due to a trench on the ocean floor..."
+  },
+  {
+   "id": "G2-E016-0007F7-0",
+   "text": "Aha! I'm certain that this is the Maerla Tree."
+  },
+  {
+   "id": "G2-E002-0003AB-0",
+   "text": "What the...? The water looks very strange in just this one area. Suspicious, if you ask me."
+  },
+  {
+   "id": "G2-E001-001DF6-0",
+   "text": "I'm anxious about the analysis of the System Recorder. Let's head to the library and see how it's proceeding."
+  },
+  {
+   "id": "G2-E016-000837-0",
+   "text": "Hey, is that it? No, it can't be... Wait, it IS the Maerla Tree!"
+  },
+  {
+   "id": "G2-E001-0026E6-0",
+   "text": "Time to try out the Jet Scooter!"
+  },
+  {
+   "id": "G2-E015-0027DC-0",
+   "text": "Have you heard about Professor Luveno?"
+  },
+  {
+   "id": "G2-E015-0027DC-1",
+   "text": "Yeah, of course! I've read all his books! He's my hero."
+  },
+  {
+   "id": "G2-E002-000417-0",
+   "text": "Wow, look at that weird color! I bet there's something at the bottom!"
+  },
+  {
+   "id": "G2-E002-00046F-0",
+   "text": "Huh? The water looks different here. Eh, it can't be anything important."
+  },
+  {
+   "id": "G2-E016-0008CF-0",
+   "text": "Oh, yes! This is the Maerla Tree, am I right? Of course I am!"
+  },
+  {
+   "id": "G2-E023-00135E-0",
+   "text": "Yeesh, how'd we end up in here after opening all those dams as a public service? Gaila...is this that space station everyone talks about? Guess it's more like a space prison, huh? In space, no one can escape... What'll we do? How are we going to get out of here? Running around like headless Mo Rappies won't help our situation."
+  },
+  {
+   "id": "G2-E001-000BFF-0",
+   "text": "Poor Miss Teim! Why would someone do this?"
+  },
+  {
+   "id": "G2-E001-000BFF-1",
+   "text": "I'm sure there's a reason. We have to find the Scoundrels' hideout."
+  },
+  {
+   "id": "G2-E001-000CCA-0",
+   "text": "It seems that the Scoundrels are squatting in the Old Shuren Factory."
+  },
+  {
+   "id": "G2-E001-000CCA-1",
+   "text": "Are you going to go there? You won't ignore this, will you? Will you? Eusis!"
+  },
+  {
+   "id": "G2-E001-000CCA-2",
+   "text": "Although it has nothing to do with the mission directly, I can't ignore it."
+  },
+  {
+   "id": "G2-E001-000CCA-3",
+   "text": "Hehe, that's my Eusis!"
+  },
+  {
+   "id": "G2-E001-002257-0",
+   "text": "Ah..."
+  },
+  {
+   "id": "G2-E001-002257-1",
+   "text": "What is it?"
+  },
+  {
+   "id": "G2-E001-002257-2",
+   "text": "Nothing, I'm just wondering if we should stop by the house first. Maybe we have another visitor?"
+  },
+  {
+   "id": "G2-E001-002257-3",
+   "text": "Sure, that's a wonderful idea. I'm glad you mentioned it."
+  },
+  {
+   "id": "G2-E001-00102E-0",
+   "text": "We must hurry to Nido Tower! I'm worried that Teim is being held hostage there."
+  },
+  {
+   "id": "G2-E001-00102E-1",
+   "text": "But we need Dynamite to break through. What are we gonna do?"
+  },
+  {
+   "id": "G2-E001-00102E-2",
+   "text": "There's probably some hidden in the Scoundrels' hideout. We should go and find it!"
+  },
+  {
+   "id": "G2-E023-000CA6-0",
+   "text": "Ugh, this is so frustrating! How could we end up here after opening the Four Dams?! Gaila, the artificial satellite built to house prisoners off-planet. Many call it \"The Roaming Fortress\". I don't see how we are going to get out of this one... What are we going to do, then? What should we do?! Tch, I refuse to die in this prison!"
+  },
+  {
+   "id": "G2-E023-001146-0",
+   "text": "I don't freaking believe it! We opened the Four Dams, so they put us in here as thanks! So this is Gaila, the notorious prison satellite that's supposed to be inescapable. We won't be waltzing outta this place any time soon. Wh-What's gonna happen to us? Is there anything we can do? Dammit, this can't be the end of the line!"
+  },
+  {
+   "id": "G2-E023-00086A-0",
+   "text": "Unbelievable! We manage to open the Four Dams only to get locked up now... Gaila's a prison designed to incarcerate the worst of the worst. A fortified station roaming in space that no one has ever escaped from... What are we going to do? How are we going to get out of here?! No! I will not wait here to be put down like a dog!"
+  },
+  {
+   "id": "G2-E023-000A86-0",
+   "text": "Oh dear, we're in trouble! After fixing the dams, we end up here? I can't believe it! So this is Gaila, the orbital containment facility for criminals. A place so terrible, even the tortured stay silent with no hope of escape. Well, what are we going to do, then? How are going to get out of here?! I...I don't want to die in this place!"
+  },
+  {
+   "id": "G2-E003-003EAC-0",
+   "text": "Rudger Steiner? I've heard the rumors. He was a remarkable soldier. There was no firearm Rudger couldn't handle. Then, three years ago, tragedy struck. He left the military and became a hunter. So, he paid you a visit? He must have had a good reason."
+  },
+  {
+   "id": "G2-E003-003FCC-0",
+   "text": "Dr. Anne Saga? There's not that much information about her... She worked for a clinic in a small town called River. She was commended for her rescue operation in Wood Town. It had been attacked by Biomonsters and many casualties were reported. She is renowned for her techniques and will surely be a big help to you."
+  },
+  {
+   "id": "G2-E003-004A38-0",
+   "text": "Huey Reane? I hear he's considered a genius in his field of study. However, during the course of his research some of his Bioplants mutated and ravaged the University. Luckily, there were no casualties. There was considerable damage to the campus, though. Apparently he can be a tad clumsy at times..."
+  },
+  {
+   "id": "G2-E003-004D28-0",
+   "text": "Amia Amirski? She has a reputation of being an adept counter-hunter. We've contracted her for several missions, all with excellent results. However, according to our records, she did not make any arrests during her last assignment raid on Native Motavian thieves. She failed that mission, which is very unusual for her. In fact, it is her first failure. In light of this, perhaps she's losing her edge? My advice to you is don't bring it up."
+  },
+  {
+   "id": "G2-E003-0050DC-0",
+   "text": "Keinz Ji Awn... According to our records he's from the city of Lume. There isn't a computer or machine he can't dismantle. He is notorious for his hacking skills, having bypassed Mother Brain's firewall and gaining access to critical facilities. Do you think he will prove useful?"
+  },
+  {
+   "id": "G2-E003-005420-0",
+   "text": "Silka Levinia... She's a member of the wealthy Levinia family. Any other information concerning her has been kept classified. Nevertheless, it's safe to say she's impulsive with a selfish streak. Brace yourself if you take her along with you. I honestly have no idea why she would want to contact you."
+  },
+  {
+   "id": "G2-E003-00BAD4-0",
+   "text": "...? What's wrong, Nei? Are you nervous about something?"
+  },
+  {
+   "id": "G2-E003-00BAD4-1",
+   "text": "No, not quite. I feel like I've met Rudger before, but I can't remember where. I'm probably just imagining things."
+  },
+  {
+   "id": "G2-E023-000EC8-0",
+   "text": "Dammit! How did we manage to open all those dams only to get caught and locked up here?! Huh, so this is the infamous Gaila, the satellite where they lock up Algol's worst perps. It's supposed to be as secure as a fortress, with a randomized, unpredictable orbit. I don't fancy our chances of escaping... S-So what now? Tell me someone has an idea to bust us out of here! I'm serious, I don't want to be executed as a traitor!"
+  },
+  {
+   "id": "G2-E016-00072F-0",
+   "text": "Hm? Here it is! This is the Maerla Tree!"
+  },
+  {
+   "id": "G2-E016-000767-0",
+   "text": "...?! Without a doubt, this is the Maerla Tree we've been looking for!"
+  },
+  {
+   "id": "G2-E016-0007BF-0",
+   "text": "Huh? Yay! Look, it's the Maerla Tree!"
+  },
+  {
+   "id": "G2-E016-000887-0",
+   "text": "Yeah! Woo-hoo! At last, we've found the Maerla Tree!"
+  },
+  {
+   "id": "G2-E002-000253-0",
+   "text": "Huh? The sea's color changes over here. Is there a cave down there?"
+  },
+  {
+   "id": "G2-E001-001F76-0",
+   "text": "We can use the Tube Key to access the West Bridge. Zema is the first stop after the West Bridge. I'm worried about Shelley, so let's hurry!"
+  },
+  {
+   "id": "G2-E001-002376-0",
+   "text": "Let's try to gather some information on the whereabouts of Shelley."
+  },
+  {
+   "id": "G2-E001-001ABA-0",
+   "text": "Well then, let's see what we can learn in Optano!"
+  },
+  {
+   "id": "G2-E001-001AFE-0",
+   "text": "Will I ever have a use for the Musik technique?"
+  },
+  {
+   "id": "G2-E012-003960-0",
+   "text": "What?! Oh, you want some Maerla Berries? Hmm, I'll give you some if you do me a favor. How about it?"
+  },
+  {
+   "id": "G2-E012-003B3C-0",
+   "text": "My granddaughter lives in Kueris. Thank you in advance. I'll make sure to have Maerla Berries for you when you return."
+  },
+  {
+   "id": "G2-E014-002C80-0",
+   "text": "...? Is that my mother's ring? Did Grandfather send you? Thank you! You really went out of your way to do this. Could you give this letter to my grandfather and tell him I'm doing well? Thank you so much!"
+  },
+  {
+   "id": "G2-E012-003E00-0",
+   "text": "Oh my! There's a wedding invitation along with the letter from my granddaughter! Ai-yai-yai, what should I do?"
+  },
+  {
+   "id": "G2-E014-001B7B-0",
+   "text": "Thank you! I needed some Maerla Berries. You've saved me a lot of trouble. As a token of my gratitude, use this ring to understand my native language. Now you'll have no trouble talking with my kind. We Native Motavians live scattered throughout the world. Our leaders are known as \"Maniacs\". Despite our reputation, by and large, we are a friendly race."
+  },
+  {
+   "id": "G2-E012-003E7C-0",
+   "text": "Oh no! What will become of my granddaughter's wedding if the ceremonial hall is underwater?"
+  },
+  {
+   "id": "G2-E014-002DC8-0",
+   "text": "I really wanted you to come to the wedding. But now that you're wanted for treason, I can't afford to have you there. I'm so sorry."
+  },
+  {
+   "id": "G2-E001-003012-0",
+   "text": "It's a good thing Shelley was safe. But there's no time to celebrate! We have to enter the dams as soon as possible!"
+  },
+  {
+   "id": "G2-E001-00321E-0",
+   "text": "Hey, does anybody sense we're moving faster? Has Gaila's trajectory changed? I just need to reach the controls to know for sure. Any control panel will do. We might still have a chance!"
+  },
+  {
+   "id": "G2-E001-003532-0",
+   "text": "Who in Algol is this person?"
+  },
+  {
+   "id": "G2-E001-00362A-0",
+   "text": "Have I earned the right to wield the Nei Sword?"
+  },
+  {
+   "id": "G2-E003-009E24-0",
+   "text": "Teim? Is that you?"
+  },
+  {
+   "id": "G2-E003-009E24-1",
+   "text": "..."
+  },
+  {
+   "id": "G2-E003-009E24-2",
+   "text": "Oh, sorry, I thought you were someone else. What was I thinking? The daughter of that infamous hunter wouldn't be seen around these parts! I'm very sorry for the mix-up."
+  },
+  {
+   "id": "G2-E003-009E24-3",
+   "text": "..."
+  },
+  {
+   "id": "G2-E003-00AAD4-0",
+   "text": "Darum has joined the Scoundrels!"
+  },
+  {
+   "id": "G2-E003-00AAD4-1",
+   "text": "The Scoundrels? He's with them?"
+  },
+  {
+   "id": "G2-E003-00AAD4-2",
+   "text": "Yeah, he's a very bad man."
+  },
+  {
+   "id": "G2-E003-00AAD4-3",
+   "text": "..."
+  },
+  {
+   "id": "G2-E001-0012DA-0",
+   "text": "Where is your father Darum, Teim?"
+  },
+  {
+   "id": "G2-E001-0012DA-1",
+   "text": "The North Bridge..."
+  },
+  {
+   "id": "G2-E001-0012DA-2",
+   "text": "Why do you say that?"
+  },
+  {
+   "id": "G2-E001-0012DA-3",
+   "text": "Well...Father often took me there. It's where he met my late mother for the first time."
+  },
+  {
+   "id": "G2-E001-0012DA-4",
+   "text": "... Very well, let's go to the North Bridge."
+  },
+  {
+   "id": "G2-E001-00240A-0",
+   "text": "I'm worried about Shelley. Nevertheless, we should try to find a girl named Nanette in Kueris."
+  },
+  {
+   "id": "G2-E001-0024F6-0",
+   "text": "Okay, let's deliver Nanette's Letter to Enos."
+  },
+  {
+   "id": "G2-E001-000B9A-0",
+   "text": "Okay, let's head to Arimaya."
+  },
+  {
+   "id": "G2-E001-000DFA-0",
+   "text": "The Old Shuren Factory has been abandoned for many years."
+  },
+  {
+   "id": "G2-E001-001B42-0",
+   "text": "I must access the System Computer in order to recover the System Recorder. I hope it's still functioning."
+  },
+  {
+   "id": "G2-E001-001E7A-0",
+   "text": "We may have to investigate AMeDAS. We should speak to Governor O'Connor."
+  },
+  {
+   "id": "G2-E001-002C56-0",
+   "text": "Okay, let's investigate AMeDAS! I hope Shelley is unharmed!"
+  },
+  {
+   "id": "G2-E001-002EAE-0",
+   "text": "We're in deep trouble! AMeDAS is running out of control! We have to alert Governor O'Connor immediately!"
+  },
+  {
+   "id": "G2-E001-002FB6-0",
+   "text": "We have to obtain the four key cards and enter the dams as soon as possible!"
+  },
+  {
+   "id": "G2-E001-00309A-0",
+   "text": "Dammit! We're incarcerated! After everything we've done to open the Four Dams... Here's what I know about the Gaila Satellite: It's an artificial satellite used as a maximum security prison... an impregnable fortress roaming forever in space. It is impossible to escape. What do I do? What do we do?! I'm sorry, everyone, for dooming you all to rot away here!"
+  },
+  {
+   "id": "G2-E001-003506-0",
+   "text": "What awaits us on Dezoris?"
+  },
+  {
+   "id": "G2-E001-00355E-0",
+   "text": "Finding all of the Nei Equipment is a difficult task!"
+  },
+  {
+   "id": "G2-E001-00366E-0",
+   "text": "Let's fulfill Alisa's dying wish...I'm ready for anything!"
+  },
+  {
+   "id": "G2-E003-00B7EC-0",
+   "text": "Forgive the intrusion. My name's Rudger Steiner. I understand you're under orders from Governor O'Connor to investigate the accident from two years ago? I assume you'll wanna learn not only why the Biomonsters were created, but how to stop them."
+  },
+  {
+   "id": "G2-E003-00B7EC-1",
+   "text": "Er, yes. In fact, the investigation has just started and we haven't made any progress yet."
+  },
+  {
+   "id": "G2-E003-00B7EC-2",
+   "text": "So it seems. Well, I guess my visit was worth it after all! May I help you on your mission? As you might've guessed, I was formerly a soldier in the military. Now I'm a hunter who fights against the Biomonsters! My work will speak for itself. Please, let me join you!"
+  },
+  {
+   "id": "G2-E003-00B7EC-3",
+   "text": "Very well. I will call on you when you're needed. Until then, please make yourself at home."
+  },
+  {
+   "id": "G2-E003-00BBA0-0",
+   "text": "How do you do? My name is Anne Saga. I'm an ambitious doctor. I've just completed my residency. Pardon me for asking, but are you Eusis?"
+  },
+  {
+   "id": "G2-E003-00BBA0-1",
+   "text": "Yes, I am."
+  },
+  {
+   "id": "G2-E003-00BBA0-2",
+   "text": "I came to see you after hearing rumors about how bravely you're fighting against the Biomonsters. Despite my poor fighting ability, I would like to help you using my medical knowledge and restorative techniques. I can heal any injuries you may acquire. I promise I won't be a nuisance. Allow me the chance to accompany you, please!"
+  },
+  {
+   "id": "G2-E003-00BBA0-3",
+   "text": "Very well. I will call on you when you are needed. Until then, please make yourself at home."
+  },
+  {
+   "id": "G2-E003-00BE08-0",
+   "text": "Nice to meet you...Eusis, is it? I am Huey Reane. I'm a scientist from the Kvarts Campus of Motavia University. At the government's request, I am here to assist you in all things biological. As you can see by my credentials, I'm very qualified! Biotechnology is my specialty."
+  },
+  {
+   "id": "G2-E003-00BE08-1",
+   "text": "Such knowledge will be very helpful."
+  },
+  {
+   "id": "G2-E003-00BE08-2",
+   "text": "As a biologist, I am intrigued by the how and why of these brutal Biomonsters. I hope my knowledge can help you out... I promise I won't be a bother. Please, allow me to join!"
+  },
+  {
+   "id": "G2-E003-00BE08-3",
+   "text": "Very well. I will call on you when you are needed. Until then, please make yourself at home."
+  },
+  {
+   "id": "G2-E003-00C078-0",
+   "text": "Hello, are you Eusis? I am Amia Amirski, a counter-hunter."
+  },
+  {
+   "id": "G2-E003-00C078-1",
+   "text": "A counter-hunter?"
+  },
+  {
+   "id": "G2-E003-00C078-2",
+   "text": "Yes. In this world, some hunters are good, and some are bad... It is my job to quietly send the bad ones to an early grave. You need not worry, only evil hunters are my prey. You...you're Rudger. Rudger Steiner, correct?"
+  },
+  {
+   "id": "G2-E003-00C078-3",
+   "text": "How do you know my name?"
+  },
+  {
+   "id": "G2-E003-00C078-4",
+   "text": "Come now, are you serious? Is there any hunter who doesn't know your name? As a counter-hunter, it's impossible for me not to know who you are. You're more famous than you must realize."
+  },
+  {
+   "id": "G2-E003-00C078-5",
+   "text": "..."
+  },
+  {
+   "id": "G2-E003-00C078-6",
+   "text": "Unlike you, I'm not very good with firearms. However, I am skilled with knives and boomerangs."
+  },
+  {
+   "id": "G2-E003-00C078-7",
+   "text": "Hmm, you seem very reliable."
+  },
+  {
+   "id": "G2-E003-00C078-8",
+   "text": "Well, I'd like to help you out. I won't be a third wheel or interfere in any of your affairs. So, what do you say?"
+  },
+  {
+   "id": "G2-E003-00C078-9",
+   "text": "Sounds good. I will call on you when you are needed. Until then, please make yourself at home."
+  },
+  {
+   "id": "G2-E003-00C434-0",
+   "text": "Hey, are you Eusis? Man, you've been gone a long time! I was getting tired of waiting... I'm Keinz Ji Awn. I'm originally from Lume, but now I own a junkyard here in town. Anyway, I'm real good with machines!"
+  },
+  {
+   "id": "G2-E003-00C434-1",
+   "text": "..."
+  },
+  {
+   "id": "G2-E003-00C434-2",
+   "text": "Hmm... I guess the rumors about you running around with a hot chick are true! I've gotta say, she's quite a pretty lady. Hahaha! But I am a complete gentleman. Ladies, you don't have to worry around me!"
+  },
+  {
+   "id": "G2-E003-00C434-3",
+   "text": "..."
+  },
+  {
+   "id": "G2-E003-00C434-4",
+   "text": "I'm Amia. I'll be around to save you, not if, but when you need it."
+  },
+  {
+   "id": "G2-E003-00C434-5",
+   "text": "Hahaha, okay, ya got me. I'm no match for gooey, slimy Biomonsters, and would prefer not to fight 'em. However, if you need someone who can pulverize machines, I'm your man! How 'bout it?"
+  },
+  {
+   "id": "G2-E003-00C434-6",
+   "text": "You seem like a reliable enough fellow. I will call on you when you are needed. Until then, please make yourself at home."
+  },
+  {
+   "id": "G2-E003-00C434-7",
+   "text": "Urrgh, I gotta wait some more? Well, in that case, let me use your computer when I get bored. You have an MG-68? Talk about obsolete! It makes me nostalgic for the one I had a few years back."
+  },
+  {
+   "id": "G2-E003-00C434-8",
+   "text": "I don't have a problem with you using it, so long as you don't do any hacking!"
+  },
+  {
+   "id": "G2-E003-00C434-9",
+   "text": "Hehehe, no worries."
+  },
+  {
+   "id": "G2-E003-00C8E4-0",
+   "text": "Oh, so you're Eusis? You're a lot cuter than I was expecting... I'm Silka Levinia, a thief."
+  },
+  {
+   "id": "G2-E003-00C8E4-1",
+   "text": "A thief?"
+  },
+  {
+   "id": "G2-E003-00C8E4-2",
+   "text": "Yup. I'm not really concerned with notions of peace or justice. The only thing that interests me is getting my hands on my chosen targets. I am Silka of the Wind, carefree and uncatchable. I live for the thrill."
+  },
+  {
+   "id": "G2-E003-00C8E4-3",
+   "text": "Reckless, aren't we? Who do you think you are, a princess or something?"
+  },
+  {
+   "id": "G2-E003-00C8E4-4",
+   "text": "If we're talking about the Levinia family, their wealth makes any princess look like a pauper. If she's one of them, calling her a princess is an insult."
+  },
+  {
+   "id": "G2-E003-00C8E4-5",
+   "text": "Anyway, I heard about what you were doing, and figured it would be fun."
+  },
+  {
+   "id": "G2-E003-00C8E4-6",
+   "text": "\"Fun\"?"
+  },
+  {
+   "id": "G2-E003-00C8E4-7",
+   "text": "Yeah, so why don't you take me along with you?"
+  },
+  {
+   "id": "G2-E003-00C8E4-8",
+   "text": "This is so sudden... Very well. I will call on you when you are needed. Until then, please make yourself at home."
+  },
+  {
+   "id": "G2-E003-00C8E4-9",
+   "text": "Urrgh, boring! Fine, if you change your mind I'll be here. But don't think I'll wait forever! Take care!"
+  },
+  {
+   "id": "G2-E003-00CCFB-0",
+   "text": "Hahaha... Oh, were you looking for me? I'm sorry I made you worry. The breeze was so inviting, I took a carefree stroll. When I returned, I saw you'd left. Weird, right? Anyway, let's head out."
+  },
+  {
+   "id": "G2-E003-001B50-0",
+   "text": "Good morning, Eusis. My apologies for calling you in so early."
+  },
+  {
+   "id": "G2-E003-001B50-1",
+   "text": "How can I be of service, Governor O'Connor?"
+  },
+  {
+   "id": "G2-E003-001B50-2",
+   "text": "Hmm... You've been working for me about two years now?"
+  },
+  {
+   "id": "G2-E003-001B50-3",
+   "text": "Yes. I am forever grateful for you taking an orphan like me under your wing and making me an agent, sir."
+  },
+  {
+   "id": "G2-E003-001B50-4",
+   "text": "No, I simply gave you the opportunity. You became an agent on your own merits."
+  },
+  {
+   "id": "G2-E003-001B50-5",
+   "text": "I suppose."
+  },
+  {
+   "id": "G2-E003-001B50-6",
+   "text": "Moving on... What I am going to ask of you will be the toughest and, by far, the most important mission you've ever been assigned. It is crucial to the future of Motavia."
+  },
+  {
+   "id": "G2-E003-001B50-7",
+   "text": "...?"
+  },
+  {
+   "id": "G2-E003-001B50-8",
+   "text": "As you well know, I'm not exaggerating when I say Algol's rapid development is solely due to Mother Brain. Part of my duty is to oversee Mother Brain's development plans for Motavia. Afforestation has been progressing smoothly, and I have no doubt it was for the best. But now, Biomonsters flagrantly roam Motavia! Why do they exist? How can we stop them? We have to answer these questions."
+  },
+  {
+   "id": "G2-E003-001B50-9",
+   "text": "...?"
+  },
+  {
+   "id": "G2-E003-001B50-10",
+   "text": "Eusis, your mission is to recover the System Recorder from the Biosystems Lab."
+  },
+  {
+   "id": "G2-E003-001B50-11",
+   "text": "Sir, what makes this object so significant?"
+  },
+  {
+   "id": "G2-E003-001B50-12",
+   "text": "It's evident that the Biosystems Lab experienced an accident two years ago. By analyzing the System Recorder, we can conduct a proper investigation into what transpired."
+  },
+  {
+   "id": "G2-E003-001B50-13",
+   "text": "...?"
+  },
+  {
+   "id": "G2-E003-001B50-14",
+   "text": "We must find a way to control these Biomonsters! I think we'll find a solution once the System Recorder is recovered."
+  },
+  {
+   "id": "G2-E003-001B50-15",
+   "text": "But wasn't an agent sent to investigate the source of the accident when it first happened?"
+  },
+  {
+   "id": "G2-E003-001B50-16",
+   "text": "You mean Shelley?"
+  },
+  {
+   "id": "G2-E003-001B50-17",
+   "text": "..."
+  },
+  {
+   "id": "G2-E003-001B50-18",
+   "text": "Unfortunately, she never reported back in."
+  },
+  {
+   "id": "G2-E003-001B50-19",
+   "text": "What?!"
+  },
+  {
+   "id": "G2-E003-001B50-20",
+   "text": "The report from Data Memory indicates she ceased all communications two weeks ago."
+  },
+  {
+   "id": "G2-E003-001B50-21",
+   "text": "Does that mean...?"
+  },
+  {
+   "id": "G2-E003-001B50-22",
+   "text": "She's a skilled agent! However, I must admit, I am concerned. I presume something unusual must have happened. Eusis! Can I entrust this mission to you?"
+  },
+  {
+   "id": "G2-E003-001B50-23",
+   "text": "Yes, sir!"
+  },
+  {
+   "id": "G2-E003-001B50-24",
+   "text": "Thank you. I sincerely hope you safely recover the System Recorder and find Shelley!"
+  },
+  {
+   "id": "G2-E003-0041E0-0",
+   "text": "You've returned! Good work, Eusis! I will have the System Recorder analyzed at once and collate its data with the library's! We'll discover what caused of all these Biomonsters soon. Eusis, I need to tell you something... Until now, I had always believed that Mother Brain was infallible. I truly believed our lives were safe under Mother Brain's protection! But now I realize... we've been corrupted under the control of Mother Brain! I don't think this is how things are supposed to be. The analysis of the System Recorder should be complete. Report to the library!"
+  },
+  {
+   "id": "G2-E003-0055F8-0",
+   "text": "Ah, Eusis! You're back, just in the nick of time!"
+  },
+  {
+   "id": "G2-E003-0055F8-1",
+   "text": "Governor, I must report that..."
+  },
+  {
+   "id": "G2-E003-0055F8-2",
+   "text": "If it's about AMeDAS, I already know. We have to do something. Dammit! Just when things are starting to get better. The Biomonsters' numbers have been drastically reduced... now we have another problem..."
+  },
+  {
+   "id": "G2-E003-0055F8-3",
+   "text": "Yes..."
+  },
+  {
+   "id": "G2-E003-0055F8-4",
+   "text": "Hmm... Where's Nei? Why isn't she with you today?"
+  },
+  {
+   "id": "G2-E003-0055F8-5",
+   "text": "..."
+  },
+  {
+   "id": "G2-E003-0055F8-6",
+   "text": "...?! Oh, no! Eusis!"
+  },
+  {
+   "id": "G2-E003-0055F8-7",
+   "text": "Governor O'Connor, I need to ask you something."
+  },
+  {
+   "id": "G2-E003-0055F8-8",
+   "text": "What is it?"
+  },
+  {
+   "id": "G2-E003-0055F8-9",
+   "text": "Nei's older sister told me secret experiments were being conducted at the Biosystems Lab that led to the accident two years ago. Were they done under government orders?"
+  },
+  {
+   "id": "G2-E003-0055F8-10",
+   "text": "Nei's older sister? Secret experiments at the Biosystems Lab? What are you talking about?"
+  },
+  {
+   "id": "G2-E003-0055F8-11",
+   "text": "Governor-general!"
+  },
+  {
+   "id": "G2-E003-0055F8-12",
+   "text": "Unfortunately, I don't know. As far as I'm aware, the government was not conducting any clandestine experiments at the Biosystems Lab. The official purpose of the Biosystems Lab is to breed organisms better suited to this planet and nothing else."
+  },
+  {
+   "id": "G2-E003-0055F8-13",
+   "text": "So then, someone else is behind this?!"
+  },
+  {
+   "id": "G2-E003-0055F8-14",
+   "text": "I don't know what happened in the Biosystems Lab, but it's not our top priority. AMeDAS is out of control and will cause a global catastrophe if we don't do something! We must open the dams."
+  },
+  {
+   "id": "G2-E003-0055F8-15",
+   "text": "What do you mean?"
+  },
+  {
+   "id": "G2-E003-0055F8-16",
+   "text": "Located north, south, east, and west of the artificial lake are Four Dams that regulate its water level. Opening these dams will prevent cities from being flooded worldwide. Originally, AMeDAS was designed to control the dams automatically. Now that it's malfunctioning, the dams aren't working as intended. Our only option is to have someone enter each dam and manually open the floodgates. There's no time to waste."
+  },
+  {
+   "id": "G2-E003-0055F8-17",
+   "text": "Let me do it!"
+  },
+  {
+   "id": "G2-E003-0055F8-18",
+   "text": "... I'd like to send you on this mission, Eusis, but I can't. Not this time."
+  },
+  {
+   "id": "G2-E003-0055F8-19",
+   "text": "Wh-Why? Why not?"
+  },
+  {
+   "id": "G2-E003-0055F8-20",
+   "text": "I'm sorry. It's unfortunate. The government has accused you of treason for destroying two of Mother Brain's facilities, and immediately placed you at the top of the most-wanted list. Both the government and Mother Brain have activated their security systems to track you down! It's far too dangerous for you to do anything conspicuous now."
+  },
+  {
+   "id": "G2-E003-0055F8-21",
+   "text": "Even so, I can't just sit back and do nothing! If I'm going to be arrested anyway, I might as well open the dams first! I must learn who created Nei and her sister! It's the least I can do for her! I owe her that!"
+  },
+  {
+   "id": "G2-E003-0055F8-22",
+   "text": "I see. There's no point in trying to dissuade you, is there? Very well! You are a true agent! See this through to the end! The key cards for the Four Dams are stored in the Control Tower located in Piata. Be very careful!"
+  },
+  {
+   "id": "G2-E003-0061F8-0",
+   "text": "Ah, Eusis! You're back, just in the nick of time!"
+  },
+  {
+   "id": "G2-E003-0061F8-1",
+   "text": "Governor, I must report that..."
+  },
+  {
+   "id": "G2-E003-0061F8-2",
+   "text": "If it's about AMeDAS, I already know. We have to do something. Dammit! Just when things are starting to get better. The Biomonsters' numbers have been drastically reduced... now we have another problem..."
+  },
+  {
+   "id": "G2-E003-0061F8-3",
+   "text": "Yes... Governor O'Connor, I need to ask you something."
+  },
+  {
+   "id": "G2-E003-0061F8-4",
+   "text": "What is it?"
+  },
+  {
+   "id": "G2-E003-0061F8-5",
+   "text": "Secret experiments were being conducted at the Biosystems Lab that led to the accident two years ago. Were they done under government orders?"
+  },
+  {
+   "id": "G2-E003-0061F8-6",
+   "text": "Secret experiments at the Biosystems Lab? What are you talking about?"
+  },
+  {
+   "id": "G2-E003-0061F8-7",
+   "text": "Governor-general!"
+  },
+  {
+   "id": "G2-E003-0061F8-8",
+   "text": "Unfortunately, I don't know. As far as I'm aware, the government was not conducting any clandestine experiments at the Biosystems Lab. The official purpose of the Biosystems Lab is to breed organisms better suited to this planet and nothing else."
+  },
+  {
+   "id": "G2-E003-0061F8-9",
+   "text": "So then, someone else is behind this?!"
+  },
+  {
+   "id": "G2-E003-0061F8-10",
+   "text": "I don't know what happened in the Biosystems Lab, but it's not our top priority. AMeDAS is out of control and will cause a global catastrophe if we don't do something! We must open the dams."
+  },
+  {
+   "id": "G2-E003-0061F8-11",
+   "text": "What do you mean?"
+  },
+  {
+   "id": "G2-E003-0061F8-12",
+   "text": "Located north, south, east, and west of the artificial lake are Four Dams that regulate its water level. Opening these dams will prevent cities from being flooded worldwide. Originally, AMeDAS was designed to control the dams automatically. Now that it's malfunctioning, the dams aren't working as intended. Our only option is to have someone enter each dam and manually open the floodgates. There's no time to waste."
+  },
+  {
+   "id": "G2-E003-0061F8-13",
+   "text": "Let me do it!"
+  },
+  {
+   "id": "G2-E003-0061F8-14",
+   "text": "... I'd like to send you on this mission, Eusis, but I can't. Not this time."
+  },
+  {
+   "id": "G2-E003-0061F8-15",
+   "text": "Wh-Why? Why not?"
+  },
+  {
+   "id": "G2-E003-0061F8-16",
+   "text": "I'm sorry. It's unfortunate. The government has accused you of treason for destroying two of Mother Brain's facilities, and immediately placed you at the top of the most-wanted list. Both the government and Mother Brain have activated their security systems to track you down! It's far too dangerous for you to do anything conspicuous now."
+  },
+  {
+   "id": "G2-E003-0061F8-17",
+   "text": "Even so, I can't just sit back and do nothing! If I'm going to be arrested anyway, I might as well open the dams first! I must learn who created Nei and her sister! It's the least I can do for her! I owe her that!"
+  },
+  {
+   "id": "G2-E003-0061F8-18",
+   "text": "I see. There's no point in trying to dissuade you, is there? Very well! You are a true agent! See this through to the end! The key cards for the Four Dams are stored in the Control Tower located in Piata. Be very careful!"
+  },
+  {
+   "id": "G2-E003-006FC0-0",
+   "text": "You've returned safe and sound! I didn't think you could pull it off this time!"
+  },
+  {
+   "id": "G2-E003-006FC0-1",
+   "text": "I'm sorry for making you worry, sir!"
+  },
+  {
+   "id": "G2-E003-006FC0-2",
+   "text": "Don't be, I'm very pleased! You've escaped certain death once again."
+  },
+  {
+   "id": "G2-E003-006FC0-3",
+   "text": "I need a favor, Governor O'Connor."
+  },
+  {
+   "id": "G2-E003-006FC0-4",
+   "text": "A favor?"
+  },
+  {
+   "id": "G2-E003-006FC0-5",
+   "text": "Yes, sir. I would like your permission to use a spaceship!"
+  },
+  {
+   "id": "G2-E003-006FC0-6",
+   "text": "Spaceship?"
+  },
+  {
+   "id": "G2-E003-006FC0-7",
+   "text": "Yes. I want to investigate Dezoris."
+  },
+  {
+   "id": "G2-E003-006FC0-8",
+   "text": "I see. I cannot think of any good reason to deny your request."
+  },
+  {
+   "id": "G2-E003-006FC0-9",
+   "text": "Sir..."
+  },
+  {
+   "id": "G2-E003-006FC0-10",
+   "text": "Use the spaceship on the roof. It's controlled by a robotic auto-pilot that will fly you to Dezoris. Tread carefully. The government and Mother Brain herself will be relentless in pursuing you."
+  },
+  {
+   "id": "G2-E003-006FC0-11",
+   "text": "Yes, sir!"
+  },
+  {
+   "id": "G2-E007-00069A-0",
+   "text": "...?! Is that who I think it is?"
+  },
+  {
+   "id": "G2-E007-00069A-1",
+   "text": "I'm absolutely sure it's him. I could never forget the scar on his cheek!"
+  },
+  {
+   "id": "G2-E007-00069A-2",
+   "text": "I don't doubt you. He tried to kill you seven months ago, Nei!"
+  },
+  {
+   "id": "G2-E007-00069A-3",
+   "text": "Can we leave, Eusis? Being here brings back bad memories, and seeing him now, I..."
+  },
+  {
+   "id": "G2-E007-00069A-4",
+   "text": "I understand, Nei. But he's not going to get away with it! One of these days, I will settle the score!"
+  },
+  {
+   "id": "G2-E007-00069A-5",
+   "text": "Okay. But for now, let's just avoid him."
+  },
+  {
+   "id": "G2-E007-00069A-6",
+   "text": "Nei..."
+  },
+  {
+   "id": "G2-E006-00036F-0",
+   "text": "Oh? Where's the usual guard? Is it dinner time already?"
+  },
+  {
+   "id": "G2-E006-00036F-1",
+   "text": "..."
+  },
+  {
+   "id": "G2-E006-00036F-2",
+   "text": "You don't look like a Scoundrel. Who are you?"
+  },
+  {
+   "id": "G2-E006-00036F-3",
+   "text": "Are you Teim?"
+  },
+  {
+   "id": "G2-E006-00036F-4",
+   "text": "...?! You know who I am?"
+  },
+  {
+   "id": "G2-E006-00036F-5",
+   "text": "I know about your father, too..."
+  },
+  {
+   "id": "G2-E006-00036F-6",
+   "text": "My father?"
+  },
+  {
+   "id": "G2-E006-00036F-7",
+   "text": "We went to the Scoundrels' hideout. The entire gang was killed by someone or something."
+  },
+  {
+   "id": "G2-E006-00036F-8",
+   "text": "Are you here to rescue me?"
+  },
+  {
+   "id": "G2-E006-00036F-9",
+   "text": "... Read this letter. The leader had it on him when he died. I think it was meant for your father."
+  },
+  {
+   "id": "G2-E006-00036F-10",
+   "text": "Okay."
+  },
+  {
+   "id": "G2-E006-00059E-0",
+   "text": "..."
+  },
+  {
+   "id": "G2-E006-00059E-1",
+   "text": "..."
+  },
+  {
+   "id": "G2-E006-00059E-2",
+   "text": "..."
+  },
+  {
+   "id": "G2-E006-00059E-3",
+   "text": "N-No!"
+  },
+  {
+   "id": "G2-E006-00059E-4",
+   "text": "..."
+  },
+  {
+   "id": "G2-E006-00059E-5",
+   "text": "I-I can't believe it!"
+  },
+  {
+   "id": "G2-E006-00059E-6",
+   "text": "Teim?"
+  },
+  {
+   "id": "G2-E006-00059E-7",
+   "text": "Lies! This can't be true!"
+  },
+  {
+   "id": "G2-E006-00059E-8",
+   "text": "Will you be okay?"
+  },
+  {
+   "id": "G2-E006-00059E-9",
+   "text": "So, my father has become a murderer for my sake?"
+  },
+  {
+   "id": "G2-E006-00059E-10",
+   "text": "..."
+  },
+  {
+   "id": "G2-E006-00059E-11",
+   "text": "I have to stop him! Please take me to my father!"
+  },
+  {
+   "id": "G2-E006-00059E-12",
+   "text": "But your father has made many enemies. You'd be in danger."
+  },
+  {
+   "id": "G2-E006-00059E-13",
+   "text": "I don't care! I want my father to turn himself in! Please!"
+  },
+  {
+   "id": "G2-E006-00059E-14",
+   "text": "You may be the only one who can stop him. Okay, let's go!"
+  },
+  {
+   "id": "G2-E006-00059E-15",
+   "text": "Thank you. I will never forget your kindness."
+  },
+  {
+   "id": "G2-E006-00059E-16",
+   "text": "Just to be on the safe side, wear this hood and veil to cover your face. Put it on, quickly!"
+  },
+  {
+   "id": "G2-E017-000FAC-0",
+   "text": "..."
+  },
+  {
+   "id": "G2-E017-000FAC-1",
+   "text": "I hate everyone. Not only the scientists who created me, but all of humanity. I swore vengeance after they tried to kill me. You all had to pay for playing with life! I decided to give you humans a dose of your own medicine. I helped myself to some genetic libraries at the Biosystems Lab and created the Biomonsters! I'm thrilled with the pain and suffering I've caused. My plans could not have turned out better!"
+  },
+  {
+   "id": "G2-E017-000FAC-2",
+   "text": "You're behind the Biomonsters?! How could you do something like that?"
+  },
+  {
+   "id": "G2-E017-000FAC-3",
+   "text": "How could I? Have you even listened to a single word I've said?!"
+  },
+  {
+   "id": "G2-E017-000FAC-4",
+   "text": "..."
+  },
+  {
+   "id": "G2-E017-000FAC-5",
+   "text": "Your government tried to grow servants for its own selfish ends. Understand?!"
+  },
+  {
+   "id": "G2-E017-000FAC-6",
+   "text": "Wait... The government is behind the research that created you?"
+  },
+  {
+   "id": "G2-E017-000FAC-7",
+   "text": "We may not be able to prove it, but we know it's the truth! The only thing we can trust is our own judgment."
+  },
+  {
+   "id": "G2-E017-000FAC-8",
+   "text": "Huh? Hold on. What do you mean by \"we\" and \"our\"?"
+  },
+  {
+   "id": "G2-E017-000FAC-9",
+   "text": "Ask the one you call Nei!"
+  },
+  {
+   "id": "G2-E017-000FAC-10",
+   "text": "What are you getting at?"
+  },
+  {
+   "id": "G2-E017-000FAC-11",
+   "text": "Hmph, such ignorance. You may think she's your friend, but she's a horrible Biomonster, just like me. She hates you as much as I do!"
+  },
+  {
+   "id": "G2-E017-000FAC-12",
+   "text": "N-No! Nei doesn't hate us!"
+  },
+  {
+   "id": "G2-E017-000FAC-13",
+   "text": "Hahaha...If you don't believe me, ask her yourself! Hehe! It's time for her to come clean! She's made fools of you all!"
+  },
+  {
+   "id": "G2-E017-0015AC-0",
+   "text": "No! We are not the same! I am...I am nothing like you! Neifirst...your anger and lust for revenge were unbearable! That's why I split from you and formed my own body! You are right that being born a Biomonster is terrible and tragic. But I can't stand by and let you create more Biomonsters to satisfy your need for revenge!"
+  },
+  {
+   "id": "G2-E017-0015AC-1",
+   "text": "Nei...do you know what you are saying?"
+  },
+  {
+   "id": "G2-E017-0015AC-2",
+   "text": "Eusis has always been by my side. I feel no hatred toward him or anyone else. These people...they are my friends!"
+  },
+  {
+   "id": "G2-E017-0015AC-3",
+   "text": "Your friends? I can't believe I'm hearing this! You and I are one and the same. I'm the only one who truly knows you!"
+  },
+  {
+   "id": "G2-E017-0015AC-4",
+   "text": "I'm sorry, Neifirst. I'm your conscience. I can't hate anyone! You and I are not the same!"
+  },
+  {
+   "id": "G2-E017-0015AC-5",
+   "text": "You...you're betraying me? Me, from whence you came? You dare side against me?!"
+  },
+  {
+   "id": "G2-E017-0015AC-6",
+   "text": "I'm sorry!"
+  },
+  {
+   "id": "G2-E017-0015AC-7",
+   "text": "Hmph, Neisecond! When did you get so cocky? You join with them of your own free will. I will never forgive you for this! Since you forsook me so easily, why don't you try and stop me? Come on, show me what you're made of!"
+  },
+  {
+   "id": "G2-E017-002A3C-0",
+   "text": "Sorry...Big...Sis...ter..."
+  },
+  {
+   "id": "G2-E017-002A3C-1",
+   "text": "Nei!"
+  },
+  {
+   "id": "G2-E017-002A3C-2",
+   "text": "Eu-Eusis... You...were always...there...for me...thank y-you... for making me hap...py..."
+  },
+  {
+   "id": "G2-E017-002A3C-3",
+   "text": "Nei! Hang on, Nei!"
+  },
+  {
+   "id": "G2-E017-002CB2-0",
+   "text": "Is it possible that all the energy Neifirst diverted is now surging back into AMeDAS, all at once? This is bad! AMeDAS is breaking down. We have to hurry back to Paseo and let Governor O'Connor know what's happening!"
+  },
+  {
+   "id": "G2-E023-001667-0",
+   "text": "What's going on? Does anybody else sense we're moving faster? That means Gaila's trajectory has changed! If we can take a look at its controls, we should be able to figure out where it's headed! We may still have a chance! First, we have to get to a control panel..."
+  },
+  {
+   "id": "G2-E070-0011D0-0",
+   "text": "Don't make me say it again! I won't allow your machinations to continue for a second longer! I'm not backing down!"
+  },
+  {
+   "id": "G2-E070-0011D0-1",
+   "text": "Calm yourself! If you destroy me, Algol will panic and fall into chaos. Humans cannot do anything without me. Once humans taste the life of luxury, they can never go back. Were I to break down, humanity would become miserable and wretched, cursing its fate as it perishes. If their happiness means nothing to you, if you still want to destroy me, go right ahead and try! No matter how great your courage is, you cannot defeat me!"
+  },
+  {
+   "id": "G2-E070-001414-0",
+   "text": "Dammit..."
+  },
+  {
+   "id": "G2-E070-001414-1",
+   "text": "Yes, that is right. You cannot defeat me! After all, I am like a mother to you. I have protected you, loved you, walked beside you. Now, my beloved children, it is time I take you by the hand and lead you down the road to ruin. Hahahaha! Run along. There is nothing you can do to stop me."
+  },
+  {
+   "id": "G2-E070-001A14-0",
+   "text": "...?! What in the...? Who are you?!"
+  },
+  {
+   "id": "G2-E070-001A14-1",
+   "text": "Hahaha. Welcome aboard the Noah, children."
+  },
+  {
+   "id": "G2-E070-001A8A-0",
+   "text": "You're...the masterminds?!"
+  },
+  {
+   "id": "G2-E070-001AB4-0",
+   "text": "That's right... Yet you misunderstand us. Do you think that we are your enemies?"
+  },
+  {
+   "id": "G2-E070-0024E8-0",
+   "text": "Enough! Shut up! It's my turn to speak! I will never forgive you fiends, and I will not let you invade Algol!"
+  },
+  {
+   "id": "G2-E070-0024E8-1",
+   "text": "Hehe, you still defy us in your final moments?"
+  },
+  {
+   "id": "G2-E070-0024E8-2",
+   "text": "How many times do I have to tell you? Algol won't be yours just because you want it! This ends now!"
+  },
+  {
+   "id": "G2-E003-003DD4-0",
+   "text": "Eusis! I'm counting on you to investigate the accident and retrieve the System Recorder."
+  },
+  {
+   "id": "G2-E003-003E54-0",
+   "text": "I'm worried about Shelley. I hope nothing is wrong."
+  },
+  {
+   "id": "G2-E017-002DF7-0",
+   "text": "I will never forgive you for this, Neisecond! Since you forsook me so easily, why don't you try and stop me? Come on, show me what you're made of!"
+  },
+  {
+   "id": "G2-E003-00AD14-0",
+   "text": "This is Paseo, the capital of Motavia as well as its largest city."
+  },
+  {
+   "id": "G2-E003-00ADE8-0",
+   "text": "When you leave town, head through the Paseo Passageway. Then, head southeast to find the city of Arimaya, or you can head north to the North Bridge."
+  },
+  {
+   "id": "G2-E003-00AE98-0",
+   "text": "You can reach the city of Optano after crossing the North Bridge."
+  },
+  {
+   "id": "G2-E003-00AEF0-0",
+   "text": "No way, you're the ones being chased by the government's robots?!"
+  },
+  {
+   "id": "G2-E003-00937C-0",
+   "text": "There used to be a place in this city called the Sword Gym where you could learn the art of swordsmanship. It was demolished last year. I really wanted to learn how to use a sword..."
+  },
+  {
+   "id": "G2-E003-009440-0",
+   "text": "By the way, did you know someone came to see you? He was a very tall man."
+  },
+  {
+   "id": "G2-E003-0095D4-0",
+   "text": "I've heard that government robots are pursuing some people who rebelled against Mother Brain."
+  },
+  {
+   "id": "G2-E003-00A538-0",
+   "text": "Well, well, don't you look gallant? Remember to equip everything, or it'll be wasted!"
+  },
+  {
+   "id": "G2-E003-00A59C-0",
+   "text": "The outside world is crawling with Biomonsters. Bring some medicine with you for peace of mind."
+  },
+  {
+   "id": "G2-E003-00A730-0",
+   "text": "Are the Biomonsters really gone?"
+  },
+  {
+   "id": "G2-E003-00A608-0",
+   "text": "Are you Rudger Steiner? I've heard you're pretty good with a gun."
+  },
+  {
+   "id": "G2-E003-00A608-1",
+   "text": "I suppose so, like it or not. I don't think there's anything to be ashamed of if you aren't familiar with them. In fact, I think if you can make do without them, you're better off. What do you think?"
+  },
+  {
+   "id": "G2-E003-009B40-0",
+   "text": "Head to the Central Tower's library to learn anything you need to know about Motavia."
+  },
+  {
+   "id": "G2-E003-009BA8-0",
+   "text": "Shh...keep your voices down. Have you heard about the Scoundrels? They're a group of hunters gone bad. Avoid them, if you know what's good for you!"
+  },
+  {
+   "id": "G2-E003-009C4C-0",
+   "text": "Now that the Biomonsters are gone, I can go back to my idyllic life without a care."
+  },
+  {
+   "id": "G2-E003-00B4F4-0",
+   "text": "I used to work in the Biosystems Lab located west of the lake, but that was a long time ago."
+  },
+  {
+   "id": "G2-E003-00B564-0",
+   "text": "The Biosystems Lab? They were conducting some complex research there. Then an accident occurred and it was shut down. I lost my job! Do you have anything you can offer me? I'm a hard worker!"
+  },
+  {
+   "id": "G2-E003-00B638-0",
+   "text": "I took the application test for employment at the Central Tower. I can't wait to see how well I did, hehe..."
+  },
+  {
+   "id": "G2-E003-00B6B4-0",
+   "text": "Waaah! I failed the Central Tower's application test. What am I going to do?"
+  },
+  {
+   "id": "G2-E003-0098FC-0",
+   "text": "Don't go to the North Bridge! There's a man named Darum there who kills anybody that tries to cross it!"
+  },
+  {
+   "id": "G2-E003-00AFC0-0",
+   "text": "That Darum is a menace. I heard he ransacked Arimaya! He might even come here..."
+  },
+  {
+   "id": "G2-E003-009978-0",
+   "text": "Darum? He's an infamous hunter who's gone rogue. He kills as many innocent people as he does Biomonsters."
+  },
+  {
+   "id": "G2-E003-00B024-0",
+   "text": "What made Darum change? Word is he was once an esteemed hunter around these parts. Then he got involved with a bunch of degenerates, the Scoundrels. I wonder why?"
+  },
+  {
+   "id": "G2-E003-0099F4-0",
+   "text": "Your hunter hasn't gone rogue, has he? If he ever does, watch out for counter-hunters. They apprehend the ones that stir up trouble."
+  },
+  {
+   "id": "G2-E003-00B198-0",
+   "text": "Rumor has it that the North Bridge can be used freely. You're the best!"
+  },
+  {
+   "id": "G2-E003-009A88-0",
+   "text": "Y-You...you look just like the people on the wanted posters! That can't be right!"
+  },
+  {
+   "id": "G2-E003-00B1F0-0",
+   "text": "Hey, hey! You guys are big celebrities now, aren't ya?"
+  },
+  {
+   "id": "G2-E003-00A7C4-0",
+   "text": "If you have money, you can clone your own body parts at the Clone Lab. Isn't that neat?"
+  },
+  {
+   "id": "G2-E003-00A82C-0",
+   "text": "Unfortunately, cloning won't work if the cells are too damaged. How scary is that?"
+  },
+  {
+   "id": "G2-E003-00A890-0",
+   "text": "You're all so brave. I heard you're going to try to open the dams. I hope you succeed so we don't drown."
+  },
+  {
+   "id": "G2-E003-00A908-0",
+   "text": "You are all so brave for fighting against Mother Brain. Please, keep a cool head on your shoulders."
+  },
+  {
+   "id": "G2-E003-008DD4-0",
+   "text": "Even women have to pick up weapons and fight now! That reminds me, I have to go buy some for myself. Are you prepared for your trip?"
+  },
+  {
+   "id": "G2-E003-008E68-0",
+   "text": "Why are there Biomonsters? I really hate those things!"
+  },
+  {
+   "id": "G2-E003-008EAC-0",
+   "text": "Oh, didn't I see you with a girl earlier? Maybe it's just my imagination..."
+  },
+  {
+   "id": "G2-E003-008F04-0",
+   "text": "Y-You! You look just like those criminals on the wanted posters!"
+  },
+  {
+   "id": "G2-E003-00B2A8-0",
+   "text": "Hunters are so cool! They are so strong and reliable."
+  },
+  {
+   "id": "G2-E003-00B2EC-0",
+   "text": "What do hunters do? They hunt the Biomonsters, of course! Seriously, how could you not know that?"
+  },
+  {
+   "id": "G2-E003-00B454-0",
+   "text": "I believe in you! You're fighting for justice!"
+  },
+  {
+   "id": "G2-E003-00B35C-0",
+   "text": "Hunters are so cool! They are so strong and rel... ...?! Oh my gosh! Are you a real hunter? This is so amazing!"
+  },
+  {
+   "id": "G2-E003-00B35C-1",
+   "text": "..."
+  },
+  {
+   "id": "G2-E003-00B35C-2",
+   "text": "You're the silent type, too. Awesome! It's just like I said, hunters are so cool!"
+  },
+  {
+   "id": "G2-E003-009D54-0",
+   "text": "Isn't this city peaceful? I'm really glad I moved here from Arimaya!"
+  },
+  {
+   "id": "G2-E003-009DA8-0",
+   "text": "Arimaya? The Scoundrels, a group of hunters, have rampaged the city. I couldn't stand living there anymore."
+  },
+  {
+   "id": "G2-E003-009F20-0",
+   "text": "I heard a rumor that the Scoundrels were wiped out. Is it true?"
+  },
+  {
+   "id": "G2-E003-009F6C-0",
+   "text": "Even if we avoid being flooded by opening the dams, won't the planet revert to a desert anyway?"
+  },
+  {
+   "id": "G2-E003-009FD8-0",
+   "text": "There's a rumor going around about this planet becoming a barren desert world again. I wonder if there's any truth to it?"
+  },
+  {
+   "id": "G2-E003-00A2A8-0",
+   "text": "This planet flourished due to the Biosystems Lab... But now, it creates monsters that are destroying it. Ironic, isn't it?"
+  },
+  {
+   "id": "G2-E003-00A334-0",
+   "text": "I've figured it out! Those Biomonsters were created by scientists conducting genetic experiments! They're only supposed to create plants and animals better suited for this environment. They must've been conducting these experiments right under our noses for a long time! It's scary to think about!"
+  },
+  {
+   "id": "G2-E003-00A470-0",
+   "text": "The Biomonsters are gone, yet the world still seems miserable..."
+  },
+  {
+   "id": "G2-E003-00A0C4-0",
+   "text": "It hasn't rained at all lately! The lake is bone dry."
+  },
+  {
+   "id": "G2-E003-00A108-0",
+   "text": "I really want to know what the hell is going on with AMeDAS! The afforestation plan was going so smoothly! It's really worrisome."
+  },
+  {
+   "id": "G2-E003-00A19C-0",
+   "text": "Great, now I have to worry about the lake overflowing."
+  },
+  {
+   "id": "G2-E003-00A1E0-0",
+   "text": "Oh dear...with the afforestation plan stalled, the desertification of this planet is inevitable."
+  },
+  {
+   "id": "G2-E003-0096C8-0",
+   "text": "My dad just sits around all day doing nothing because he doesn't have to work for a living!"
+  },
+  {
+   "id": "G2-E003-009784-0",
+   "text": "Uh, why is that lady dressed like that? It covers her whole face. How weird..."
+  },
+  {
+   "id": "G2-E003-0097E0-0",
+   "text": "Where is that pretty lady that's always with you? Why aren't you guys together?"
+  },
+  {
+   "id": "G2-E003-00983C-0",
+   "text": "I want to spend to my days doing nothing, too. I hope I can live without working."
+  },
+  {
+   "id": "G2-E003-009730-0",
+   "text": "My mom doesn't do anything because she doesn't have to work for a living!"
+  },
+  {
+   "id": "G2-E003-008FF8-0",
+   "text": "When I grow up, I'm gonna be a thief! It's the latest craze!"
+  },
+  {
+   "id": "G2-E003-0090F4-0",
+   "text": "Hey, where's the nice lady with the big ears? Where is she?"
+  },
+  {
+   "id": "G2-E003-0092B8-0",
+   "text": "My mama... She said I shouldn't talk to a man named Eusis. Why?"
+  },
+  {
+   "id": "G2-E003-009044-0",
+   "text": "Hey, guess what? I'm gonna be a thief when I grow up!"
+  },
+  {
+   "id": "G2-E003-009044-1",
+   "text": "What?! No way, there's nothing cool about that! Understand?"
+  },
+  {
+   "id": "G2-E003-009044-2",
+   "text": "Y-Yeah, I get it."
+  },
+  {
+   "id": "G2-E003-009210-0",
+   "text": "Oh, I know what you are! You're a big, strong hunter, right? When I grow up, I wanna be a hunter just like you!"
+  },
+  {
+   "id": "G2-E003-009210-1",
+   "text": "Hahaha...go for it, kid!"
+  },
+  {
+   "id": "G2-E003-00AA10-0",
+   "text": "I heard that if you go to the North Bridge, a man named Darum will rob you of all your money!"
+  },
+  {
+   "id": "G2-E003-00AA7C-0",
+   "text": "Apparently, Darum joined the Scoundrels. I guess that means he's gone rogue."
+  },
+  {
+   "id": "G2-E003-00AB64-0",
+   "text": "Guess what? The Scoundrels have been busted! Those fiends are gone."
+  },
+  {
+   "id": "G2-E003-00ABB4-0",
+   "text": "Will this city really end up at the bottom of the lake? Should I wear my new galoshes?"
+  },
+  {
+   "id": "G2-E003-00AC18-0",
+   "text": "Grr! I went through so much trouble to buy new galoshes! Was all that hullabaloo about the city sinking a lie?"
+  },
+  {
+   "id": "G2-E004-001534-0",
+   "text": "Why did you come to this city? It's a horrible place."
+  },
+  {
+   "id": "G2-E004-001574-0",
+   "text": "Darum...this is all because of the Scoundrels! They're a group of no-good thugs."
+  },
+  {
+   "id": "G2-E004-0015D0-0",
+   "text": "Sheesh! I wonder how long it'll take to repair my home?"
+  },
+  {
+   "id": "G2-E004-001614-0",
+   "text": "Y-You? You look just like those people on the wanted posters. No way!"
+  },
+  {
+   "id": "G2-E004-001A24-0",
+   "text": "I wonder what's really going on? Darum used to be a good man! Poor Teim."
+  },
+  {
+   "id": "G2-E004-001A7C-0",
+   "text": "Who's Teim? She's Darum's only daughter. I haven't seen her around recently. She always used to go shopping with her father."
+  },
+  {
+   "id": "G2-E004-001C2C-0",
+   "text": "I heard about Teim... I hope she's found peace with her father in the afterlife. I bet they're shopping together right now..."
+  },
+  {
+   "id": "G2-E004-001CB8-0",
+   "text": "It's you guys?! Oh my, I'm so sorry. I wish there was something I could do for you. This is crazy."
+  },
+  {
+   "id": "G2-E004-002040-0",
+   "text": "Biomonsters are very ferocious beasts!"
+  },
+  {
+   "id": "G2-E004-002074-0",
+   "text": "Those Biomonsters don't look natural, am I right? But that would mean... They were man-made! No way. That can't be possible...right? Who would want to create those things?"
+  },
+  {
+   "id": "G2-E004-0021A0-0",
+   "text": "Honestly, what in Algol is going to happen to this world?"
+  },
+  {
+   "id": "G2-E004-002260-0",
+   "text": "Thanks to Darum and his men, there's nothing left in this city, not even our hopes and dreams."
+  },
+  {
+   "id": "G2-E004-0022CC-0",
+   "text": "I lost everything. Everything..."
+  },
+  {
+   "id": "G2-E004-002374-0",
+   "text": "I wonder if we'll ever recover our hopes and dreams again..."
+  },
+  {
+   "id": "G2-E004-0023BC-0",
+   "text": "Wait just a minute... There's rumors about you all over town. They don't paint you in a good light..."
+  },
+  {
+   "id": "G2-E004-00119C-0",
+   "text": "Darum's men destroyed my house!"
+  },
+  {
+   "id": "G2-E004-0011CC-0",
+   "text": "I can't get his face out of my mind! I can't sleep at night! I'll never forget the scar on Darum's cheek as long as I live."
+  },
+  {
+   "id": "G2-E004-001258-0",
+   "text": "Darum's goons are probably part of that lot of evil hunters, the Scoundrels! They've really done a number on this town."
+  },
+  {
+   "id": "G2-E004-0013CC-0",
+   "text": "Well, I can't complain too much. At least my insurance should cover most of my home's repairs."
+  },
+  {
+   "id": "G2-E004-00143C-0",
+   "text": "Damn insurance company! They say my policy doesn't cover the damage caused by the Scoundrels! Aargh, how can they get away with this?"
+  },
+  {
+   "id": "G2-E004-001704-0",
+   "text": "The Scoundrels still have two stashes of Dynamite left. If no one stops them, they'll probably come back and blow up what's left of this city."
+  },
+  {
+   "id": "G2-E004-0017A8-0",
+   "text": "By the way, some stranger said he was going to visit you. He said he was heading for Paseo."
+  },
+  {
+   "id": "G2-E004-0018FC-0",
+   "text": "Don't overdo it in battle. Know when you have to call it quits and run."
+  },
+  {
+   "id": "G2-E004-001954-0",
+   "text": "Hmm, I know I've seen your faces before..."
+  },
+  {
+   "id": "G2-E004-002CB8-0",
+   "text": "Do you want to know where the Old Shuren Factory is? It's those ruins to the northeast. No one's been there in a while."
+  },
+  {
+   "id": "G2-E004-001DA4-0",
+   "text": "The Scoundrels always come from the northeast. When you see their silhouettes approaching in the light of dawn, it's a terrifying sight to behold!"
+  },
+  {
+   "id": "G2-E004-001E44-0",
+   "text": "The old factory site northeast of here seems pretty suspicious."
+  },
+  {
+   "id": "G2-E004-001F04-0",
+   "text": "I hope we can rebuild this city, so life can go back to the way it was."
+  },
+  {
+   "id": "G2-E004-001F58-0",
+   "text": "Are the Biomonsters gone? Are you sure? Evil always sticks around in some shape or form. What will the next calamity be?"
+  },
+  {
+   "id": "G2-E004-002B94-0",
+   "text": "There's only the elderly, women, and children left in this town. Most of the younger men died fighting off the Scoundrels. Those that survived chased after them. I hope they return soon."
+  },
+  {
+   "id": "G2-E004-002D94-0",
+   "text": "None of the men returned, not a one!"
+  },
+  {
+   "id": "G2-E004-002DC4-0",
+   "text": "You've made Mother Brain angry! I hope you regret what you've done! Kids these days are nothing but criminals!"
+  },
+  {
+   "id": "G2-E004-002EB8-0",
+   "text": "Only the weak and feeble remain to slowly starve to death."
+  },
+  {
+   "id": "G2-E004-002F00-0",
+   "text": "Can you spare anything for a poor soul like me?"
+  },
+  {
+   "id": "G2-E004-002F8C-0",
+   "text": "The North Bridge is usable again, but with these Biomonsters about, it's still too scary for an old man like me to venture out of town."
+  },
+  {
+   "id": "G2-E004-003024-0",
+   "text": "The Biomonsters may be gone, but I still need someone to lean on. What am I supposed to do?"
+  },
+  {
+   "id": "G2-E004-0026C0-0",
+   "text": "Guess what? Daddy says the Scoundrels are hiding out in the Old Shuren Factory."
+  },
+  {
+   "id": "G2-E004-002724-0",
+   "text": "You wanna know where the Old Shuren Factory is? I overheard Daddy saying it's far to the northeast."
+  },
+  {
+   "id": "G2-E004-0027FC-0",
+   "text": "Guess what? Grandpa says the Biomonsters came from the Biosystems Lab!"
+  },
+  {
+   "id": "G2-E004-002854-0",
+   "text": "Hey, where's your girlfriend? Did she dump you?"
+  },
+  {
+   "id": "G2-E004-002894-0",
+   "text": "Guess what? Grandma says this world is headed for destruction!"
+  },
+  {
+   "id": "G2-E004-002940-0",
+   "text": "Listen to this! I heard the Scoundrels are hiding their treasures in containers that can only be opened by a special key!"
+  },
+  {
+   "id": "G2-E004-002A24-0",
+   "text": "Did you hear the news? The Scoundrels are no more!"
+  },
+  {
+   "id": "G2-E004-002A64-0",
+   "text": "When I grow up, I'm gonna go on an adventure, too! But I won't screw up and end up on the wanted list like those morons! What do you think, mister?"
+  },
+  {
+   "id": "G2-E004-0024AC-0",
+   "text": "Darum isn't a bad man. He's always been nice to me! Teim is my friend!"
+  },
+  {
+   "id": "G2-E004-002504-0",
+   "text": "Don't beat up Darum! I feel so bad for Teim."
+  },
+  {
+   "id": "G2-E004-00257C-0",
+   "text": "Ugh, I'm so bored! All the adults are so busy fixing the city that there's no one left to play with me."
+  },
+  {
+   "id": "G2-E004-0025F4-0",
+   "text": "Sorry, Mommy says I can't talk to you."
+  },
+  {
+   "id": "G2-E008-002388-0",
+   "text": "This is the city of Optano. The Biosystems Lab is southwest of here."
+  },
+  {
+   "id": "G2-E008-0023E0-0",
+   "text": "This is the city of Optano. AMeDAS is located in the middle of the artificial lake."
+  },
+  {
+   "id": "G2-E008-002448-0",
+   "text": "This is the city of Optano. This town is going to be flooded soon... *sob*"
+  },
+  {
+   "id": "G2-E008-0024A4-0",
+   "text": "This is the city of Optano. This town will become a dry husk one day... *sob*"
+  },
+  {
+   "id": "G2-E008-002630-0",
+   "text": "Did the Biosystems Lab create the Biomonsters? Hahaha, preposterous."
+  },
+  {
+   "id": "G2-E008-002688-0",
+   "text": "Did rainfall stop because AMeDAS is broken? Hahaha, preposterous."
+  },
+  {
+   "id": "G2-E008-002D84-0",
+   "text": "Ah! It turns out the Biosystems Lab really was creating all those Biomonsters!"
+  },
+  {
+   "id": "G2-E008-002D2C-0",
+   "text": "Yup, nice weather today, right? Isn't it? After all, it's not raining..."
+  },
+  {
+   "id": "G2-E008-0011F4-0",
+   "text": "It suddenly stopped raining two years ago... The Biosystems Lab created plants that could grow well even with little rainfall. Without it, this world would surely revert to a desert!"
+  },
+  {
+   "id": "G2-E008-0012BC-0",
+   "text": "What?! The Biosystems Lab has been stealing energy away from AMeDAS? Is it possible this drought is because AMeDAS is offline? Someone should look into this..."
+  },
+  {
+   "id": "G2-E008-001378-0",
+   "text": "Do you know about the government's robots? Once they see you, it's impossible to outrun them. Be careful."
+  },
+  {
+   "id": "G2-E008-0021D4-0",
+   "text": "How could something go wrong inside the Biosystems Lab when it's under Mother Brain's jurisdiction?!"
+  },
+  {
+   "id": "G2-E008-00224C-0",
+   "text": "How could something go wrong inside AMeDAS when it's under Mother Brain's jurisdiction?!"
+  },
+  {
+   "id": "G2-E008-0022B8-0",
+   "text": "Hey, did you hear about the Biomonsters? After an all-out effort, they've finally been exterminated."
+  },
+  {
+   "id": "G2-E008-002E14-0",
+   "text": "The solar fragrance cleanses the body. The astral perfume heals its wounds. The lunar scent revives the soul. Such is the legend of the atomizer, medicine with a touch of magic."
+  },
+  {
+   "id": "G2-E008-002ED4-0",
+   "text": "Opposing Mother Brain is pretty reckless! What are you thinking?"
+  },
+  {
+   "id": "G2-E008-001618-0",
+   "text": "Oh, Mother Brain! Please save us!"
+  },
+  {
+   "id": "G2-E008-0015DC-0",
+   "text": "Oh, Mother Brain! Please make it rain again!"
+  },
+  {
+   "id": "G2-E008-00164C-0",
+   "text": "Oh, Mother Brain! You have delivered us from those Biomonsters! Please continue to watch over us!"
+  },
+  {
+   "id": "G2-E008-001530-0",
+   "text": "Just between you and me... the government's robots are looking for insurgents. Scary, huh?"
+  },
+  {
+   "id": "G2-E008-0014D8-0",
+   "text": "Is it peaceful or dangerous times these days? I can't even tell anymore."
+  },
+  {
+   "id": "G2-E008-001B0C-0",
+   "text": "Hey, do you know about atomizers? They smell really good... Unfortunately, an atomizer is a luxury item. It's like a magic potion, and almost impossible to find."
+  },
+  {
+   "id": "G2-E008-001D1C-0",
+   "text": "There are many types of atomizers, such as Moon, Star, and Sol. They are all very valuable."
+  },
+  {
+   "id": "G2-E008-001FA0-0",
+   "text": "I want to be a musician. I heard there was a piano teacher in this city, but I haven't found him yet. Where could he be?"
+  },
+  {
+   "id": "G2-E008-002028-0",
+   "text": "I-I really, really want lessons from Maestro Aventino! It's the only way I can master the Musik technique! I'll be at a total loss if I don't learn it! There's no one else who's mastered the technique."
+  },
+  {
+   "id": "G2-E008-002108-0",
+   "text": "I was finally able to meet with Maestro Aventino! Unfortunately, I had no idea his lessons were so expensive. Woe is me..."
+  },
+  {
+   "id": "G2-E008-003298-0",
+   "text": "There is a hidden vent in the Biosystems Lab. It's the only way to reach its creepy basement."
+  },
+  {
+   "id": "G2-E008-003308-0",
+   "text": "AMeDAS is connected to the ocean by an underwater passage! However, finding the entrance to said passage is no easy matter."
+  },
+  {
+   "id": "G2-E008-003398-0",
+   "text": "Get out of this town as fast as you can! It will be submerged soon...I am going to share its fate. I have too many memories of this city, my hometown. I won't leave."
+  },
+  {
+   "id": "G2-E008-003450-0",
+   "text": "Get out of this town as fast as you can! Soon, this city will be...soon... Huh? Nothing's going to happen?"
+  },
+  {
+   "id": "G2-E008-002F68-0",
+   "text": "The Biosystems Lab has a basement! I bet there's something very important down there."
+  },
+  {
+   "id": "G2-E008-002FD0-0",
+   "text": "There's an underground passage that leads to AMeDAS! I bet there's something very important on the top floor of that facility."
+  },
+  {
+   "id": "G2-E008-003060-0",
+   "text": "Hmm, I know I've seen your faces before. Where was it?"
+  },
+  {
+   "id": "G2-E008-002530-0",
+   "text": "Man, am I hungry..."
+  },
+  {
+   "id": "G2-E008-002550-0",
+   "text": "Man, I want something good to eat."
+  },
+  {
+   "id": "G2-E008-00177C-0",
+   "text": "Have you heard about the Motavian thieves? They were mean Motavians that used to hang around Bee Rock Village. But no need to worry about them anymore! They stopped doing bad things ever since their leader disappeared!"
+  },
+  {
+   "id": "G2-E008-001A40-0",
+   "text": "Hey, have you ever met a Native Dezorian? They're hard to understand, and they lie a lot. They're a real ornery bunch."
+  },
+  {
+   "id": "G2-E008-001E8C-0",
+   "text": "We'll eat anything when we get hungry."
+  },
+  {
+   "id": "G2-E008-003588-0",
+   "text": "Do you know about the people of Palma? We've traded with them since ancient times. Many of my people have immigrated to that world."
+  },
+  {
+   "id": "G2-E008-001E44-0",
+   "text": "Hey...what is a Mother Brain? Is it something yummy?"
+  },
+  {
+   "id": "G2-E008-001EC4-0",
+   "text": "Do you know about the planet Dezoris? It has a race of indigenous people called Dezorians. I heard they have traditions similar to ours."
+  },
+  {
+   "id": "G2-E012-003224-0",
+   "text": "This is the City of Zema, a resort town by the lake... At least, it was, until Biomonsters infested the area."
+  },
+  {
+   "id": "G2-E012-00339C-0",
+   "text": "This is the City of Zema, a resort town by the lake... At least, it was, until being flooded by the lake was imminent..."
+  },
+  {
+   "id": "G2-E012-003428-0",
+   "text": "This is the City of Zema, a resort town by the lake... At least, it will be, until the entire planet turns back into a desert..."
+  },
+  {
+   "id": "G2-E012-0032A4-0",
+   "text": "If you want to cross the ocean, you're going to need a boat. You'll have to talk to the Motavians to get anything like that around here."
+  },
+  {
+   "id": "G2-E012-00333C-0",
+   "text": "You can travel by sea on your new Jet Scooter, huh? Those Motavians are great."
+  },
+  {
+   "id": "G2-E012-002E48-0",
+   "text": "The Roron Dump? Once you leave this city, you'll find it on the southern peninsula. But as far as I know, that place is just a landfill."
+  },
+  {
+   "id": "G2-E012-002EE8-0",
+   "text": "Motavians? I don't know much about them, except that there's a lot of Maniacs living around here."
+  },
+  {
+   "id": "G2-E012-002F5C-0",
+   "text": "Things are hard for you now, but keep strong. Your many misfortunes won't last. Good luck!"
+  },
+  {
+   "id": "G2-E012-001B28-0",
+   "text": "Did you know that Motavians can repurpose junk into just about anything?"
+  },
+  {
+   "id": "G2-E012-001BD4-0",
+   "text": "You can only reach the city of Piata by crossing the ocean. In the past, you could use the South Bridge to reach it...but it was demolished a couple of years ago."
+  },
+  {
+   "id": "G2-E012-001D3C-0",
+   "text": "What do you have against Mother Brain? Stop defying her, if you know what's good for you."
+  },
+  {
+   "id": "G2-E012-000F50-0",
+   "text": "Have you heard of the Roron Dump? It's a site for the disposal of industrial waste. It's more than a scrap heap...it's a graveyard for machines. I hope we don't end up polluting the Solar System with our trash."
+  },
+  {
+   "id": "G2-E012-001038-0",
+   "text": "The Roron Dump? Some Motavians are managing it. They're mechanically inclined, and have recycled scrap into a variety of tools."
+  },
+  {
+   "id": "G2-E012-0010CC-0",
+   "text": "Huh? Did you say you were given a Jet Scooter? Those Motavians make some incredible stuff."
+  },
+  {
+   "id": "G2-E012-00113C-0",
+   "text": "I haven't seen any Native Motavians around lately. Where did they go?"
+  },
+  {
+   "id": "G2-E012-001424-0",
+   "text": "Did you know that AMeDAS is in the middle of the lake? How is anyone supposed to get there?"
+  },
+  {
+   "id": "G2-E012-00156C-0",
+   "text": "What will happen if this drought continues? I wonder if AMeDAS is broken..."
+  },
+  {
+   "id": "G2-E012-001644-0",
+   "text": "No matter what happens to this city, I am not immigrating to Dezoris! I absolutely hate it! I can't stand the cold."
+  },
+  {
+   "id": "G2-E012-0015CC-0",
+   "text": "Will we have to immigrate to another world again? Gah, I totally hate Dezoris! I can't stand the cold."
+  },
+  {
+   "id": "G2-E012-001EE8-0",
+   "text": "Kueris is to the southwest. Piata is to the southeast... but it can only be reached by crossing the ocean."
+  },
+  {
+   "id": "G2-E012-001F68-0",
+   "text": "If you want to live a long life, do not challenge Mother Brain! It's not too late to change your mind. Think about it!"
+  },
+  {
+   "id": "G2-E012-003724-0",
+   "text": "People have used vehicles much less since the advent of teleportation."
+  },
+  {
+   "id": "G2-E012-002C18-0",
+   "text": "Huh? What? Sorry, I haven't been hearing well these days."
+  },
+  {
+   "id": "G2-E014-00183C-0",
+   "text": "This city's founders were seafarers."
+  },
+  {
+   "id": "G2-E014-0019DC-0",
+   "text": "Dad says that this city has lots of legends about the sea."
+  },
+  {
+   "id": "G2-E014-001A24-0",
+   "text": "Mom says the entire planet will turn into a desert."
+  },
+  {
+   "id": "G2-E014-002930-0",
+   "text": "Can you believe it? The world's artificial lake and ocean are connected underground! What do you think?"
+  },
+  {
+   "id": "G2-E014-0029A8-0",
+   "text": "Aha! So it's true that the lake and ocean are connected together underground!"
+  },
+  {
+   "id": "G2-E014-0030E0-0",
+   "text": "Welcome to Kueris."
+  },
+  {
+   "id": "G2-E014-003108-0",
+   "text": "...? I really don't care whether you stay or go, just don't cause any trouble! I don't want to be accused of treason, too!"
+  },
+  {
+   "id": "G2-E014-001548-0",
+   "text": "Long ago, people used to freedive for fish. They could stay underwater for hours at a time chewing some sort of gum."
+  },
+  {
+   "id": "G2-E014-0015CC-0",
+   "text": "Hiram is studying a gum to enable underwater breathing. If he succeeds, we could fish like our ancestors did. Unfortunately, we're forbidden from entering the ocean!"
+  },
+  {
+   "id": "G2-E014-0017CC-0",
+   "text": "Hmm, I wonder if I'm a clone?"
+  },
+  {
+   "id": "G2-E014-002C20-0",
+   "text": "My fianc\u00e9 lives on the outskirts of town so that no one disturbs his research."
+  },
+  {
+   "id": "G2-E014-002D60-0",
+   "text": "Our wedding is in a few days. I hope Grandfather will come. You are all invited, too."
+  },
+  {
+   "id": "G2-E014-003900-0",
+   "text": "My grandfather always talked about this one spot in the ocean where the color of the water was different, because the lake's water gushes from it. Was he right? If he was, wouldn't that mean there's an underwater cave connecting the lake and ocean there? No way. I doubt it."
+  },
+  {
+   "id": "G2-E014-003A24-0",
+   "text": "Ahhh! Somebody, anybody! Traitors are here! H-Help me!"
+  },
+  {
+   "id": "G2-E014-002F1C-0",
+   "text": "There's a rocky island on Motavia. However, it's difficult to move about the island due to its complex topography and steep climbs. I'm not exaggerating when I say only an expert mountaineer can make it to the top. That's why few people ever set foot there."
+  },
+  {
+   "id": "G2-E014-003030-0",
+   "text": "You're all wanted for treason? I don't believe it. You don't look like criminals to me! Keep fighting the good fight!"
+  },
+  {
+   "id": "G2-E014-002A30-0",
+   "text": "Inventing chewing gum so we can go freediving? Freediving so we can catch fish? Seriously, what is Hiram thinking?! It's been years since Mother Brain prohibited all and any ocean activities! There's no point in having gum that lets you breathe underwater if you can't use it."
+  },
+  {
+   "id": "G2-E014-002B54-0",
+   "text": "You're all wanted for treason. What did you do?"
+  },
+  {
+   "id": "G2-E014-002028-0",
+   "text": "Many of our friends are at the Roron Dump. They are collecting scrap and using it to make all sorts of things."
+  },
+  {
+   "id": "G2-E014-0020AC-0",
+   "text": "Is that a Jet Scooter? I'm not surprised that they were able to make that from scrap."
+  },
+  {
+   "id": "G2-E014-002118-0",
+   "text": "Things are dire. What will become of this world?"
+  },
+  {
+   "id": "G2-E014-003270-0",
+   "text": "Have you heard about the City of Piata? Some of my friends live there. I haven't seen them in a long time. Why haven't I visited them, you ask? Piata is only accessible by crossing the ocean. Since sea travel is illegal, there is no way to reach it, no matter how hard I try."
+  },
+  {
+   "id": "G2-E014-00339C-0",
+   "text": "Now that AMeDAS is gone, the lake will overflow! Run away as fast as you can. This city will be flooded!"
+  },
+  {
+   "id": "G2-E014-00341C-0",
+   "text": "There will be no more rain now that AMeDAS is gone! How long will it take before the deserts reappear?"
+  },
+  {
+   "id": "G2-E014-0035EC-0",
+   "text": "We Motavians don't care whether or not you're wanted for treason. We never supported Mother Brain to begin with."
+  },
+  {
+   "id": "G2-E015-000F58-0",
+   "text": "Interplanetary travel is impossible without a spaceship."
+  },
+  {
+   "id": "G2-E015-000F9C-0",
+   "text": "What? Are you using a spaceship? That's illegal! Stop immediately, for your own safety!"
+  },
+  {
+   "id": "G2-E015-0019E8-0",
+   "text": "The disaster that happened 10 years ago? A spaceship exploded near Dezoris' orbit. The cause is unknown. It was a tragedy. That's why I hate vehicles."
+  },
+  {
+   "id": "G2-E015-001A8C-0",
+   "text": "Hey, you're those fugitives! I don't want to know anything! I really don't want to get involved with you."
+  },
+  {
+   "id": "G2-E015-001324-0",
+   "text": "Back when the spaceport was up and running, there were regular flights to Palma and Dezoris. It's hard to believe, right?"
+  },
+  {
+   "id": "G2-E015-001B30-0",
+   "text": "I would have liked to become a pilot, but space travel is banned, so..."
+  },
+  {
+   "id": "G2-E015-001B84-0",
+   "text": "I would have liked to become a sailor, but sea travel is banned, so..."
+  },
+  {
+   "id": "G2-E015-001030-0",
+   "text": "This is Piata. There used to be a spaceport around here. It was destroyed, and no traces of it remain."
+  },
+  {
+   "id": "G2-E015-0010AC-0",
+   "text": "First it was the Biosystems Lab, now it's AMeDAS that's out of order! What's this world coming to?"
+  },
+  {
+   "id": "G2-E015-002440-0",
+   "text": "The names of the victims of the disaster from 10 years ago have been engraved on a memorial plate at the former location of the spaceport. Hmm, Eusis...? I'm trying to remember if I've seen that name..."
+  },
+  {
+   "id": "G2-E015-000E74-0",
+   "text": "Ten years ago, a spaceship was sent on a scientific mission to explore outside Algol. Unfortunately, there was a terrible accident that killed everyone aboard. Since then, Mother Brain has forbidden space travel."
+  },
+  {
+   "id": "G2-E015-002704-0",
+   "text": "Have you heard about Professor Luveno? He was very influential in the history of astronautics. He's the one who designed the largest spaceport that Algol had ever seen! He lived around 1000 years ago."
+  },
+  {
+   "id": "G2-E015-00178C-0",
+   "text": "It's been said that Mother Brain concocted an accident to justify a ban on space travel. This rumor has persisted ever since the disaster from 10 years ago. It doesn't matter, we'll probably never learn the truth."
+  },
+  {
+   "id": "G2-E015-00152C-0",
+   "text": "I really don't get it. Why does Mother Brain forbid space travel?"
+  },
+  {
+   "id": "G2-E015-0015E4-0",
+   "text": "Hi-yah! I'm a part of a secret society! Even a child can fight! Ah! You're those wanted criminals! Wait! Hi-yah!"
+  },
+  {
+   "id": "G2-E015-002594-0",
+   "text": "Mother Brain watches over us, right? Then, why do accidents and disasters happen?"
+  },
+  {
+   "id": "G2-E015-002A74-0",
+   "text": "There's a bunch of powerful equipment scattered in the dams. They were considered lucky charms by the guards who worked there."
+  },
+  {
+   "id": "G2-E015-002B04-0",
+   "text": "You really plan to open the dams? I can tell by the look on your face that it's pointless to dissuade you. Be careful."
+  },
+  {
+   "id": "G2-E015-002B8C-0",
+   "text": "You really plan to keep opposing Mother Brain? I can tell by the look on your face that it's pointless to dissuade you. Be careful."
+  },
+  {
+   "id": "G2-E025-0022E4-0",
+   "text": "I never lie! I means it!"
+  },
+  {
+   "id": "G2-E025-00207C-0",
+   "text": "We Dezorians're da only inhabitants o' dis planet. Any rumors sayin' a stoopid powerful Esper from da past lives here're total lies, got it?"
+  },
+  {
+   "id": "G2-E025-001EB0-0",
+   "text": "Just between you an' me, da old lady runnin' da Clone Lab's actually an old man. Got it?"
+  },
+  {
+   "id": "G2-E025-002770-0",
+   "text": "Dezoris's our planet. We want Palmans and Motavians ta go away. Dat's what we really feel, deep in our hearts. Got it?"
+  },
+  {
+   "id": "G2-E024-000EB8-0",
+   "text": "De name o' dis town's Zosa. De weather's very cold. Try not to catch a cold, ye dig?"
+  },
+  {
+   "id": "G2-E024-000D30-0",
+   "text": "Three years ago, lotsa Palmans lived here. Dere were a few Motavians at one point, too, ye dig?"
+  },
+  {
+   "id": "G2-E024-001924-0",
+   "text": "Did ye know 'bout de mining disaster? De Palmans didn't believe in de Eclipse Torch, so dey were divinely smoted, ye dig?"
+  },
+  {
+   "id": "G2-E026-002924-0",
+   "text": "Palmans're a destructive people. De annihilation o' Palma's de divine punishment o' de Eclipse Torch! I means it!"
+  },
+  {
+   "id": "G2-E024-001AD8-0",
+   "text": "De Palmans livin' on dis planet were freakin' scared o' de poisonous gas dat escaped from de mining disaster. De gas ain't toxic to us Dezorians so we don't care, ye dig?"
+  },
+  {
+   "id": "G2-E025-002FCC-0",
+   "text": "Our life expectancy's anywhere's from 140 teh 160 years. So I'm still in my prime, I means it!"
+  },
+  {
+   "id": "G2-E025-00314C-0",
+   "text": "I managed teh cross de Crevasse. Dere's a strange mansion over dere. Its mysterious inhabitants turned me away, ye dig?"
+  },
+  {
+   "id": "G2-E025-0031DC-0",
+   "text": "What? You's went in dis strange mansion and dere were some Espers in it? Oh. So de rumors're true, ye dig?"
+  },
+  {
+   "id": "G2-E025-00289C-0",
+   "text": "Dis town's called Aukbar. It's a famous town datin' back teh ancient times, ye dig?"
+  },
+  {
+   "id": "G2-E024-0016C4-0",
+   "text": "Dey say freakin' amazin' Espers lived on dis planet. People say dey united in an Esper Mansion and took de Aeroprism with 'em, ye dig?"
+  },
+  {
+   "id": "G2-E025-000D78-0",
+   "text": "Did ye hear 'bout de Esper Mansion? It's a strange house just beyond de Crevasse. All de Espers left in Algol are livin' dere all secret-like. But I dunno what dey're plannin', ye dig?"
+  },
+  {
+   "id": "G2-E025-0023DC-0",
+   "text": "Did ye take a look at de Crevasse? If ye think it's a natural formation, yer wrong! De Espers created it teh protect demselves. Dat's why ye shouldn't even bother crossin' it!"
+  },
+  {
+   "id": "G2-E025-0026FC-0",
+   "text": "Dezoris is our planet. We want Palmans teh stay away. Sorry, dat's de honest truth. I means it."
+  },
+  {
+   "id": "G2-E025-001D68-0",
+   "text": "De last Espers're hidin' in de Esper Mansion. Dey never age! It's so freakin' weird, I means it."
+  },
+  {
+   "id": "G2-E025-002A38-0",
+   "text": "We ain't leavin' dis planet, no matter what happens! An' speakin' o' dat, we hate computers, ye dig?"
+  },
+  {
+   "id": "G2-E025-001150-0",
+   "text": "Mother Brain? We're not interested in her not one bit, ye dig? You Palmans've always dreamed 'bout colonizin' our planet. A buncha years ago, de boss o' some freakin' science company schemed to control Dezoris, but he failed so dern hard. Dey called him Baron or somethin' like dat. He disappeared after dat, ye dig? Sooner or later, though, dere's gonna be another one like him."
+  },
+  {
+   "id": "G2-E026-001570-0",
+   "text": "Yer in de frigid town o' Ryuon. De weather's on de warm side today. I means it."
+  },
+  {
+   "id": "G2-E026-002514-0",
+   "text": "Skure used teh be an experimental colony, long ago. It's where de first Palman immigrants settled down. Dey discovered a laconia deposit and built a mine dere, ye dig?"
+  },
+  {
+   "id": "G2-E026-002AA8-0",
+   "text": "De nice old lady runnin' de Clone Lab liked us so much, she stayed behind. I means it."
+  },
+  {
+   "id": "G2-E026-00217C-0",
+   "text": "I still remember de day a spaceship exploded! It was ten years ago. De sky turned a scarlet red-like color. I means it."
+  },
+  {
+   "id": "G2-E026-002004-0",
+   "text": "Dere are still Palmans and Motavians dat trust Mother Brain?!"
+  },
+  {
+   "id": "G2-E026-001E94-0",
+   "text": "Ye know what I think? Those dat trust Mother Brain'll learn teh regret it."
+  },
+  {
+   "id": "G2-E026-0010EC-0",
+   "text": "... I see. So you's de ones bein' pursued by Mother Brain? I don't care for her, but I ain't gettin' involved in Palman problems, either. Sorry, but I can't help ye, ye dig?"
+  },
+  {
+   "id": "G2-E026-001BC4-0",
+   "text": "It's right in front o' ye, but ye can't see it or feel it's dere. Can such a building really exist, ye dig?"
+  },
+  {
+   "id": "G2-E026-001338-0",
+   "text": "I think those Palmans're so annoying... Dey abandoned de Skure Tunnels an' ran away for no good reason! What do we do wit' dat huge freakin' hole?"
+  },
+  {
+   "id": "G2-E026-0015D4-0",
+   "text": "Yar in Ryuon, da town o' eternal summer. Dis ain't da kinda place Palmans hang around, got it?"
+  },
+  {
+   "id": "G2-E013-0002F8-0",
+   "text": "Lots of people think this place is just a smelly mountain of garbage, but not us! To us, it's a treasure trove!"
+  },
+  {
+   "id": "G2-E013-000230-0",
+   "text": "Did you know this place has north and south entrances? You're in the northern part of Roron."
+  },
+  {
+   "id": "G2-E013-0005E8-0",
+   "text": "Hi! I found this strange stone in the scrap heap. Isn't it beautiful?"
+  },
+  {
+   "id": "G2-E013-0004B4-0",
+   "text": "...?! It tastes strange. I feel sick to my stomach!"
+  },
+  {
+   "id": "G2-E013-0004FC-0",
+   "text": "No thanks, I'll pass."
+  },
+  {
+   "id": "G2-E063-0004D4-0",
+   "text": "Oh! It's you! We have been expecting you for quite some time."
+  },
+  {
+   "id": "G2-E063-0008A4-0",
+   "text": "He who sleeps here saved Algol from a great evil long ago."
+  },
+  {
+   "id": "G2-E063-000AFC-0",
+   "text": "He feared so much for Algol that he decided to enter into cryogenic sleep to prolong his life, so that we may benefit from his extended protection."
+  },
+  {
+   "id": "G2-E063-000BD0-0",
+   "text": "He decided to hide on this planet after Mother Brain was created."
+  },
+  {
+   "id": "G2-E063-000D24-0",
+   "text": "We have served him for generations."
+  },
+  {
+   "id": "G2-E063-00067C-0",
+   "text": "He told us he would awaken upon your visit."
+  },
+  {
+   "id": "G2-E063-000798-0",
+   "text": "It has been ten years since he began his latest slumber."
+  },
+  {
+   "id": "G2-E063-0007E0-0",
+   "text": "He is worried about the future of Algol. He has predicted that an evil force from the past will return. Perhaps it is already upon us."
+  },
+  {
+   "id": "G2-E003-0073B0-0",
+   "text": "This is the location of an information terminal that manages Mother Brain's network."
+  },
+  {
+   "id": "G2-E003-002F34-0",
+   "text": "Welcome. Nervous about your upcoming journey? Alright, I'll show you some weapons that'll put you at ease."
+  },
+  {
+   "id": "G2-E003-002FB4-0",
+   "text": "Welc... Hey, you don't have the best reputation. I shouldn't sell anything to you, but business is business."
+  },
+  {
+   "id": "G2-E004-000904-0",
+   "text": "...! Oops, sorry. These are dangerous times. I have to conduct business while looking over my shoulder."
+  },
+  {
+   "id": "G2-E004-000980-0",
+   "text": "...?! Don't do anything crazy."
+  },
+  {
+   "id": "G2-E008-0007B0-0",
+   "text": "Welcome. We only stock the best weapons. C'mon, have a look!"
+  },
+  {
+   "id": "G2-E008-000800-0",
+   "text": "Welc... You guys have really pissed off Mother Brain. You're all nuts!"
+  },
+  {
+   "id": "G2-E012-000390-0",
+   "text": "Welcome. My weapons may seem quirky, but I'm sure you'll be satisfied with them."
+  },
+  {
+   "id": "G2-E012-0003F4-0",
+   "text": "Welcome... It looks like you're being pursued by the authorities. I don't need to hear the details as to why. I'll sell you whatever you want."
+  },
+  {
+   "id": "G2-E014-000B78-0",
+   "text": "What do you want? Ugh, I'm in such a bad mood today. If you're just here to window-shop, don't even bother!"
+  },
+  {
+   "id": "G2-E014-000BF8-0",
+   "text": "Hey! I have some nice weapons in stock. Why don't you buy one?"
+  },
+  {
+   "id": "G2-E015-000384-0",
+   "text": "Oh, you want to know the trick to mastering weapons? It's pretty simple, just buy some good ones!"
+  },
+  {
+   "id": "G2-E015-0003F8-0",
+   "text": "We have any weapon you could possibly want. Take your time and have a look around!"
+  },
+  {
+   "id": "G2-E025-0003A8-0",
+   "text": "Welcome. Mother Brain's lookin' for traitors. You's in danger, ye dig?"
+  },
+  {
+   "id": "G2-E024-000364-0",
+   "text": "Welcome! Ye ain't gonna see lotsa shops 'round Dezoris. If ye don't shop when ye can, yer gonna regret it. Ye dig?"
+  },
+  {
+   "id": "G2-E026-0003B0-0",
+   "text": "Welcome. Wanna buy a weapon made from laconia? It's de strongest material in de world, ye dig?"
+  },
+  {
+   "id": "G2-E003-003134-0",
+   "text": "Hmm... This isn't your run-of-the-mill shop, because our protective gear is totally different! No window-shopping!"
+  },
+  {
+   "id": "G2-E003-0031BC-0",
+   "text": "Hmm... People say you've done a terrible thing. Nevertheless, I'll support you!"
+  },
+  {
+   "id": "G2-E008-0009D4-0",
+   "text": "Come on in! Don't worry about a thing! I always say the best offense is a good defense! It can't hurt, right?"
+  },
+  {
+   "id": "G2-E008-000A54-0",
+   "text": "One moment! If you're looking for good armor, wouldn't you like to browse some more?"
+  },
+  {
+   "id": "G2-E012-0005E4-0",
+   "text": "Rule Number 1... If you're looking for the strongest armor, it's your own body. Lately, people seem to think wearing a tiny piece armor makes them stronger and cooler! But every piece of armor has its pros and cons. Remember that."
+  },
+  {
+   "id": "G2-E012-0006E0-0",
+   "text": "Rule Number 2... The early bird gets the worm! That's the way to victory! A quick attack ends a battle sooner! It's easier to emerge victorious this way, rather than solely relying on heavy armor. Huh? What should you do if you can't win? In that case... Run away to fight another day!"
+  },
+  {
+   "id": "G2-E012-000818-0",
+   "text": "Now that you know the rules, do some shopping!"
+  },
+  {
+   "id": "G2-E014-000DA4-0",
+   "text": "Welcome. I have a wide variety of products perfect for customers of all shapes and sizes."
+  },
+  {
+   "id": "G2-E014-000E10-0",
+   "text": "As always, feel free to take a look around. All of my wares are affordable."
+  },
+  {
+   "id": "G2-E015-000590-0",
+   "text": "Welcome. We've just stocked some new items! Please take a closer look."
+  },
+  {
+   "id": "G2-E015-0005EC-0",
+   "text": "Welcome. \"Good armor at a good price\" is our shop's motto."
+  },
+  {
+   "id": "G2-E025-0006C4-0",
+   "text": "Hi! Wanna buy some laconian armor? It's a Dezorian specialty. Whaddaya say? It's a sweet deal!"
+  },
+  {
+   "id": "G2-E024-0006B8-0",
+   "text": "Welcome. Wanna get some freakin' rare laconian armor? C'mon, de deal's a sweet one, I means it."
+  },
+  {
+   "id": "G2-E026-0006E4-0",
+   "text": "Welcome. Wanna buy some strong laconian armor? All my armors're top-notch, I means it."
+  },
+  {
+   "id": "G2-E003-003060-0",
+   "text": "Welcome! Are your preparations complete? You should double-check."
+  },
+  {
+   "id": "G2-E003-0030B8-0",
+   "text": "Welc... What are you thinking, going against Mother Brain?!"
+  },
+  {
+   "id": "G2-E008-000888-0",
+   "text": "Hello! Remember, the early bird catches the worm. If you don't want to perish, now's the time to buy what you need!"
+  },
+  {
+   "id": "G2-E012-0004C4-0",
+   "text": "Welcome! I'm sure I have whatever you're looking for."
+  },
+  {
+   "id": "G2-E012-000510-0",
+   "text": "Yes, yes. Come in, come in. \"Safety First\" is our motto. You'll encounter lots of danger during your long journey!"
+  },
+  {
+   "id": "G2-E014-000C78-0",
+   "text": "Welcome. I am certain our products will satisfy your needs. Please, have a look around."
+  },
+  {
+   "id": "G2-E014-000CE4-0",
+   "text": "I travel all over the world to find the best items to ensure my customers' safety. Please, take a close look at my wares anytime."
+  },
+  {
+   "id": "G2-E015-00048C-0",
+   "text": "Hehehe. So? Do you want to take a look around my shop?"
+  },
+  {
+   "id": "G2-E015-0004D8-0",
+   "text": "You...! You're wanted for treason, right? Beware, the walls have ears. Complete your shopping and be discreet about it."
+  },
+  {
+   "id": "G2-E025-00053C-0",
+   "text": "Welcome. Wanna buy Sol Atomizer? May de Eclipse Torch protect ye!"
+  },
+  {
+   "id": "G2-E024-000524-0",
+   "text": "Welcome. Wanna buy Star Atomizer? May de Eclipse Torch protect ye!"
+  },
+  {
+   "id": "G2-E026-000554-0",
+   "text": "Welcome. May de Eclipse Torch protect ye! Wanna buy some rare Moon Atomizer?"
+  },
+  {
+   "id": "G2-E003-003368-0",
+   "text": "Hello. Are you ill?"
+  },
+  {
+   "id": "G2-E003-00338C-0",
+   "text": "Ah! You're wanted outlaws! At first, I was going to report you to the authorities... but I don't cast out the sick and injured."
+  },
+  {
+   "id": "G2-E004-0009E0-0",
+   "text": "We're supposed to be closed today! Unfortunately, extenuating circumstances have left many sick or injured people in need of constant medical care. We have been tending the injured non-stop since the attacks. We're all very tired, and wish we could get some rest."
+  },
+  {
+   "id": "G2-E004-000AF8-0",
+   "text": "Hmm... What kind of trouble have you gotten yourselves into? Well, let me have a look at you."
+  },
+  {
+   "id": "G2-E008-000BF0-0",
+   "text": "*cough* *cough* Sorry...it seems I've caught a cold. I wonder if there's a doctor available?"
+  },
+  {
+   "id": "G2-E008-000C5C-0",
+   "text": "Let me guess... You've caught a cold, haven't you? I'm a doctor, so I can tell. Let me have a look at you."
+  },
+  {
+   "id": "G2-E012-000994-0",
+   "text": "Oh? Did you say something? I've been hard of hearing lately. Who needs to be examined?"
+  },
+  {
+   "id": "G2-E012-0009FC-0",
+   "text": "Oh? Is anyone there? My eyesight is worsening. Who needs to be examined?"
+  },
+  {
+   "id": "G2-E014-00100C-0",
+   "text": "Huh, what's wrong? What is it this time?"
+  },
+  {
+   "id": "G2-E014-001044-0",
+   "text": "What...oh it's you fellows! Hahaha, I'm surprised you're still alive!"
+  },
+  {
+   "id": "G2-E015-0007A0-0",
+   "text": "Youngsters these days are attracted to danger like moths to a flame! I'm starting to wonder if they really value their lives..."
+  },
+  {
+   "id": "G2-E015-000830-0",
+   "text": "Sorry! I'm in the middle of a consultation! Since it would be unprofessional to ask you to leave, please wait."
+  },
+  {
+   "id": "G2-E025-0009B8-0",
+   "text": "Lookit here, if it ain't some Palmans? Dunno if I can heals ye, but I'll do my best, I means it."
+  },
+  {
+   "id": "G2-E024-0009C4-0",
+   "text": "What's ailin' ye? De sooner ye know, de sooner ye heal! It's de philosophy o' Dezorian medicine, ye dig?"
+  },
+  {
+   "id": "G2-E026-0009D8-0",
+   "text": "Ye ain't feelin' well? If ye feel sick, I'll examine ye. No worries, ye dig?"
+  },
+  {
+   "id": "G2-E003-003638-0",
+   "text": "Welcome to the Clone Lab. Do you need to revive someone?"
+  },
+  {
+   "id": "G2-E004-000CDC-0",
+   "text": "Welcome to the Clone Lab, heeheehee. Do you need to revive someone?"
+  },
+  {
+   "id": "G2-E004-000D30-0",
+   "text": "Heeheehee...uh-huh, uh-huh, the smell of blood is in the air. Do you need to revive someone?"
+  },
+  {
+   "id": "G2-E008-000E74-0",
+   "text": "Heeheehee, I can lend you a hand when times get tough. But remember, life is precious."
+  },
+  {
+   "id": "G2-E008-000EDC-0",
+   "text": "Heeheehee, I am called the \"Hand of God\". Do you know why? Heeheehee, everyone would rather believe what I do is a divine act rather than something a mere mortal can do with technology."
+  },
+  {
+   "id": "G2-E012-000C14-0",
+   "text": "Heeheehee, did you screw up again? Be thankful for cloning technology."
+  },
+  {
+   "id": "G2-E012-000C6C-0",
+   "text": "Hey, you shouldn't be so frivolous with your lives. But that is what keeps me in business, heeheehee."
+  },
+  {
+   "id": "G2-E014-00121C-0",
+   "text": "Heehee, what brings you to the Clone Lab? Heeheehee!"
+  },
+  {
+   "id": "G2-E014-001264-0",
+   "text": "Do not underestimate my abilities. Cloning is a respectable practice now, as people strive for immortality."
+  },
+  {
+   "id": "G2-E015-000A78-0",
+   "text": "Welcome to the Clone Lab. Heeheeheehee! Don't give me that look...I'm an expert. Being a clone myself, I am living proof that the process is successful. Heeheeheehee..."
+  },
+  {
+   "id": "G2-E015-000B34-0",
+   "text": "Heeheeheehee... Welcome to the Clone Lab. Cloning is used for two main reasons. Either you want to bring back someone to life, or you want to create a copy of someone. So, which reason brought you here? Heeheeheehee..."
+  },
+  {
+   "id": "G2-E025-000BF8-0",
+   "text": "What's the matter? Anybody freeze to death yet? Heeheehee! There's no use fighting it. Sooner or later it's going to happen."
+  },
+  {
+   "id": "G2-E024-000C0C-0",
+   "text": "Heeheehee! Surprised to see me? There are two more clones just like me on this planet!"
+  },
+  {
+   "id": "G2-E026-000C10-0",
+   "text": "Heeheehee! What's wrong? Why are you so glum? Have no fear, I know what to do."
+  },
+  {
+   "id": "G2-E003-00324C-0",
+   "text": "Welcome. This is Mother Brain's information terminal. I can record your progress."
+  },
+  {
+   "id": "G2-E003-0032B4-0",
+   "text": "Hello... I wonder if it's okay to record your progress, this being Mother Brain's information terminal and all..."
+  },
+  {
+   "id": "G2-E004-000FCC-0",
+   "text": "Welcome. This is Mother Brain's information terminal. I can record your progress."
+  },
+  {
+   "id": "G2-E004-001034-0",
+   "text": "Welcome. This is Mother Brain's information terminal. Your whereabouts will be discovered if I record your location! But you say there's no other way? I understand. I will record your progress!"
+  },
+  {
+   "id": "G2-E008-000AE8-0",
+   "text": "Welcome. This is Mother Brain's information terminal. I can record your progress."
+  },
+  {
+   "id": "G2-E008-000B50-0",
+   "text": "Welcome. This is Mother Brain's information terminal. I can record your progress. Be careful!"
+  },
+  {
+   "id": "G2-E012-000884-0",
+   "text": "Welcome. This is Mother Brain's information terminal. I can record your progress."
+  },
+  {
+   "id": "G2-E012-0008EC-0",
+   "text": "Welc... This is Mother Brain's information terminal. I can record your progress. Please be careful."
+  },
+  {
+   "id": "G2-E014-000E9C-0",
+   "text": "Um...I'm Mother Brain... No, that's not it... This is Mother Brain's information ter...min...al? Oh geez, I'm sorry! I just started this job. Don't mind me, let me record your progress!"
+  },
+  {
+   "id": "G2-E014-000F6C-0",
+   "text": "Um...welcome. This is Mother Brain's information...terminal. Um...I can record your progress!"
+  },
+  {
+   "id": "G2-E015-000668-0",
+   "text": "Welcome. This is Mother Brain's information terminal. I can record your progress."
+  },
+  {
+   "id": "G2-E015-0006D0-0",
+   "text": "Welcome. This is Mother Brain's information terminal. Mother Brain can access your records and is aware of your movements. Please, be careful."
+  },
+  {
+   "id": "G2-E025-000848-0",
+   "text": "Hi. Dis is Mother Brain's information terminal. Wanna record yer progress?"
+  },
+  {
+   "id": "G2-E024-000858-0",
+   "text": "Hi. Dis is Mother Brain's information terminal. Wanna record yer progress?"
+  },
+  {
+   "id": "G2-E026-000870-0",
+   "text": "Hi. Dis is Mother Brain's information terminal. Wanna record yer progress?"
+  },
+  {
+   "id": "G2-E003-003448-0",
+   "text": "Welcome. We can teleport you to any city stored in your data bank."
+  },
+  {
+   "id": "G2-E003-0034A0-0",
+   "text": "Just so you are aware, your data bank has you registered as wanted criminals. Take heed, there's no place you can hide."
+  },
+  {
+   "id": "G2-E004-000B90-0",
+   "text": "Welcome. We can teleport you to any city stored in your data bank."
+  },
+  {
+   "id": "G2-E004-000BE8-0",
+   "text": "Welc...?! Your data bank has you registered as wanted criminals! But you don't look like bad guys. Come on, I'll send you where you need to go anyway."
+  },
+  {
+   "id": "G2-E008-000D04-0",
+   "text": "Welcome. We can teleport you to any city stored in your data bank."
+  },
+  {
+   "id": "G2-E008-000D5C-0",
+   "text": "Welcome. We can teleport you to any city stored in your data bank. ...! Oh my...you are listed as a fugitive. You should leave this town before the authorities catch you. Please, hurry!"
+  },
+  {
+   "id": "G2-E012-000A80-0",
+   "text": "Welcome. We can teleport you to any city stored in your data bank."
+  },
+  {
+   "id": "G2-E012-000AD8-0",
+   "text": "Welcome. We can teleport you to any city stored in your data bank. ...! Oh my, this is awkward, but...you are listed as a fugitive. Your teleportation record will automatically be sent to Mother Brain. Please be careful."
+  },
+  {
+   "id": "G2-E014-0010C4-0",
+   "text": "Welcome. We can teleport you to any city stored in your data bank. Please wait a moment."
+  },
+  {
+   "id": "G2-E014-001134-0",
+   "text": "Welcome. We can teleport you to any city stored in your data bank. Please wait a moment. Hm? Oh, uh, it's nothing. Please be careful."
+  },
+  {
+   "id": "G2-E015-0008DC-0",
+   "text": "Welcome. We can teleport you to any city stored in your data bank."
+  },
+  {
+   "id": "G2-E015-000934-0",
+   "text": "Welcome. We can teleport you to any city stored in your data bank. Oh? Well, this is embarrassing, but according to my data, you are fugitives. So, your teleportations will automatically be flagged to Mother Brain. Be careful."
+  },
+  {
+   "id": "G2-E025-000B2C-0",
+   "text": "Hello. We can teleport ye teh any city stored in yer data bank, ye dig?"
+  },
+  {
+   "id": "G2-E024-000B40-0",
+   "text": "Hello. We can teleport ye teh any city stored in yer data bank, ye dig?"
+  },
+  {
+   "id": "G2-E026-000B44-0",
+   "text": "Hello. We can teleport ye teh any city stored in yer data bank, ye dig?"
+  }
+ ]
+}

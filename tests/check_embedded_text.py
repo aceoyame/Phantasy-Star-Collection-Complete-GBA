@@ -20,6 +20,6 @@ def check(path):
 
 if __name__ == '__main__':
     if len(sys.argv) < 2:
-        sys.exit("Give one or more private build paths")
+        sys.exit("Give one or more GBA build paths")
     for arg in sys.argv[1:]:
         check(Path(arg))

@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "pack_sha256": "5ae4fbbac78a6ed6d4dfaa0520ce198df54a06a39aaf7ac2c93b6598253d03ab",
+  "games": {
+    "1": {
+      "people": 156,
+      "mode": "verbatim",
+      "edition": "Generation 1 English 3.03",
+      "mapped_routes": 75,
+      "total_routes": 75
+    },
+    "2": {
+      "people": 183,
+      "mode": "verbatim",
+      "edition": "Generation 2 English 4.00",
+      "mapped_routes": 119,
+      "total_routes": 120
+    }
+  },
+  "files": {
+    "gen_texts.h": "158aec08475fc9db2edf9a47bac175d3da619965ff640eb6eacab6ad9f7b244f",
+    "gen_counts.h": "b80db1353f3389a65b2043c27e37274adebca38bba854c35f7f082dfcb1f6d3d",
+    "gen_far.bin": "77a0fc91ac1e04475a97d75e2a1b897432a3b7d05e8772c5e5a625545a9b01fd"
+  }
+}

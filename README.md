@@ -15,8 +15,8 @@ This is R26. I'm still testing it. Back up your save before trying a new build.
 ## What I've added
 
 - **Dungeon maps.** Hit L in a dungeon in I through IV and you'll see where you are and where you've been. You can turn this off in each game's options. IV's world map is separate.
-- **Script.** I left the original scripts selected by default. In I and II you can switch to Adapted for extra dialogue, scenes and party conversations. Pick Talk in the game menu or press L outside a dungeon. In II you can put the people you leave at home to work or have them train. III has an Improved option using [ExcalZ's retranslation](https://github.com/ExcalZ/ps3-retranslation).
-- **Generations.** If you have the matching [disc dialogue pack](docs/SCRIPT_OPTION.md), I and II use Generations in place of Adapted. That adds the mapped remake dialogue, townspeople and quests. You don't need the pack to get the Script option.
+- **Script.** I left the original scripts selected by default. In I and II you can switch to Generations for extra dialogue, scenes and party conversations. Pick Talk in the game menu or press L outside a dungeon. In II you can put the people you leave at home to work or have them train. III has an Improved option using [ExcalZ's retranslation](https://github.com/ExcalZ/ps3-retranslation).
+- **Generations.** I put the [dialogue and quests](docs/SCRIPT_OPTION.md) from the PS2 remakes of I and II in the source. That includes the town dialogue and shopkeepers. You don't need either disc or a separate download for the scripts.
 - **Nei.** Yes, you can save her in II. You can do it on your first playthrough with either script. You have to actually take her places and talk to people. I put the [details here](docs/PLAYERS_GUIDE.md#saving-nei-phantasy-star-ii) if you want the spoilers.
 - **Options and New Game Plus.** There are settings for things like experience, money, encounters and names depending on the game. Gaiden in particular needed an encounter rate option. I, II, III, IV and Gaiden have New Game Plus.
 - **Text Adventure saves.** Hit Start at the command list to save, load or delete a save. Each of the eight has its own progress.
@@ -34,32 +34,44 @@ These commands use Debian 13 packages and Arm GCC 14.2. On Windows I'd do this i
 
 The packages are [build-essential](https://packages.debian.org/trixie/build-essential), [Git](https://git-scm.com/), [Python 3](https://www.python.org/), [Pillow](https://python-pillow.org/), [NumPy](https://numpy.org/), [Arm GCC](https://packages.debian.org/trixie/gcc-arm-none-eabi), [Arm binutils](https://packages.debian.org/trixie/binutils-arm-none-eabi), [Newlib headers](https://packages.debian.org/trixie/libnewlib-dev) and [z80asm](https://packages.debian.org/trixie/z80asm).
 
+### Which ROMs do I need?
+
+If you're just building the merged GBA version, all you need is the Stage26 R2 file. Mainline is for the resized and proportional layouts. These are earlier builds of this project. The retail GBA cartridge won't work here. The desktop, RetroArch and 3DS builds also use the three Genesis ROMs below.
+
+I keep mine in `PSC_R26_ROMs.zip`. These are the exact filenames and SHA-256 sums so you can check what you've got. The ROMs aren't hosted in this repo. You can use loose files. The ZIP hash changes if you repack it, even if the ROMs are identical.
+
+| ZIP or file inside it | What it's for | SHA-256 |
+| --- | --- | --- |
+| `PSC_R26_ROMs.zip` | Whole archive | `379f34859190cda9ea5e35abb7ff60d6a3fec5254c9cd4aae5809958bbaa0d9a` |
+| `BASE/PSC_0608_FM_R2_MAINLINE.gba` | Mainline resized and proportional | `8132c80bb6bcbb81091727e26672f9597f5726063e2f9d6d45ba9241a4fdf38f` |
+| `BASE/PSC_0608_FM_R2_STAGE26.gba` | Merged and Stage26 scaled | `2745b6fa6756928254bb3ac636591bdea89a64043217245675fe94d398b9d971` |
+| `donors/ps2.bin` | Phantasy Star II, USA/Europe Rev A | `a0bd97f5aaa67301923ccc367511606bd3471ea9542919165311d4a23a2b696b` |
+| `donors/ps3.bin` | Phantasy Star III, USA/Europe/Korea | `cb837a2b10b8d219d844a55d8ec25581a57152f5ee8361ab62389354170a21d5` |
+| `donors/ps4.bin` | Phantasy Star IV, USA | `511f35cc11f88316f8b8940e28ab298bd75a4da193672a80172884d6eb913b6a` |
+| `Ready/GBA/PSC_R26.gba` | Finished merged ROM | `f5cb0beed8f42c0f43a93e7bf9ed971d01d90e539d9e94bf72d7232ab0e7b877` |
+| `Ready/GBA/PSC_R26.patch` | Matching SuperFW patch | `7aed5d636e683a172ca2e089400d01fbace481d9dc1a084b8daabed691385e0a` |
+
+The [checksum list](tools/r26-inputs/R26_SHA256SUMS.txt) covers the ZIP and each ROM. The ZIP also has `ROM_SHA256SUMS.txt` and `ROM_INSTRUCTIONS.txt`. Run `sha256sum -c ROM_SHA256SUMS.txt` where you extracted it. To check a folder of your own files or ZIPs, run `python3 tools/r26-inputs/verify_roms.py /path/to/folder`.
+
 ### GBA
 
-This part is important. The current builder starts with the **FM R2 project builds**. A stock copy of Phantasy Star Collection won't work as the base. The ROMs aren't in Git.
+1. Put the R2 files in `BASE` next to this README. If you have the ZIP, extract it here and the folders will line up.
+2. Run `bash rebuild.sh gba` for the merged version. This checks the finished ROM against the hash above. For all four layouts run `bash rebuild.sh gba-all`.
+3. Look in `out` for the .gba. I use the merged one. It has the Stage26 battle sizes and bosses and keeps the Mainline backgrounds for The Edge.
 
-1. Make a folder called `BASE`. Put `PSC_0608_FM_R2_MAINLINE.gba` and `PSC_0608_FM_R2_STAGE26.gba` in it. You only need Stage26 for the merged build.
-2. Optional in the Git checkout. If you want the updated IV breath effects and Flash and Rajago timing, import the two drawings once with `python3 tools/import_poses.py /path/to/R26_Source.zip`. An R26 ROM with the breath fix works too. Skip this if you already have both .4bpp files in source/repairs. Without them the builder keeps the original effects.
-3. Build the version you want. If you're just going to play it, this is the one I'd use.
+I included the scene pictures, IV effects and both Generations scripts. The game starts on Original. Choose Generations under Script in I or II, or Improved in III. You can change it back whenever you want.
 
-    ```sh
+If you want to change the [battle settings](docs/BATTLES_AND_BUILDS.md) yourself, these are the regular build commands. Leave off `--production` to have the debug menus open from the start.
+
     python3 source/build.py BASE out --production --preset merged-experiment
-    ```
-
-Look in `out` for the .gba. The merged version uses the Stage26 battle sizes and keeps the Mainline backgrounds for The Edge. If you want both of the older layouts, run the following instead.
-
     python3 source/build.py BASE out --production --require-all-lanes
-
-That gives you Mainline (-resized) and Stage26 (-scaled). There's a [proportional preset and individual battle settings](docs/BATTLES_AND_BUILDS.md) as well. Leave off `--production` if you want the debug menus open from the start.
-
-If you have the optional scene pictures, put them in `source/art/pictures`. The local Generations pack goes in `private_generation` at the top of the repo. The builder uses it automatically. The finished GBA ROM doesn't need either folder on the cart.
 
 ### Windows, Linux and RetroArch
 
 Put the three matching Genesis images for II, III and IV in `donors`. [These are the hashes](source/portable/programs.py). The names don't matter. Set ROM to the actual .gba you just made. Keep it with the program as `collection.gba`, or load that same ROM as content in RetroArch.
 
     sudo apt install libsdl2-dev gcc-mingw-w64-x86-64
-    ROM=out/PSC_R26-merged-experiment-production.gba
+    ROM=out/PSC_R26-merged-experiment-verbatim-5ae4fbbac78a-production.gba
     python3 source/portable/build_portable.py "$ROM" out/linux program libretro --originals donors --require-all-games --simple-launcher
     python3 source/portable/build_portable.py "$ROM" out/windows program libretro --windows --originals donors --require-all-games --simple-launcher
 
@@ -82,19 +94,34 @@ Put the .3dsx and matching collection.gba in `/3ds/phantasy_star/`. See [3DS set
 
 ### Patches
 
-If you have the finished .gba you're done. A .bps is another way to get the same ROM from its matching R2 base. Pick one patch and start from a clean base every time. Download the source and open [patcher.html](tools/patcher.html) in your browser. It works offline. If you prefer the command line, use your actual .bps filename here.
+If you have the finished .gba you're done. A .bps is another way to get the same ROM from its matching R2 base. Pick one patch and start from a clean base every time. The [patches and rollbacks](patches/) cover all four layouts. Download the source and open [patcher.html](tools/patcher.html) in your browser. It works offline. If you prefer the command line, use your actual .bps filename here.
 
-    python3 tools/bps.py apply BASE/PSC_0608_FM_R2_STAGE26.gba merged.bps collection.gba
+    python3 tools/bps.py apply BASE/PSC_0608_FM_R2_STAGE26.gba patches/PSC_R26-merged-experiment.bps collection.gba
 
-I put the [SuperFW .patch files here](flashcart/README.md). You can also [download both in one ZIP](flashcart/PSC_R26_SuperFW_Patches.zip). Put the matching .patch beside the .gba with the same name, for example `collection.gba` and `collection.patch`. Don't feed it to the BPS patcher. See [patch tools](docs/PATCHES.md).
+Run `bash rebuild.sh superfw` to rebuild the merged ROM and generate the matching patch with the [included generator](tools/gba-patch-gen/). I put the [SuperFW .patch files here](flashcart/README.md). You can also [download both in one ZIP](flashcart/PSC_R26_SuperFW_Patches.zip). Put the matching .patch beside the .gba with the same name, for example `collection.gba` and `collection.patch`. Don't feed it to the BPS patcher. See [patch tools](docs/PATCHES.md).
+
+The separate `PSC_R26_SuperFW.zip` has the same ROM and patch in its top folder as `PSC_R26.gba` and `PSC_R26.patch`. The hashes for those two files are in the table above. The ZIP's SHA-256 is `1c30d6f621a720851171c291209037e866f2f74ce373dac706346f357136e5f7`.
 
 ## What I tested
 
-I built this with the disc dialogue and again with just the R2 base. If you build the merged version from this checkout with just Stage26 you should get CRC32 `0D83053C`. With the disc pack, pictures and updated IV effects I got `2E429C3A`.
+[Build checks and test commands](docs/R26_BUILD_CHECKS.md)
+
+I rebuilt all four layouts and verified the dialogue in each ROM against the extracted lines. I also built the merged version without the editable dialogue files to make sure the compiled tables were enough. It matched the original R26 merged build byte for byte. Its CRC32 is `2E429C3A`.
 
 I ran the merged game in mGBA and VBA-M. I checked the Script options, menu rows, dungeon map switches and Nei's first playthrough route in both. I also checked the Linux core and moving saves between versions. I caught a [DS crash in IV](docs/NINTENDO_DS.md#psiv-dungeon-crash-in-r26) in the Tonoe basement. The same walk now works in the test build of melonDS and I can switch the bottom screen between the party and the map in all four games.
 
 I still need time on the actual consoles, SuperFW, Delta and Windows. I haven't played all 14 games start to finish on this build. Back up your saves.
+
+### SHA-256 for all four production builds
+
+These are the outputs of `bash rebuild.sh gba-all`. The merged file is the one I renamed `PSC_R26.gba` in the ZIP.
+
+| File | SHA-256 |
+| --- | --- |
+| `PSC_R26-mainline-resized-verbatim-5ae4fbbac78a-production.gba` | `a69b23857e0227bb8d75db6b5055c50e79ea7653ee934cd164116a07c86e1912` |
+| `PSC_R26-merged-experiment-verbatim-5ae4fbbac78a-production.gba` | `f5cb0beed8f42c0f43a93e7bf9ed971d01d90e539d9e94bf72d7232ab0e7b877` |
+| `PSC_R26-proportional-verbatim-5ae4fbbac78a-production.gba` | `1c9a01e4ffaa24c5e64b925d2d1e626246af57a89832314deeb4d9f277c2e529` |
+| `PSC_R26-stage26-scaled-verbatim-5ae4fbbac78a-production.gba` | `16485547e6686dfe0b6d776bafbcf160058a714e15230eb414f03fd7bfd782f7` |
 
 ## Older builds
 

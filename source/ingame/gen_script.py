@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Turns generations_ps1.txt and generations_ps2.txt into gen_texts.h and gen_counts.h.
+"""Stage the included Generations tables or compile replacement dialogue.
 
-    python3 gen_script.py            (run it after every change of the two files)
+    python3 gen_script.py --out OUT
+    python3 gen_script.py --pack dialogue/pack.json --out OUT
 
 The texts are packed: a byte from 80h on stands for two others (byte pair encoding), which saves almost half of the room.
 gen_page() in generations.c is the other side.
@@ -12,6 +13,7 @@ import hashlib
 import heapq
 import json
 import os
+from pathlib import Path
 import re
 import textwrap
 import script_pack
@@ -272,7 +274,32 @@ def c_bytes(data):
     return "\n".join("    " + ", ".join(str(byte) for byte in data[at:at + 24]) + "," for at in range(0, len(data), 24))
 
 
+def bundled(out_dir, source=HERE):
+    """Check all the built-in tables before replacing even one file in the build directory."""
+    source, out_dir = Path(source), Path(out_dir)
+    manifest = json.loads((source / "generations_data.json").read_text(encoding="utf-8"))
+    data = {}
+    for name in ("gen_counts.h", "gen_texts.h", "gen_far.bin"):
+        raw = (source / name).read_bytes()
+        if name.endswith(".h"):
+            raw = raw.replace(b"\r\n", b"\n")
+        if hashlib.sha256(raw).hexdigest() != manifest["files"][name]:
+            raise ValueError(f"Damaged Generations table {name}. Restore the matching source files.")
+        data[name] = raw
+    if out_dir.resolve() != source.resolve():
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for name, raw in data.items():
+            (out_dir / name).write_bytes(raw)
+        (out_dir / "script-receipt.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return manifest
+
+
 def generate(out_dir=HERE, pack_path=None):
+    if pack_path is None:
+        return bundled(out_dir)
+    if Path(out_dir).resolve() == Path(HERE).resolve():
+        raise ValueError("Generate replacement tables in a separate output directory")
+
     routes = {i: read_script(f"generations_ps{i}.txt") for i in (1, 2)}
     replacements, receipt, people = (script_pack.load(pack_path, {i: [r[0] for r in v] for i, v in routes.items()}, THINGS)
                                      if pack_path else ({}, {}, {}))
@@ -459,7 +486,7 @@ def main():
             for game in (1, 2)}}, indent=2))
         return
     if args.pack and not args.out:
-        parser.error("--pack requires --out to keep private imported text out of source")
+        parser.error("--pack requires a separate output directory")
     generate(args.out or HERE, args.pack)
 
 

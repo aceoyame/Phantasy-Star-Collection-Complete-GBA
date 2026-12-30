@@ -9,7 +9,7 @@
 | `PSC_R26-merged-experiment.gba` | Stage26, with Mainline's battlefield in The Edge, and Igglanova at full size in the story too. **The owner's choice for 1.0** |
 
 `-production` in a name: debug menus open with New Game Plus only. Without it they are always open.
-Only an explicit `--no-generations` build gets `-original-scripts`. The normal build has Script even with no disc pack.
+Only an explicit `--no-generations` build gets `-original-scripts`. The normal build includes both Generations scripts and adds `-verbatim-5ae4fbbac78a` before `-production`.
 
 ## Commands
 

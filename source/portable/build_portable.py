@@ -358,7 +358,7 @@ def main():
     parser.add_argument("--plan-only", action="store_true", help="report available inputs without translation or compilation")
     parser.add_argument("--expected-sha256", help="optional expected collection SHA-256")
     parser.add_argument("--require-all-games", action="store_true", help="fail unless all three exact MD donors are present")
-    parser.add_argument("--generations-pack", help="same local dialogue pack used to build the collection ROM")
+    parser.add_argument("--generations-pack", help="optional replacement used when building a custom ROM")
     args = parser.parse_args()
     makers = {"program": make_program, "libretro": make_libretro, "test": make_tests}
 
@@ -375,12 +375,6 @@ def main():
         marker = rom[GENERATIONS_MARK + 8:GENERATIONS_MARK + 16]
         if has_generations(rom) and marker == script_pack.MAGIC:
             script_key = rom[GENERATIONS_MARK + 16:GENERATIONS_MARK + 48].hex()
-            if not args.generations_pack:
-                bundled = os.path.join(HERE, "..", "..", "private_generation", "pack.json")
-                if os.path.isfile(bundled):
-                    args.generations_pack = bundled
-            if not args.generations_pack:
-                raise ValueError("this ROM contains imported dialogue: supply its matching --generations-pack")
             script_headers = os.path.join(out, ".psc-script-headers", script_key)
             script_receipt = gen_script.generate(script_headers, args.generations_pack)
             if script_receipt["pack_sha256"] != script_key:
@@ -388,8 +382,7 @@ def main():
         elif args.generations_pack:
             raise ValueError("the supplied collection ROM has no matching imported-dialogue marker")
         elif has_generations(rom):
-            script_headers = os.path.join(out, ".psc-script-headers", "adapted")
-            script_receipt = gen_script.generate(script_headers)
+            raise ValueError("This is an older Adapted ROM. Rebuild the GBA ROM with the included Generations tables.")
         if args.n3ds and (args.windows or args.what):
             raise ValueError("--3ds makes one program and stands alone")
         toolkit = Toolkit() if args.n3ds and not args.plan_only else None

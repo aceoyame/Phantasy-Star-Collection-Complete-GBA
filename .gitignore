@@ -73,19 +73,22 @@ Release48/source/psc8/core/tests/smslock
 
 __pycache__/
 *.pyc
-tests/emulator
-tests/saves
+tests/emulator/*
+!tests/emulator/build.sh
+!tests/emulator/mgba/
+tests/saves/*
 tests/results/
 tests/cache/
 
-# Private imported script build outputs must not be committed.
+# Local script exports and generated working copies
 .psc-script-headers/
 script-receipt.json
 /private_generation/
 
-source/ingame/gen_far.bin
-source/art/pictures/
-tests/expected/
+!source/ingame/gen_far.bin
+!source/art/pictures/
+!source/art/pictures/*.png
+# Reference test output
 
 # made by source/nds/build.sh and tests/nds/build.sh
 source/nds/work/
@@ -113,3 +116,18 @@ tests/nds/libds.so
 !tests/deep/vbam_deep.patch
 !flashcart/*.patch
 !flashcart/PSC_R26_SuperFW_Patches.zip
+
+!source/repairs/psiv_fire.4bpp
+!source/repairs/psiv_acid.4bpp
+!source/ingame/dialogue/*.json
+!source/ingame/generations_data.json
+!tests/expected/test_generations_2.json
+!tests/saves/psi_saves.sav
+!tests/saves/psii_level_50.sav
+!tests/saves/psiii_level_41.sav
+!tests/saves/psiv_level_1.sav
+!tests/saves/psiv_level_60.sav
+!patches/PSC_R26-*.bps
+/Ready/
+/ROM_INSTRUCTIONS.txt
+/ROM_SHA256SUMS.txt

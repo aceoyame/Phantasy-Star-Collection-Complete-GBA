@@ -1,8 +1,5 @@
-/* generations.h - Script: Generations.  Party talks, scenes and changed lines for Phantasy Star I and II, in the spirit of the
- * remakes Generation:1 and Generation:2.  The words are new (generations_ps1.txt, generations_ps2.txt).
- *
- * The option is off at first: then both games are what they were.  Everything here belongs to a build with GENERATIONS defined;
- * without it (build.py --no-generations) none of it is in the ROM. */
+/* The Script option uses the included Generation:1 and Generation:2 dialogue tables.
+ * The original scripts remain selected until the player changes the option. */
 #ifndef GENERATIONS_H
 #define GENERATIONS_H
 

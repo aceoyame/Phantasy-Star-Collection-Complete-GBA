@@ -4,13 +4,13 @@ An option inside Phantasy Star I, II and III. It is ORIGINAL at first; then the 
 
 | Game | Where | Values |
 |---|---|---|
-| I | the game's menu, Options, row Script | Original, Generations (with the private pack) or Adapted |
-| II | START, OPTIONS, SCRIPT | ORIGINAL, GENERATIONS (with the private pack) or ADAPTED |
+| I | the game's menu, Options, row Script | Original, Generations |
+| II | START, OPTIONS, SCRIPT | ORIGINAL, GENERATIONS |
 | III | START, OPTIONS, SCRIPT | ORIGINAL, IMPROVED |
 
-## Generations: with the private pack
+## Generations
 
-`private_generation/pack.json` maps records of the two discs (Generation:1 English 3.0.3, Generation:2 Japan with the English patch 4.00) to places in the games. `build.py` takes it by itself if it is there. The words are those of the discs; only line breaks change.
+I and II include the mapped English dialogue from Generation:1 and Generation:2. The script tables live in `source/ingame`. You don't need the discs to build or play.
 
 | | I | II |
 |---|---|---|
@@ -27,24 +27,7 @@ An option inside Phantasy Star I, II and III. It is ORIGINAL at first; then the 
 - A place starts only when its conditions are given (part of the story, town, party, things in the bag, what was heard before). They are in the pack and in `tools/build_generation_pack.py`; those of the people in the towns in `tools/generation_people.py`.
 - L or Talk with nothing new to say: both say so.
 
-`python3 tools/build_generation_pack.py GENERATION1.bin GENERATION2_ENGLISH.bin` makes the pack again from the discs. The tool holds record numbers and conditions only, no dialogue.
-
-## Adapted: without the pack
-
-The public build includes Script. It compiles the lines we wrote for I and II and the Improved translation for III. Original is selected when you start. A local pack replaces Adapted with Generations. Use `--no-generations` only if you want to remove Script altogether.
-
-### Phantasy Star I
-
-- **Talk:** press L on the map, or choose Talk, the last row of the game's own menu. The party speaks about where it is, what it carries and what happened last. With nothing new to say, Talk names the next goal.
-- **Scenes:** some talks begin by themselves, once: when Myau, Tylon or Lutz joins, and after the great moments of the story.
-- 45 talks and scenes (`source/ingame/generations_ps1.txt`).
-
-### Phantasy Star II
-
-- **Talk:** press L on the map, or choose TALK, the last row of the game's own menu. Every companion has words for each part of the story, and pairs of them talk with each other.
-- **Scenes:** they begin by themselves when somebody joins at home, before and after Climatrol, and on the way to the end. The Commander's briefings say more.
-- **Those at home:** when the party is put together, the others get a task. MAKE THINGS puts goods into the baggage room of the Central Tower; what comes depends on who stays. TRAIN gives them half of the experience that the hero earns. REST does nothing. The result is told on the next visit home.
-- 60 talks and scenes, and three longer lines of the game (`source/ingame/generations_ps2.txt`).
+The [editable source](../source/ingame/dialogue/) and [table instructions](VERBATIM_SCRIPT_PACK.md) are included for anyone changing the dialogue.
 
 ## Nei's way belongs to the base game
 
@@ -58,8 +41,7 @@ All 542 texts of the story that the retranslation covers have new words. The nam
 
 | Script | Source | Permission |
 |---|---|---|
-| Generations I and II, with the pack | the owner's discs with their fan translations | private. Not for the public repository |
-| Adapted I and II | written for this collection, after the ideas of the remakes Generation:1 and Generation:2 | no text of the remakes or of their fan translations was copied |
+| Generations I and II | English translations of Generation:1 and Generation:2 | Credits and rights remain with the original creators and translators. |
 | Improved III | ExcalZ/ps3-retranslation, https://github.com/ExcalZ/ps3-retranslation | MIT, `source/ingame/LICENSE-ps3-retranslation` must stay with it. Only words were taken, none of its changes to the program. People, places and things have the names of this collection; endings were shortened to the room on the screen, and one text (305FE) keeps the American words |
 
 The other known retranslation of III (Peaches and Rebecca Capowski, 1.2) was not used, because no licence was found for it.
@@ -74,7 +56,7 @@ These parts of the remakes are changes of the games themselves, not of story or 
 
 - Built by default. `build.py --no-generations` leaves the option out. (It no longer makes R26 byte for byte: the Dungeon Map and Nei's open way are in every build.)
 - The option is six bytes in the save memory at 3FB0, see SAVE_FORMATS.md. `source/ingame/generations.h` is the way in.
-- After a change of `generations_ps1.txt` or `generations_ps2.txt` run `source/ingame/gen_script.py`. `tools/import_ps3_retranslation.py` makes `ps3_improved.txt` from a copy of the retranslation.
+- See [updating the tables](VERBATIM_SCRIPT_PACK.md) for changes to dialogue or conditions. `tools/import_ps3_retranslation.py` makes `ps3_improved.txt` from a copy of the retranslation.
 - The texts are packed: a byte from 80h on stands for two others. III's text is unpacked to 0203C000-0203C5FF when the game begins to tell it.
 - The people in the towns: `gen_words()` in `generations.c` chooses the answer, `ps1_hooks.asm` and `gen_ps1.c` feed it to I's own text window letter by letter, `ps2_nei.c` writes it in II's codes. These texts have a dictionary of 2,400 pairs and codes of 12 bits (`pack_people()`), which takes half of the room of plain text. `tests/test_people.py` hears every answer.
 - Talk in the games' own menus. II: `ps2_window()` and `ps2_menu_waits()` in `start.c` give the menu window a sixth row, with a copy of its text and its size; it is there with Script: Generations only (`more_row()`). I: `ps1_window.asm` draws a seventh row, `write_menu_rows()` and `talk_from_menu()` in `ps1_menu.c` fill it; the collection spreads the rows of this menu over the screen with a routine that knows six rows only, so `lay_out_longer_menu()` in `install.py` makes a copy of it for seven.

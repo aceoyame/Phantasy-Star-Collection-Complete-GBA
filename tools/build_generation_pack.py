@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes the local dialogue pack for Script: Generations from the owner's own discs.
+"""Optional developer tool to re-extract the dialogue from the original discs. Standard builds use the included tables.
 
     python3 tools/build_generation_pack.py DISC1 DISC2 [OUT]
 
@@ -7,8 +7,7 @@ DISC1  Phantasy Star Generation:1 (SLPM-62362), English 3.0.3:  the .bin, or its
 DISC2  Phantasy Star Generation:2 (SLPM-62553), English 4.00:   the .bin with the translation applied, or its file EVENT.DAT
 OUT    folder for the pack, private_generation if nothing is said
 
-This file has no dialogue: only the places of records on the discs, and when they are told.  Everything that is written to OUT is text of
-the discs and stays private.  Records are taken over word for word; the only choice is which turns belong to a scene ("[2:5]").
+This file has no dialogue: only the places of records on the discs, and when they are told.  Only the mapped records are written to OUT.  Records are taken over word for word; the only choice is which turns belong to a scene ("[2:5]").
 """
 import hashlib
 import json

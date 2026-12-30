@@ -4,7 +4,7 @@ If you've got the finished GBA ROM you can ignore the BPS files. They just let y
 
 ## BPS
 
-Open [patcher.html](../tools/patcher.html) locally in your browser after downloading the source. Pick the base, pick one .bps and save the result. The patcher checks all three CRCs. It doesn't upload anything.
+Pick the matching [BPS patch](../patches/). Open [patcher.html](../tools/patcher.html) locally in your browser after downloading the source. Pick the base, pick one .bps and save the result. The patcher checks all three CRCs. It doesn't upload anything.
 
 | Patch name contains | Start with |
 | --- | --- |
@@ -27,9 +27,7 @@ Back up your save first. Put the finished .gba and the matching .patch together 
 
 If you change the build, regenerate the sidecar with [gba-patch-gen](https://github.com/davidgfnet/gba-patch-gen) and Python 3. The wrapper checks the Script build marker and SRAM detection. It leaves the in-game menu and RTC patches off. This command writes collection.patch beside collection.gba.
 
-    git clone https://github.com/davidgfnet/gba-patch-gen work/gba-patch-gen
-    git -C work/gba-patch-gen checkout b236c0084ffc5c236924c3ba3d5d4a8f53abe8c7
-    PYTHONPATH=work/gba-patch-gen/tools python3 tools/superfw.py collection.gba
-    python3 work/gba-patch-gen/tools/dump_patch.py collection.patch
+    PYTHONPATH=tools/gba-patch-gen/tools python3 tools/superfw.py collection.gba
+    python3 tools/gba-patch-gen/tools/dump_patch.py collection.patch
 
 The current ROMs produce 12 WAITCNT edits. Check the output again on hardware after any build change.

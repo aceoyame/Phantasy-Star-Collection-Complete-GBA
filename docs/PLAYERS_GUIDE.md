@@ -7,8 +7,8 @@ All ROMs (Mainline, Stage26 and merged) have the same new parts. Old save files 
 | Game | Button | What happens |
 |---|---|---|
 | Phantasy Star I | the game's own menu, Options | a list: Options, Debug, New Game Plus, Dungeon Map, Script |
-| Phantasy Star I | the game's own menu, **Talk** below Options | with Adapted or Generations: the party talks. Works in dungeons, too |
-| Phantasy Star II | the game's own menu (B), **TALK** below EQP | with Adapted or Generations: the party talks. |
+| Phantasy Star I | the game's own menu, **Talk** below Options | with Generations: the party talks. Works in dungeons, too |
+| Phantasy Star II | the game's own menu (B), **TALK** below EQP | with Generations: the party talks. |
 | I, II, III and IV | **L** in a dungeon | the map of where you have been. A row in each game's options turns it off |
 | Phantasy Star I and II | **L** outside dungeons | the same as the row Talk |
 | Phantasy Star II | START while walking | Options. With more to offer it becomes a list: OPTIONS, NEW GAME PLUS, DEBUG |
@@ -35,15 +35,15 @@ L in a dungeon shows every step you have taken there and where you are. II, III 
 
 ## Script
 
-I and II offer Adapted in a regular build and Generations when built with the disc pack. Both start on Original.
+I and II start on Original. Both have Generations built in.
 
 | Game | Set it here | What it brings |
 |---|---|---|
-| Phantasy Star I | Options, Script, Adapted or Generations | The party talks: press **L** on the map, or choose Talk in the game's own menu. New scenes when somebody joins and after great moments |
-| Phantasy Star II | START, OPTIONS, SCRIPT, ADAPTED or GENERATIONS | The party talks: **L**, or TALK in the game's own menu (B). New scenes, longer briefings, and tasks for those who stay at home: they make things, train or rest |
+| Phantasy Star I | Options, Script, Generations | The party talks: press **L** on the map, or choose Talk in the game's own menu. New scenes when somebody joins and after great moments |
+| Phantasy Star II | START, OPTIONS, SCRIPT, GENERATIONS | The party talks: **L**, or TALK in the game's own menu (B). New scenes, longer briefings, and tasks for those who stay at home: they make things, train or rest |
 | Phantasy Star III | START, OPTIONS, SCRIPT: IMPROVED | The whole story in a newer translation from the Japanese, by Excalibur_Z |
 
-With the private pack, I and II speak the words of the English translations of Generation:1 and Generation:2: the story, the party, and the people in the towns, shops and houses. Many people say something else later in the story, or if you ask them again. Somebody who has no counterpart on the discs keeps the original line. There are small quests, too:
+I and II speak the words of the English translations of Generation:1 and Generation:2: the story, the party, and the people in the towns, shops and houses. Many people say something else later in the story, or if you ask them again. Somebody who has no counterpart on the discs keeps the original line. There are small quests, too:
 
 | Game | Quest | What to know |
 |---|---|---|

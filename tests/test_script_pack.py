@@ -1,4 +1,4 @@
-"""Independent, synthetic text tests for the actual pack generator (no game script included)."""
+"""Check the bundled tables and exercise the importer on synthetic cases."""
 import contextlib
 import hashlib
 import io
@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 SOURCE = pathlib.Path(__file__).resolve().parents[1] / "source"
 sys.path.insert(0, str(SOURCE / "ingame"))
@@ -42,6 +43,40 @@ def fixture(root):
 
 
 class Tests(unittest.TestCase):
+    def test_bundled_data(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out = pathlib.Path(directory)
+            with unittest.mock.patch.object(script_pack, "load", side_effect=AssertionError("read exports")):
+                result = gen_script.generate(out)
+            for game in ("1", "2"):
+                self.assertEqual(result["games"][game]["mode"], "verbatim")
+            header = (out / "gen_counts.h").read_text()
+            self.assertIn('GEN_SCRIPT_LABEL_1 "Generations"', header)
+            self.assertIn('GEN_SCRIPT_LABEL_2 "GENERATIONS"', header)
+            with contextlib.redirect_stdout(io.StringIO()):
+                reference = gen_script.generate(out / "regenerated", SOURCE / "ingame/dialogue/pack.json")
+            self.assertEqual(result["pack_sha256"], reference["pack_sha256"])
+            for name, digest in result["files"].items():
+                self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest)
+                self.assertEqual((out / name).read_bytes(), (out / "regenerated" / name).read_bytes())
+
+    def test_bundled_data_fails_closed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            data, out = root / "tables", root / "out"
+            data.mkdir()
+            for name in ("gen_texts.h", "gen_counts.h", "gen_far.bin", "generations_data.json"):
+                shutil.copyfile(SOURCE / "ingame" / name, data / name)
+            gen_script.bundled(out, data)
+            far = data / "gen_far.bin"
+            far.write_bytes(far.read_bytes()[:-1])
+            with self.assertRaisesRegex(ValueError, "gen_far.bin"):
+                gen_script.bundled(out, data)
+            far.unlink()
+            with self.assertRaises(FileNotFoundError):
+                gen_script.bundled(out, data)
+
+
     def test_real_generator(self):
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)

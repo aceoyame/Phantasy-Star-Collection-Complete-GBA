@@ -23,7 +23,7 @@ from psc import console as consoles, games                 # noqa: E402
 from psc.console import SAVE_MEMORY                        # noqa: E402
 
 AUTO, HINT, DISABLED, EVENT = 1, 2, 64, 128
-PACK = os.path.join(HERE, "..", "private_generation", "pack.json")
+PACK = os.path.join(HERE, "..", "source", "ingame", "dialogue", "pack.json")
 
 
 class Entry:

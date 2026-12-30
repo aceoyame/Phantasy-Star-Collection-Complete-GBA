@@ -1,0 +1,2989 @@
+{
+ "edition": "Generation 1 English 3.03",
+ "entries": [
+  {
+   "id": "G1-E052-00071A-0",
+   "text": "We should hurry to Medusa's Cave!"
+  },
+  {
+   "id": "G1-E052-00071A-1",
+   "text": "I'm on my way, Tyrone! Just keep hanging in there, buddy..."
+  },
+  {
+   "id": "G1-E052-000797-0",
+   "text": "Hey, Tyrone... where'd you stash the Compass?"
+  },
+  {
+   "id": "G1-E052-000797-1",
+   "text": "Er... I found a chest and swapped the loot for the Compass, but I don't remember where it was..."
+  },
+  {
+   "id": "G1-E052-000797-2",
+   "text": "Hehehe... You can be pretty peculiar, Tyrone."
+  },
+  {
+   "id": "G1-E052-000E4E-0",
+   "text": "So... this Mi...zeris...Lutz...something is supposed to be hot stuff, huh?"
+  },
+  {
+   "id": "G1-E052-000E4E-1",
+   "text": "I heard that he's Tajim's favored acolyte."
+  },
+  {
+   "id": "G1-E052-000E4E-2",
+   "text": "Okay... And who's Tajim?"
+  },
+  {
+   "id": "G1-E052-000E4E-3",
+   "text": "Never mind... We'll talk about it more after we meet Lutz in person. Let's start heading to Mahal Cave!"
+  },
+  {
+   "id": "G1-E052-000E4E-4",
+   "text": "Tch, whatever! Huh? Alisa, you look beat... Are you okay?"
+  },
+  {
+   "id": "G1-E052-000E4E-5",
+   "text": "Yes...I just...didn't sleep well. I had a strange dream."
+  },
+  {
+   "id": "G1-E052-000E4E-6",
+   "text": "What kind of \"strange\"...?"
+  },
+  {
+   "id": "G1-E052-000E4E-7",
+   "text": "It's not worth worrying over! Come on, let's go!"
+  },
+  {
+   "id": "G1-E052-00122B-0",
+   "text": "So, Lutz... what're you training for all alone in a dark cave?"
+  },
+  {
+   "id": "G1-E052-00122B-1",
+   "text": "Wh-What...?"
+  },
+  {
+   "id": "G1-E052-00122B-2",
+   "text": "Myau, that's rude! Don't ask that!"
+  },
+  {
+   "id": "G1-E052-00122B-3",
+   "text": "But..."
+  },
+  {
+   "id": "G1-E052-00122B-4",
+   "text": "So, Lutz, this doc of yours is that famous Luveno, right? The authority on astrophysics and space engineering? Hasn't been a peep about him lately, come to think of it..."
+  },
+  {
+   "id": "G1-E052-00122B-5",
+   "text": "That is the case... It is this sudden silence that worries me. Being the foremost scientist in his field, there should be ample activity from Dr. Luveno."
+  },
+  {
+   "id": "G1-E052-00122B-6",
+   "text": "I have a sinking feeling that something happened to the doctor. We should start searching for him right away."
+  },
+  {
+   "id": "G1-E052-00271E-0",
+   "text": "Now we have our own private spaceship! Dr. Luveno is incredible."
+  },
+  {
+   "id": "G1-E052-0020B0-0",
+   "text": "...Myau, how are you feeling? You look down."
+  },
+  {
+   "id": "G1-E052-0020B0-1",
+   "text": "That's because... Because I..."
+  },
+  {
+   "id": "G1-E052-0020B0-2",
+   "text": "Hehehe... Nobody gets hypnotized on purpose, Myau. We understand. But... whatever was in the Laconian Pot really lured you in, didn't it?"
+  },
+  {
+   "id": "G1-E052-0020B0-3",
+   "text": "It did! It was...kinda soothing. And really nice-smelling. What was that stuff?"
+  },
+  {
+   "id": "G1-E052-0020B0-4",
+   "text": "Hmm... Those berries have some sorta sway over Musk Cats. They'd be terrible in the wrong hands..."
+  },
+  {
+   "id": "G1-E052-0020B0-5",
+   "text": "Our business here is concluded. Let us purchase Polymeteral and make haste back to Bartevo..."
+  },
+  {
+   "id": "G1-E052-002844-0",
+   "text": "Hehehe... That overgrown lizard didn't know what was comin'! I could beat up hundreds of dragons!"
+  },
+  {
+   "id": "G1-E052-002844-1",
+   "text": "C'mon, Myau, keep that hot air outta your head."
+  },
+  {
+   "id": "G1-E052-002844-2",
+   "text": "Tch, that's true! Getting too cocky might get me turned to stone, right?"
+  },
+  {
+   "id": "G1-E052-002844-3",
+   "text": "Wha...? W-Well, I...yeah, that's exactly what I mean!"
+  },
+  {
+   "id": "G1-E052-002844-4",
+   "text": "..."
+  },
+  {
+   "id": "G1-E052-00362E-0",
+   "text": "You did it, right, Tyrone?! You finally got the shield, didn't you?"
+  },
+  {
+   "id": "G1-E052-00362E-1",
+   "text": "I sure as hell did! Behold: the Shield of Perseus!"
+  },
+  {
+   "id": "G1-E052-00362E-2",
+   "text": "..."
+  },
+  {
+   "id": "G1-E052-003F0F-0",
+   "text": "...Lutz, what happened?"
+  },
+  {
+   "id": "G1-E052-003F0F-1",
+   "text": "..."
+  },
+  {
+   "id": "G1-E052-003F0F-2",
+   "text": "Lutz...! Say something, man! Please!"
+  },
+  {
+   "id": "G1-E052-003F0F-3",
+   "text": "..."
+  },
+  {
+   "id": "G1-E052-0046CF-0",
+   "text": "Alright...! Now we can land on Dezoris with a bang!"
+  },
+  {
+   "id": "G1-E052-0046CF-1",
+   "text": "When we begin to speak with the Native Dezorians, our link to Master Tajim should serve to sway them..."
+  },
+  {
+   "id": "G1-E052-0046CF-2",
+   "text": "We ought to get going."
+  },
+  {
+   "id": "G1-E052-0046CF-3",
+   "text": "Hehehe... I can't stop thinking about what a badass you are, Tyrone."
+  },
+  {
+   "id": "G1-E052-0046CF-4",
+   "text": "Heh... I reclaimed my honor. I'll never be defeated again!"
+  },
+  {
+   "id": "G1-E052-0046CF-5",
+   "text": "That's my Tyrone!"
+  },
+  {
+   "id": "G1-E052-006490-0",
+   "text": "The long, long struggle has finally ended..."
+  },
+  {
+   "id": "G1-E052-006490-1",
+   "text": "I'm getting overwhelmed!"
+  },
+  {
+   "id": "G1-E052-006490-2",
+   "text": "We still got a few loose ends... I think there's, er, some talks to be had with the Governor-general. Right, Alisa?"
+  },
+  {
+   "id": "G1-E052-006490-3",
+   "text": "Yes. Let's go."
+  },
+  {
+   "id": "G1-E052-000230-0",
+   "text": "Where are you, Tyrone...?"
+  },
+  {
+   "id": "G1-E052-0003E3-0",
+   "text": "I'll need a Road Pass... A visit to Shion's supply shop would be worth my while."
+  },
+  {
+   "id": "G1-E003-001231-0",
+   "text": "When you're banged up...when you're beaten down... When you're in a pinch...when you're needing pity... Read that! Read it read it read it! You're going to read that book and think of me! HAAAhahaha..."
+  },
+  {
+   "id": "G1-E003-001231-1",
+   "text": "This guy's a cuckoo without a clock. We'd better split, Alisa."
+  },
+  {
+   "id": "G1-E052-001541-0",
+   "text": "This is bad! We have to hurry and help Dr. Luveno!"
+  },
+  {
+   "id": "G1-E052-001541-1",
+   "text": "But where could he be? We can't help him if we don't know where he is!"
+  },
+  {
+   "id": "G1-E052-001541-2",
+   "text": "I agree... Maybe the villagers can tell us something."
+  },
+  {
+   "id": "G1-E052-000C07-0",
+   "text": "Hey... how come we have to bring the Governor-general a cake, anyway? That guy must be a weirdo!"
+  },
+  {
+   "id": "G1-E052-000C07-1",
+   "text": "Myau, don't talk like that!"
+  },
+  {
+   "id": "G1-E052-000B7F-0",
+   "text": "Alisaaa! I wanna hurry and eat some cake! We're going straight over to Naula Cave."
+  },
+  {
+   "id": "G1-E052-000B7F-1",
+   "text": "That's Myau for you..."
+  },
+  {
+   "id": "G1-E052-001618-0",
+   "text": "This is bad! We have to hurry and help Dr. Luveno!"
+  },
+  {
+   "id": "G1-E052-001618-1",
+   "text": "But he's locked up in prison! It's gonna be swarming with those awful guards!"
+  },
+  {
+   "id": "G1-E052-001618-2",
+   "text": "That's a good point... We don't have too many options, do we?"
+  },
+  {
+   "id": "G1-E052-001618-3",
+   "text": "There may be something of use in Dr. Luveno's laboratory."
+  },
+  {
+   "id": "G1-E052-0014B2-0",
+   "text": "Where's Gothic Village?"
+  },
+  {
+   "id": "G1-E052-0014B2-1",
+   "text": "Don't hurt your brain, Myau, just follow us."
+  },
+  {
+   "id": "G1-E052-0014B2-2",
+   "text": "Tch, don't be such a crab...!"
+  },
+  {
+   "id": "G1-E052-001D6F-0",
+   "text": "Now we've gotta dig up some junk called Hapsby, right?"
+  },
+  {
+   "id": "G1-E052-001D6F-1",
+   "text": "Er...yeah. That's how I'd put it."
+  },
+  {
+   "id": "G1-E052-001955-0",
+   "text": "Hey... are we gonna work with that old galoot again?"
+  },
+  {
+   "id": "G1-E052-001955-1",
+   "text": "Yes, Myau. Dr. Luveno is the only person who can help us."
+  },
+  {
+   "id": "G1-E052-002A08-0",
+   "text": "Alisa... No, everybody, listen up!"
+  },
+  {
+   "id": "G1-E052-002A08-1",
+   "text": "You look pretty grim, Tyrone...what's wrong?"
+  },
+  {
+   "id": "G1-E052-002A08-2",
+   "text": "If I'm gonna play a part in takin' down La Shiec, I need to get the Laconian Axe outta Medusa's hands. My mind's still set on that! So... I need to start lookin' for the Shield of Perseus. I'm not gonna win against her without it. And, well..."
+  },
+  {
+   "id": "G1-E052-002A08-3",
+   "text": "Hehe... Take a breath. We're ready to start the search, right now!"
+  },
+  {
+   "id": "G1-E052-002A08-4",
+   "text": "Alisa..."
+  },
+  {
+   "id": "G1-E052-002A08-5",
+   "text": "Yeah! Don't act too tough there, bud."
+  },
+  {
+   "id": "G1-E052-002A08-6",
+   "text": "Everyone... I'm sorry. Thanks a ton."
+  },
+  {
+   "id": "G1-E052-002A08-7",
+   "text": "..."
+  },
+  {
+   "id": "G1-E052-004865-0",
+   "text": "We've made it to Dezoris. We should start exploring!"
+  },
+  {
+   "id": "G1-E052-004865-1",
+   "text": "Brr... I hate the cold...!"
+  },
+  {
+   "id": "G1-E052-004B1F-0",
+   "text": "Hey, will the Dezorians like us because of Granddad Tajim?"
+  },
+  {
+   "id": "G1-E052-004B1F-1",
+   "text": "...That's what I hope."
+  },
+  {
+   "id": "G1-E052-004B1F-2",
+   "text": "Whatever you do, don't believe 'em! Dezorians are known liars, every last one... That's how it's always been."
+  },
+  {
+   "id": "G1-E052-004B1F-3",
+   "text": "What a terrible thing to say. That's unlike you, Tyrone!"
+  },
+  {
+   "id": "G1-E052-004B1F-4",
+   "text": "There is truth to Tyrone's words, Alisa. Master's stories of the Native Dezorians are largely of his struggle to negotiate with them."
+  },
+  {
+   "id": "G1-E052-004B1F-5",
+   "text": "Lutz, not you, too..."
+  },
+  {
+   "id": "G1-E052-005AB0-0",
+   "text": "So, we can find the Laerma Tree on the Altiplano Plateau."
+  },
+  {
+   "id": "G1-E052-005AB0-1",
+   "text": "Yes... We need to raise the flame of the Eclipse Torch against it."
+  },
+  {
+   "id": "G1-E052-005AB0-2",
+   "text": "Then we'll get the thing that Myau's gonna need... for some reason."
+  },
+  {
+   "id": "G1-E052-005AB0-3",
+   "text": "I have doubts regarding this information's legitimacy."
+  },
+  {
+   "id": "G1-E052-003C4B-0",
+   "text": "Um...hey, Lutz... If you're going to see Tajim, I'll come with."
+  },
+  {
+   "id": "G1-E052-003C4B-1",
+   "text": "..."
+  },
+  {
+   "id": "G1-E052-003C4B-2",
+   "text": "I'm not fully sure of what's going on, but... we're your friends. Please, let us be there for you!"
+  },
+  {
+   "id": "G1-E052-003C4B-3",
+   "text": "And you know Alisa's good for her word! We're in this together, Lutz. Always."
+  },
+  {
+   "id": "G1-E052-003C4B-4",
+   "text": "Tyrone... Alisa, Myau... I thank you. I am determined!"
+  },
+  {
+   "id": "G1-E052-003C4B-5",
+   "text": "...Determined?"
+  },
+  {
+   "id": "G1-E052-003C4B-6",
+   "text": "Ah... My friends, would a small detour be permissible? I wish to guide us to Tajim's Cave."
+  },
+  {
+   "id": "G1-E052-002804-0",
+   "text": "A dragon... Maybe its bark is worse than its bite?"
+  },
+  {
+   "id": "G1-E052-0056CE-0",
+   "text": "So, Alisa... we're going to climb Baya Malay Tower on Palma. And we need to meet with someone called Damoah?"
+  },
+  {
+   "id": "G1-E052-0056CE-1",
+   "text": "Exactly. This crystal that La Shiec despises... it's caught my interest."
+  },
+  {
+   "id": "G1-E052-0056CE-2",
+   "text": "Mine, too. We're almost there... almost to the final battle with La Shiec."
+  },
+  {
+   "id": "G1-E052-005CE7-0",
+   "text": "These Laerma Berries... they smell just like that time...!"
+  },
+  {
+   "id": "G1-E052-005CE7-1",
+   "text": "\"That time\"...?"
+  },
+  {
+   "id": "G1-E052-005CE7-2",
+   "text": "When we fought the Mad Doctor! This is the same stuff that he used to mess with my head...!"
+  },
+  {
+   "id": "G1-E052-005CE7-3",
+   "text": "But Myau..."
+  },
+  {
+   "id": "G1-E052-005CE7-4",
+   "text": "I-It's okay! I think I can control myself now... It's not gonna be like before!"
+  },
+  {
+   "id": "G1-E052-005CE7-5",
+   "text": "Myau..."
+  },
+  {
+   "id": "G1-E052-005CE7-6",
+   "text": "You have matured over the course of our travels, Myau."
+  },
+  {
+   "id": "G1-E052-005CE7-7",
+   "text": "Myau, mature? Now that's a riot!"
+  },
+  {
+   "id": "G1-E052-005CE7-8",
+   "text": "Tyrone... I shall not dignify that with a response. After all, I'm not the Musk Cat I once was!"
+  },
+  {
+   "id": "G1-E052-005CE7-9",
+   "text": "Bah! You think you're high culture now, huh? Forget it. You'll always be the definition of \"childish\"!"
+  },
+  {
+   "id": "G1-E052-005CE7-10",
+   "text": "Ouch... You really know how to hit me right where it hurts!"
+  },
+  {
+   "id": "G1-E052-005CE7-11",
+   "text": "Hehe, I bet you two will always be thick as thieves."
+  },
+  {
+   "id": "G1-E052-0057FA-0",
+   "text": "The Air Castle... also known as the Castle in the Sky. If it lives up to its name, how're we going to get in?"
+  },
+  {
+   "id": "G1-E052-0057FA-1",
+   "text": "Hmm... Maybe we can fly closer using the \"Luveno\"?"
+  },
+  {
+   "id": "G1-E052-0057FA-2",
+   "text": "Negative. Machines react variously to gravitational fields. The probability of a malfunction occurring is high."
+  },
+  {
+   "id": "G1-E052-0057FA-3",
+   "text": "Tch... If we can't use machines when we need 'em most, then what good are they?"
+  },
+  {
+   "id": "G1-E052-0057FA-4",
+   "text": "...I apologize."
+  },
+  {
+   "id": "G1-E052-006272-0",
+   "text": "This is Damoah's Crystal..."
+  },
+  {
+   "id": "G1-E052-006272-1",
+   "text": "With this, we can kick La Shiec's ass!"
+  },
+  {
+   "id": "G1-E052-006272-2",
+   "text": "You're damn right, little buddy!"
+  },
+  {
+   "id": "G1-E052-006272-3",
+   "text": "An ass-kicking that is long overdue."
+  },
+  {
+   "id": "G1-E052-006272-4",
+   "text": "Ha! Couldn't have said it better myself!"
+  },
+  {
+   "id": "G1-E052-00044A-0",
+   "text": "Now I have a Road Pass... I can probably board a flight to Motavia. Back to the Spaceport for me."
+  },
+  {
+   "id": "G1-E052-0004C2-0",
+   "text": "Oh, that's right... I need a Passport to fly. Good thing the Passport Administration Office is close."
+  },
+  {
+   "id": "G1-E052-00053A-0",
+   "text": "Alright... time to find that merchant in Paseo, and ask him about that talking animal!"
+  },
+  {
+   "id": "G1-E052-000D05-0",
+   "text": "Y'know, Alisa... I'm starting to think that Shortcake might actually make for a bad gift. Let me just..."
+  },
+  {
+   "id": "G1-E052-000D05-1",
+   "text": "Not a chance! You and I both know that this gift is for the Governor-general."
+  },
+  {
+   "id": "G1-E052-000D05-2",
+   "text": "Tch...what a bummer!"
+  },
+  {
+   "id": "G1-E052-000887-0",
+   "text": "So, Tyrone... what do you need to do in Eppi Village?"
+  },
+  {
+   "id": "G1-E052-000887-1",
+   "text": "Hmm... I wanted to meet with the elder, Hashim."
+  },
+  {
+   "id": "G1-E052-000887-2",
+   "text": "You think he can help us get rid of La Shiec?"
+  },
+  {
+   "id": "G1-E052-000887-3",
+   "text": "For what it's worth, I do! Let's go."
+  },
+  {
+   "id": "G1-E052-00097C-0",
+   "text": "I think I need a summary. Hashim's Key is in...Camineet's North Warehouse."
+  },
+  {
+   "id": "G1-E052-00097C-1",
+   "text": "Sounds about right."
+  },
+  {
+   "id": "G1-E052-00097C-2",
+   "text": "There's also Mary in Parolit. We gotta ask her where we can eat some tasty cake."
+  },
+  {
+   "id": "G1-E052-00097C-3",
+   "text": "\"Eat\" doesn't sound right... but I think I understand now. Let's get this taken care of!"
+  },
+  {
+   "id": "G1-E052-0017C3-0",
+   "text": "O Almighty Doooc! Where are you?"
+  },
+  {
+   "id": "G1-E052-0019DE-0",
+   "text": "Tch, that old galoot is practically abusive! It's gotta be really hard for his assistant. I'd never work for that geezer..."
+  },
+  {
+   "id": "G1-E052-001DEA-0",
+   "text": "Okay... So, we're gonna melt scrap metal, right? Easy as pie!"
+  },
+  {
+   "id": "G1-E052-001DEA-1",
+   "text": "Right, and we'll do that...how, exactly?"
+  },
+  {
+   "id": "G1-E052-001DEA-2",
+   "text": "We can...um..."
+  },
+  {
+   "id": "G1-E052-001E89-0",
+   "text": "We'll melt the scrap with Polymeteral! Easy as pie!"
+  },
+  {
+   "id": "G1-E052-001E89-1",
+   "text": "...Perhaps."
+  },
+  {
+   "id": "G1-E052-002C69-0",
+   "text": "Of course Sopia's surrounded by poison gas... We'll have to take care of that somehow."
+  },
+  {
+   "id": "G1-E052-0030A5-0",
+   "text": "Now we can reach Sopia, right?"
+  },
+  {
+   "id": "G1-E052-0030A5-1",
+   "text": "Oh, hell yeah... The Shield of Perseus is so close!"
+  },
+  {
+   "id": "G1-E052-0030A5-2",
+   "text": "Wait a minute...isn't Sopia a village of Native Motavians? They speak a whole other language!"
+  },
+  {
+   "id": "G1-E052-0030A5-3",
+   "text": "Hehehe... We might find something for sale at Drasgow's supply shop."
+  },
+  {
+   "id": "G1-E052-0030A5-4",
+   "text": "...Indeed."
+  },
+  {
+   "id": "G1-E052-0036D7-0",
+   "text": "Is something wrong, Lutz? What's on your mind?"
+  },
+  {
+   "id": "G1-E052-0036D7-1",
+   "text": "Nothing..."
+  },
+  {
+   "id": "G1-E052-0036D7-2",
+   "text": "Is it about that guy called Tajim?"
+  },
+  {
+   "id": "G1-E052-0036D7-3",
+   "text": "If I remember right... you're his favored acolyte, yeah? So, what's the deal?"
+  },
+  {
+   "id": "G1-E052-0036D7-4",
+   "text": "...Hmph! If I say nothing is wrong, you should simply believe my words. Would you leave the subject be?"
+  },
+  {
+   "id": "G1-E052-0036D7-5",
+   "text": "What the heck? There's no reason to cop an attitude! Alisa! Lutz is being mean...!"
+  },
+  {
+   "id": "G1-E052-0036D7-6",
+   "text": "Myau! Lutz can keep some things private... Let's leave him alone for now. Okay?"
+  },
+  {
+   "id": "G1-E052-0036D7-7",
+   "text": "But... But he's not being a good friend!"
+  },
+  {
+   "id": "G1-E052-0036D7-8",
+   "text": "I am your \"friend\"...?"
+  },
+  {
+   "id": "G1-E052-0060BE-0",
+   "text": "It's been a while since we last saw the elder, hasn't it?"
+  },
+  {
+   "id": "G1-E052-0060BE-1",
+   "text": "I really wanna check in on him..."
+  },
+  {
+   "id": "G1-E052-006593-0",
+   "text": "Wh-Where did the Governor-general go?"
+  },
+  {
+   "id": "G1-E052-006593-1",
+   "text": "He's gone... What in the name of Algol is going on?"
+  },
+  {
+   "id": "G1-E052-006593-2",
+   "text": "There is a dark aura surrounding all of this..."
+  },
+  {
+   "id": "G1-E052-006593-3",
+   "text": "Hmm... I ain't sure about that, but there is somethin' fishy goin' on."
+  },
+  {
+   "id": "G1-E013-0019C0-0",
+   "text": "A traveler from Camineet, how rare! By chance, have you met my older brothers, Uno and Dos? Say hello for me if you would, please?"
+  },
+  {
+   "id": "G1-E002-003A3F-0",
+   "text": "Hm? You found Tres? It's good to know he's doing well... You know, there are ten of us Numeros siblings. We're scattered across Algol, having lost contact over the years. I miss getting us together sometimes, you know? But I feel a lot better knowing about Tres! Here, as a token of my thanks, have 1000 meseta."
+  },
+  {
+   "id": "G1-E002-003E88-0",
+   "text": "Huh? What, Tres? Umm...did I have another brother...? Oh, right, I have ten siblings. Some of them I haven't seen since I was born. If you run into more of the Numeros family, be sure to drop my name! Here, this is a thank-you of 1000 meseta. Please accept it."
+  },
+  {
+   "id": "G1-E013-001AD6-0",
+   "text": "So you've met with Uno and Dos? Did you mention me? Good, good, I'm glad. It must've been a long trip; as thanks, please take this gift of 1000 meseta."
+  },
+  {
+   "id": "G1-E013-001B7B-0",
+   "text": "By the way...I have a little sister in Abion that I've never met. If you ever head that way, could you tell her about me? I'd appreciate it."
+  },
+  {
+   "id": "G1-E016-00378D-0",
+   "text": "'Scuse me. You're Seis Numeros, right? Are you related to Tres?"
+  },
+  {
+   "id": "G1-E016-00378D-1",
+   "text": "Tres...? I have no idea who that is. Unless... Wait a minute, are you talking about my older brother?!"
+  },
+  {
+   "id": "G1-E016-00378D-2",
+   "text": "Tres told us that he's always wanted to meet his younger sister. What do you think about that?"
+  },
+  {
+   "id": "G1-E016-00378D-3",
+   "text": "Thank you... Before my mother died, she told me I have four older brothers. But I have no idea of their whereabouts or occupations. Um, by chance, do you know...?"
+  },
+  {
+   "id": "G1-E016-00378D-4",
+   "text": "We've met three of 'em... Tres lives in Bartevo Village, while Uno and Dos live in the Camineet Residential District!"
+  },
+  {
+   "id": "G1-E016-00378D-5",
+   "text": "I'm so glad you told me! I'll have to go and find them someday. Please, would you accept this?"
+  },
+  {
+   "id": "G1-E003-001B80-0",
+   "text": "...?! That ring...it's just like my sister's. Where'd you get that?"
+  },
+  {
+   "id": "G1-E003-001B80-1",
+   "text": "It was a gift from our friend in Abion, Seis Numeros."
+  },
+  {
+   "id": "G1-E003-001B80-2",
+   "text": "Now it makes sense! You see, I'm her brother, Nueve!"
+  },
+  {
+   "id": "G1-E003-001B80-3",
+   "text": "That was my next guess... She's doing alright, if you wanted to know."
+  },
+  {
+   "id": "G1-E003-001B80-4",
+   "text": "Thank you...I've been worried. The Numeros family have all lost track of each other. So, she lives in Abion... There's no question...you've earned a reward. This is 3000 meseta. Take it, please."
+  },
+  {
+   "id": "G1-E033-0023AF-0",
+   "text": "So, you're a group of travelers, right? Are you going across Algol? I have a favor I wanted to ask of you..."
+  },
+  {
+   "id": "G1-E033-0023AF-1",
+   "text": "...What do you need?"
+  },
+  {
+   "id": "G1-E033-0023AF-2",
+   "text": "I have a younger brother named Ocho... If you run into him, tell him that his sister Siete said hi."
+  },
+  {
+   "id": "G1-E033-0023AF-3",
+   "text": "Oh, that's all...? You got it! Ocho, right?"
+  },
+  {
+   "id": "G1-E033-0023AF-4",
+   "text": "Yeah, thanks... He and I were separated, and I never knew where to start looking for him."
+  },
+  {
+   "id": "G1-E033-0023AF-5",
+   "text": "Don't you worry! We'll find him!"
+  },
+  {
+   "id": "G1-E040-0018AB-0",
+   "text": "Hey buddy, do you know a woman named Siete?"
+  },
+  {
+   "id": "G1-E040-0018AB-1",
+   "text": "Hm? You mean my sister?"
+  },
+  {
+   "id": "G1-E040-0018AB-2",
+   "text": "Alright... it looks like we found her brother!"
+  },
+  {
+   "id": "G1-E040-0018AB-3",
+   "text": "She lives in Uzo Village now. She wanted us to say hi."
+  },
+  {
+   "id": "G1-E040-0018AB-4",
+   "text": "I see... So, Siete ended up on Motavia. I've worried about her every day since we were separated. Thank you so much for the good news! As you continue your journey, please stay alert. And I have to show my sincerest gratitude... Please accept these 3000 meseta!"
+  },
+  {
+   "id": "G1-E019-000D8D-0",
+   "text": "Excuse me, are the four of you from the mainland? This is a long shot, but have you been to the Parolit Residential District...?"
+  },
+  {
+   "id": "G1-E019-000D8D-1",
+   "text": "You're about to ask if we know Nueve, aren't you?"
+  },
+  {
+   "id": "G1-E019-000D8D-2",
+   "text": "Uh, yes... he's my little brother. But how...?"
+  },
+  {
+   "id": "G1-E019-000D8D-3",
+   "text": "Hehehe... Let's just say you're not the first Numeros we've met!"
+  },
+  {
+   "id": "G1-E019-000D8D-4",
+   "text": "That makes sense... How is my brother?"
+  },
+  {
+   "id": "G1-E019-000D8D-5",
+   "text": "He's doing awesome for himself!"
+  },
+  {
+   "id": "G1-E019-000D8D-6",
+   "text": "Thank you... That's such a weight off my shoulders! When peace comes, I'll have to visit him right away... Oh! Where are my manners? I don't have much, but I insist you take some money. Is 2000 meseta okay?"
+  },
+  {
+   "id": "G1-E002-00359F-0",
+   "text": "And you want to give me this book because...?"
+  },
+  {
+   "id": "G1-E002-00359F-1",
+   "text": "Because... I've never needed something like this."
+  },
+  {
+   "id": "G1-E002-00359F-2",
+   "text": "Yeah! But it's perfect for you, Sharissa!"
+  },
+  {
+   "id": "G1-E002-003651-0",
+   "text": "Well...in that case, I'll take it! I'd like to buy it off you, if that's alright. Would 5000 meseta make for a fair trade?"
+  },
+  {
+   "id": "G1-E013-001CC2-0",
+   "text": "Know what peacetime means? It's time to plan a Numeros family reunion!"
+  },
+  {
+   "id": "G1-E052-0001E4-0",
+   "text": "Shion, the Port City... Maybe I can find a lead on Tyrone."
+  },
+  {
+   "id": "G1-E052-000CA0-0",
+   "text": "Um, Alisa... you said that Camineet is where we can find Hashim's Key, right?"
+  },
+  {
+   "id": "G1-E052-000DFF-0",
+   "text": "Hey, what do you think the Governor-general is like? Well, Alisa?"
+  },
+  {
+   "id": "G1-E052-00107D-0",
+   "text": "Geeet ready, Luuutz...! Yeah, yeah, he can't hear me... He's studying in Mahal Cave."
+  },
+  {
+   "id": "G1-E052-001745-0",
+   "text": "Dr. Luveno's locked in Triada Prison... We need to save him, quickly!"
+  },
+  {
+   "id": "G1-E052-001745-1",
+   "text": "Yes... We mustn't delay."
+  },
+  {
+   "id": "G1-E052-0023A6-0",
+   "text": "We should return to Dr. Luveno."
+  },
+  {
+   "id": "G1-E052-0023A6-1",
+   "text": "Ugh... Do we have to go see that old galoot? I've had enough of him..."
+  },
+  {
+   "id": "G1-E052-0023A6-2",
+   "text": "Don't start. We..."
+  },
+  {
+   "id": "G1-E052-0023A6-3",
+   "text": "...need the doc's help, and I know \"damn well\", right? Let's just get this over with!"
+  },
+  {
+   "id": "G1-E052-002374-0",
+   "text": "Let's start looking for Hapsby!"
+  },
+  {
+   "id": "G1-E052-002D2E-0",
+   "text": "First, we'll need some Gas Masks! Let's get going to Drasgow City."
+  },
+  {
+   "id": "G1-E052-002D2E-1",
+   "text": "To get there... we'll need something called a FlowMover, I think?"
+  },
+  {
+   "id": "G1-E052-002D2E-2",
+   "text": "Maybe we can find that broken one in Bartevo Village?"
+  },
+  {
+   "id": "G1-E052-002D2E-3",
+   "text": "Worth a shot! Let's go!"
+  },
+  {
+   "id": "G1-E052-002D2E-4",
+   "text": "...Yes."
+  },
+  {
+   "id": "G1-E052-002FD4-0",
+   "text": "We'll need some Gas Masks! Let's get going..."
+  },
+  {
+   "id": "G1-E052-002FD4-1",
+   "text": "...to Drasgow City, right?"
+  },
+  {
+   "id": "G1-E052-002FD4-2",
+   "text": "...Yep!"
+  },
+  {
+   "id": "G1-E052-0031FA-0",
+   "text": "Now we can reach Sopia, right?"
+  },
+  {
+   "id": "G1-E052-0031FA-1",
+   "text": "Oh, hell yeah... The Shield of Perseus is so close!"
+  },
+  {
+   "id": "G1-E052-0031FA-2",
+   "text": "Is it really gonna be that simple?"
+  },
+  {
+   "id": "G1-E052-0031FA-3",
+   "text": "...Possibly."
+  },
+  {
+   "id": "G1-E052-0042EF-0",
+   "text": "Tyrone... it's finally time to take on Medusa's Temple, isn't it?"
+  },
+  {
+   "id": "G1-E052-0042EF-1",
+   "text": "Yeah... Today, I reclaim my honor. I'm coming for you, Medusa!"
+  },
+  {
+   "id": "G1-E052-0042EF-2",
+   "text": "Tyrone... are you a secret badass...?"
+  },
+  {
+   "id": "G1-E052-005662-0",
+   "text": "Shake a leg to Corona Tower, people!"
+  },
+  {
+   "id": "G1-E052-005662-1",
+   "text": "Hehe... Now you can't seem to calm down!"
+  },
+  {
+   "id": "G1-E052-0061F4-0",
+   "text": "It sounds like we'll need Damoah's Crystal in order to beat La Shiec."
+  },
+  {
+   "id": "G1-E052-0061F4-1",
+   "text": "Hmm, seems that way..."
+  },
+  {
+   "id": "G1-E052-006136-0",
+   "text": "Is everyone ready? Up next, to Baya Malay Knoll!"
+  },
+  {
+   "id": "G1-E052-006136-1",
+   "text": "Hmm... The end will start after we go through Torua Gate."
+  },
+  {
+   "id": "G1-E052-006136-2",
+   "text": "Aah...my fur is standing on end!"
+  },
+  {
+   "id": "G1-E052-0067C0-0",
+   "text": "I don't understand...what's happening?"
+  },
+  {
+   "id": "G1-E052-0067C0-1",
+   "text": "I'm worried about the Governor-general! Let's check out the Palace..."
+  },
+  {
+   "id": "G1-E002-001280-0",
+   "text": "Nero... Whenever I come home, it's so hard to believe you're dead. I can still hear your voice, even now..."
+  },
+  {
+   "id": "G1-E002-0012FA-0",
+   "text": "Nero, I... I'll do my best! Please watch over me."
+  },
+  {
+   "id": "G1-E002-001339-0",
+   "text": "Wow... This is your place, Alisa? You can really tell that a girl lives here!"
+  },
+  {
+   "id": "G1-E002-001339-1",
+   "text": "What's that supposed to mean?"
+  },
+  {
+   "id": "G1-E002-001339-2",
+   "text": "Hehehe... I'm just kidding."
+  },
+  {
+   "id": "G1-E002-0013E8-0",
+   "text": "..."
+  },
+  {
+   "id": "G1-E002-0013E8-1",
+   "text": "Is something wrong, Tyrone?"
+  },
+  {
+   "id": "G1-E002-0013E8-2",
+   "text": "Uh, no. Um. Well... It's, uh, the first time I've been to a lady's house..."
+  },
+  {
+   "id": "G1-E002-0013E8-3",
+   "text": "Tyrone... are you embarrassed?"
+  },
+  {
+   "id": "G1-E002-0014AD-0",
+   "text": "..."
+  },
+  {
+   "id": "G1-E002-0014AD-1",
+   "text": "I know it looks bad in here... You don't need to stare!"
+  },
+  {
+   "id": "G1-E002-0014AD-2",
+   "text": "No, Alisa, I meant no harm..."
+  },
+  {
+   "id": "G1-E002-0014AD-3",
+   "text": "When Nero was alive, it was a lot messier than this. We'd argue all the time about whose turn it was to clean... Now it's only a fond memory."
+  },
+  {
+   "id": "G1-E002-0014AD-4",
+   "text": "Alisa..."
+  },
+  {
+   "id": "G1-E002-0015DF-0",
+   "text": "Nero... what would you say if you could see me now? Don't worry... I'm making my way...I have friends I can count on. Keep watching over me, please?"
+  },
+  {
+   "id": "G1-E002-0015DF-1",
+   "text": "Alisa, do you need some time alone?"
+  },
+  {
+   "id": "G1-E002-0015DF-2",
+   "text": "Hmm? No, I'm okay. Let's get going..."
+  },
+  {
+   "id": "G1-E002-0016E6-0",
+   "text": "Nero...you always used to say, \"Nothing beats a friend you can count on\". I think I finally understand what that means..."
+  },
+  {
+   "id": "G1-E002-00176D-0",
+   "text": "Nero. It's here...the final confrontation with La Shiec. We'll need all the courage and strength you can give us. Please...!"
+  },
+  {
+   "id": "G1-E002-0017FA-0",
+   "text": "Nero... I-I... It's done! I did it! La Shiec is dead...Nero... N-Nero...!"
+  },
+  {
+   "id": "G1-E002-0017FA-1",
+   "text": "Alisa...are you okay?"
+  },
+  {
+   "id": "G1-E002-002928-0",
+   "text": "Oh, Alisa... I'm so sorry about Nero..."
+  },
+  {
+   "id": "G1-E002-002928-1",
+   "text": "..."
+  },
+  {
+   "id": "G1-E002-002928-2",
+   "text": "...So, you're leaving? I know I can't stop you, and how angry you must be, too... But... if you're hurt, you can come to me. Do you need any mending?"
+  },
+  {
+   "id": "G1-E002-002AA1-0",
+   "text": "Hello there, Alisa. You aren't injured, are you?"
+  },
+  {
+   "id": "G1-E002-002B3B-0",
+   "text": "Wonders never cease with you, Alisa. I think you've made Nero proud."
+  },
+  {
+   "id": "G1-E002-002A12-0",
+   "text": "Come and see me if you need any medical attention. Good old Suelo will patch you up, right as rain. Don't push yourself too hard..."
+  },
+  {
+   "id": "G1-E002-002ADD-0",
+   "text": "Come and see me if you need any medical attention. Don't push yourself too hard..."
+  },
+  {
+   "id": "G1-E002-002B8B-0",
+   "text": "Keep yourself safe, you hear me? After all, you've restored peace to Algol."
+  },
+  {
+   "id": "G1-E002-002FAC-0",
+   "text": "Try to keep your head down. Martial law has been declared in Camineet."
+  },
+  {
+   "id": "G1-E002-003000-0",
+   "text": "You must be boiling with rage, but... try to remain inconspicuous."
+  },
+  {
+   "id": "G1-E002-00304C-0",
+   "text": "Psst, keep quiet... Word's going around that La Shiec has caught wind of you. He's going to close down the Spaceports."
+  },
+  {
+   "id": "G1-E002-0030D0-0",
+   "text": "Thank you so much, heroes! You really did it, didn't you? Algol applauds your efforts."
+  },
+  {
+   "id": "G1-E002-0018E4-0",
+   "text": "Hey, hey...is that you, Alisa? You have my deepest sympathies for your loss. Hang in there...it'll hurt less over time. Oh yeah, I heard you're going on a trip. If you need any advice, just ask. I know a thing or two about adventuring."
+  },
+  {
+   "id": "G1-E002-001A5C-0",
+   "text": "I know this is common sense, but... you'll need keys to open any locked doors you find."
+  },
+  {
+   "id": "G1-E002-0019DD-0",
+   "text": "When you're traveling, make sure to chat up the locals, and be thorough. It's crucial for finding your way around!"
+  },
+  {
+   "id": "G1-E002-001ABF-0",
+   "text": "So, I've heard you're taking on La Shiec. Everyone in the district is whispering about it! But is it true?"
+  },
+  {
+   "id": "G1-E002-001ABF-1",
+   "text": "It sure is! We can't leave that guy in charge! Hehehe..."
+  },
+  {
+   "id": "G1-E002-001B7C-0",
+   "text": "Goodness... The heroine and her party have returned to us. No words will ever express my gratitude..."
+  },
+  {
+   "id": "G1-E002-001B7C-1",
+   "text": "Hehe, you're right about that, buddy! ...Just kidding!"
+  },
+  {
+   "id": "G1-E002-00387F-0",
+   "text": "Some caves and dungeons are pitch black, but you can find your way through if you have a Searchlight. Huh, you don't know where to buy Searchlights? You get them from the supply shop. Hmm...being a young girl, I guess you wouldn't be familiar with this stuff. You have a lot to learn... I'd like to go with you, but with martial law, that's easier said than done."
+  },
+  {
+   "id": "G1-E002-003808-0",
+   "text": "I heard that something's hidden in the old North Warehouse. It's a bit of a maze, though...kinda spooky."
+  },
+  {
+   "id": "G1-E002-003A04-0",
+   "text": "Wow, a journey across space. You're pretty great!"
+  },
+  {
+   "id": "G1-E002-003B83-0",
+   "text": "Good luck in your fight against La Shiec!"
+  },
+  {
+   "id": "G1-E002-003BB6-0",
+   "text": "You routed out La Shiec... I never thought we'd see the day! Thank you for that."
+  },
+  {
+   "id": "G1-E002-0031FC-0",
+   "text": "Hi there. The name's Sharissa. I'm a traveling merchant from Motavia. It seems like everyone here is a nervous wreck... And now it sounds like I'm gonna be stuck here for a while; my customers say that the guards killed a man for treason. You should watch yourself out there."
+  },
+  {
+   "id": "G1-E002-003321-0",
+   "text": "You wanna know about Shion...? It's great for sales, I can tell you that! All sorts of things are traded in the Port City, and it used to be even better than it is now! It's worth seeing."
+  },
+  {
+   "id": "G1-E002-0033F4-0",
+   "text": "From here, Shion is on the east coast."
+  },
+  {
+   "id": "G1-E002-00342D-0",
+   "text": "You're hopping on a flight to Motavia? That sounds nice...I miss Paseo."
+  },
+  {
+   "id": "G1-E002-003487-0",
+   "text": "Uuugh, I hate being stuck here! Why did the Spaceport close?! The cherry on top is the emotional distress. I'm just a lady traveler...I didn't sign up for this!"
+  },
+  {
+   "id": "G1-E002-0036DA-0",
+   "text": "You're on a quest to take down La Shiec, right? I make it a point to stay out of risky business, but... any enemy of his is a friend of mine!"
+  },
+  {
+   "id": "G1-E002-00353B-0",
+   "text": "The Spaceport is reopening? I can finally go back to Motavia! Thank you so much."
+  },
+  {
+   "id": "G1-E002-003CA0-0",
+   "text": "This is Camineet. Parolit is southwest of here. ...But you already knew that, didn't you?"
+  },
+  {
+   "id": "G1-E002-003D0B-0",
+   "text": "The district exit is to the east... The Spaceport is to the west. Then there's the abandoned North Warehouse. In the past, I heard it stored precious jewels and treasures. I wonder if anything's still there...?"
+  },
+  {
+   "id": "G1-E002-003F9A-0",
+   "text": "La Shiec is marshalling his strongest troops. He's trying to cut you down! Don't give in!"
+  },
+  {
+   "id": "G1-E002-003FFD-0",
+   "text": "Unbelievable...La Shiec's dead at last! Thank you so much..."
+  },
+  {
+   "id": "G1-E002-0042AE-0",
+   "text": "Hey! You can leave the district, but don't cry to us when the monsters rip you to shreds!"
+  },
+  {
+   "id": "G1-E002-004340-0",
+   "text": "I'm just doing my job, ma'am... only following orders!"
+  },
+  {
+   "id": "G1-E002-004258-0",
+   "text": "Hmph... You don't have a death wish, do you? Then you'd better stay quiet!"
+  },
+  {
+   "id": "G1-E002-004382-0",
+   "text": "We must follow His Excellency's command above all. If we don't, we'll be replaced by Robotcops! None of us can stand it."
+  },
+  {
+   "id": "G1-E002-004088-0",
+   "text": "Get out of here."
+  },
+  {
+   "id": "G1-E002-0040A4-0",
+   "text": "Without a Road Pass, access is denied."
+  },
+  {
+   "id": "G1-E002-004438-0",
+   "text": "Hey! Are you stepping out of line?!"
+  },
+  {
+   "id": "G1-E002-004140-0",
+   "text": "Stop, stop! You need a Road Pass to get through here."
+  },
+  {
+   "id": "G1-E002-004186-0",
+   "text": "Hey! Leave now, or face arrest for treason."
+  },
+  {
+   "id": "G1-E002-0040DB-0",
+   "text": "Alright, go on in!"
+  },
+  {
+   "id": "G1-E002-001D08-0",
+   "text": "Hmm... Do you know about the Algol Solar System?"
+  },
+  {
+   "id": "G1-E002-001D72-0",
+   "text": "...Then it looks like I have something to teach you. The Sun hangs in the center of the System. We live on Palma, the first planet. Motavia, the second planet, is a vast, arid desert. Colonization efforts began in 183 AW. About 100 years after that, the construction of an experimental colony began on the third planet, Dezoris. The three together make up the Algol Solar System. Just as Palma is known as the green planet, Motavia is the sand planet, and Dezoris, the ice planet. Well? Wasn't that useful?"
+  },
+  {
+   "id": "G1-E002-001D44-0",
+   "text": "Ah, then I won't keep you. Goodbye!"
+  },
+  {
+   "id": "G1-E003-0008D8-0",
+   "text": "This is the Parolit Residential District. Martial law has been declared! Try not to stand out."
+  },
+  {
+   "id": "G1-E003-000947-0",
+   "text": "You should check out the equipment and supply shops. They sell essentials for a long adventure. You'll need to grab some!"
+  },
+  {
+   "id": "G1-E003-0009CD-0",
+   "text": "Aww, what a cute pet! What's its name?"
+  },
+  {
+   "id": "G1-E003-0009CD-1",
+   "text": "Me, a pet?! You're outta your mind!"
+  },
+  {
+   "id": "G1-E003-0009CD-2",
+   "text": "...?! It can talk? That's so cool!"
+  },
+  {
+   "id": "G1-E003-0009CD-3",
+   "text": "For the love of...! Do you not have ears, or what?!"
+  },
+  {
+   "id": "G1-E003-0009CD-4",
+   "text": "Aww... I've just gotta get one of these!"
+  },
+  {
+   "id": "G1-E003-000ADD-0",
+   "text": "Hey, hey... Where can I buy a pet like yours?"
+  },
+  {
+   "id": "G1-E003-000ADD-1",
+   "text": "I'm sorry... Myau isn't a pet. He's one of my friends... and he isn't for sale!"
+  },
+  {
+   "id": "G1-E003-000B75-0",
+   "text": "Hiii there, li'l Myau!"
+  },
+  {
+   "id": "G1-E003-000B75-1",
+   "text": "B-Back off!"
+  },
+  {
+   "id": "G1-E003-000B75-2",
+   "text": "Li'l Myau...wanna play? Next time, you should visit me all by yourself."
+  },
+  {
+   "id": "G1-E003-000C07-0",
+   "text": "Oh, congratulations, li'l Myau! You really can do anything, can't you? I just wanna pick you up and squeeze you tight until you burst!"
+  },
+  {
+   "id": "G1-E003-000C07-1",
+   "text": "You have officially gone off your rocker..."
+  },
+  {
+   "id": "G1-E003-0003F0-0",
+   "text": "Be careful if you're going outside the district! The forest, in particular, is teeming with terrible monsters."
+  },
+  {
+   "id": "G1-E003-00046A-0",
+   "text": "You want to get a Road Pass, do you? I can't help you there. All I know is that it requires \"authorized permission\". It sounds pretty hopeless!"
+  },
+  {
+   "id": "G1-E003-00050B-0",
+   "text": "Hmm... Well, if your need is urgent, maybe you should ask around the port city. The man who runs the supply shop might have something to say about Road Passes. Try talking to him."
+  },
+  {
+   "id": "G1-E003-0005D2-0",
+   "text": "I see you have your Road Pass. Are you going to get back to traveling? Martial law won't make that easy... and as for interplanetary travel, all bets are off."
+  },
+  {
+   "id": "G1-E003-000682-0",
+   "text": "Have you heard? The Spaceport is officially offline."
+  },
+  {
+   "id": "G1-E003-000682-1",
+   "text": "Hehehe... No big deal! We have our very own \"Luveno\"."
+  },
+  {
+   "id": "G1-E003-000709-0",
+   "text": "\"Luveno\"? Do you mean you have a spaceship created by THE Dr. Luveno?"
+  },
+  {
+   "id": "G1-E003-000709-1",
+   "text": "Why, of course... Dr. Gramps is a good pal of ours!"
+  },
+  {
+   "id": "G1-E003-00079B-0",
+   "text": "There's a rumor going around lately. It says that La Shiec has fallen. Is there any truth in that...?"
+  },
+  {
+   "id": "G1-E003-00079B-1",
+   "text": "We guarantee it! And you can believe us, right?"
+  },
+  {
+   "id": "G1-E003-000DA4-0",
+   "text": "Don't go near the cave down south! That's where the gruesome demoness Medusa makes her home."
+  },
+  {
+   "id": "G1-E003-000E10-0",
+   "text": "What?! Have I seen her? Who, you mean Medusa? What are you talking about?! Of course not! Anyone who looks into her eyes turns to stone."
+  },
+  {
+   "id": "G1-E003-000E10-1",
+   "text": "Then how could you even know about her?!"
+  },
+  {
+   "id": "G1-E003-000E10-2",
+   "text": "W-Well, I...um. I mean, sure, nobody has seen her, but... she's still turning people into statues! It's true."
+  },
+  {
+   "id": "G1-E003-000F5A-0",
+   "text": "See for yourself, then! Go south of the districts to reach Medusa's Cave. I've heard that there might still be a statue there."
+  },
+  {
+   "id": "G1-E003-000FE7-0",
+   "text": "What?! You were petrified? Hahaha...petrified of what? It can't be Medusa; she doesn't exist. Do you really believe everything you hear?"
+  },
+  {
+   "id": "G1-E003-000FE7-1",
+   "text": "..."
+  },
+  {
+   "id": "G1-E003-000FE7-2",
+   "text": "But she's real! Tyrone and I saw Medusa with our own eyes!"
+  },
+  {
+   "id": "G1-E003-000FE7-3",
+   "text": "Suuure, little guy. Whatever you say...hehe..."
+  },
+  {
+   "id": "G1-E003-001119-0",
+   "text": "What?! You're telling me that you killed Medusa? ... I get what's going on... You must have Medusa Syndrome. I figured this would happen... Long journeys can cause a lot of emotional distress! You can read about it in The Lady Traveler."
+  },
+  {
+   "id": "G1-E003-001354-0",
+   "text": "Heyyyy, my warrior best friends! You're going to kill La Shiec? Simply remarkable...I'm so glad we're friends."
+  },
+  {
+   "id": "G1-E003-001354-1",
+   "text": "Alisa... since when are we his friends?"
+  },
+  {
+   "id": "G1-E003-001402-0",
+   "text": "Heyyyy, my warrior best friends! You've killed La Shiec? Simply remarkable...I'm so glad we're friends."
+  },
+  {
+   "id": "G1-E003-001402-1",
+   "text": "Alisa... since when are we his friends?"
+  },
+  {
+   "id": "G1-E003-00222C-0",
+   "text": "East of the district is a port city called Shion. Before all this, it used to be bustling with trade."
+  },
+  {
+   "id": "G1-E003-0022A3-0",
+   "text": "Here's some life-saving advice: if you ever go to Shion, keep off of the southern peninsula. You don't want to go messing around in Iala Cave."
+  },
+  {
+   "id": "G1-E003-0023AE-0",
+   "text": "I've heard you dethroned La Shiec. You four are our heroes! Thank you!"
+  },
+  {
+   "id": "G1-E003-001970-0",
+   "text": "You can ride the space shuttle to Motavia from the Spaceport. It should take you to Paseo, the Capital City."
+  },
+  {
+   "id": "G1-E003-0019F0-0",
+   "text": "The Governor-general rules Motavia from Paseo. I've heard he's not an easy man to meet."
+  },
+  {
+   "id": "G1-E003-001A57-0",
+   "text": "You met the Governor-general? Really?! You guys are something else!"
+  },
+  {
+   "id": "G1-E003-001A57-1",
+   "text": "Eh...! It's no big deal."
+  },
+  {
+   "id": "G1-E003-001ACD-0",
+   "text": "Hey, guys... Dr. Luveno made you a spaceship, right?"
+  },
+  {
+   "id": "G1-E003-001ACD-1",
+   "text": "I mean, I guess he did..."
+  },
+  {
+   "id": "G1-E003-001B34-0",
+   "text": "You've defeated La Shiec...? Really?"
+  },
+  {
+   "id": "G1-E003-001B34-1",
+   "text": "Eh...! We did."
+  },
+  {
+   "id": "G1-E003-002039-0",
+   "text": "Gothic Village? It's west of the residential districts. I've heard you can get there from the Spaceport by taking the underground Gothic Pass. Watch yourselves down there."
+  },
+  {
+   "id": "G1-E003-001E40-0",
+   "text": "Tyrone? Never heard of him... Is he cute?"
+  },
+  {
+   "id": "G1-E003-001E75-0",
+   "text": "Eww! You're Tyrone? Gross, I hate muscle men! Not a chance, bucko...bye!"
+  },
+  {
+   "id": "G1-E003-001E75-1",
+   "text": "Wh-What? I don't even know you."
+  },
+  {
+   "id": "G1-E003-001EFB-0",
+   "text": "...?! Oh wow... Who is THAT?"
+  },
+  {
+   "id": "G1-E003-001EFB-1",
+   "text": "...?"
+  },
+  {
+   "id": "G1-E003-001EFB-2",
+   "text": "You've...swept me off my feet... The very model of intelligence... At last! My prince...!"
+  },
+  {
+   "id": "G1-E003-001EFB-3",
+   "text": "What the...? Why is this place full of lunatics? Let's get out of here, Lutz."
+  },
+  {
+   "id": "G1-E003-001EFB-4",
+   "text": "Silly kitty! Don't stand in the way of true love."
+  },
+  {
+   "id": "G1-E003-0020FD-0",
+   "text": "Oh, my darling Prince Lutz... Take care of yourself, please. I pray you'll have a safe trip."
+  },
+  {
+   "id": "G1-E003-002165-0",
+   "text": "Prince Lutz... You've returned safely to me! I can't thank you deeply enough for all of your hard work."
+  },
+  {
+   "id": "G1-E004-0003A4-0",
+   "text": "Before we Palmans colonized Motavia and Dezoris, they were populated solely by their indigenous peoples."
+  },
+  {
+   "id": "G1-E004-000417-0",
+   "text": "I'd like to board an interplanetary flight at least once. Maybe I could meet each planet's people."
+  },
+  {
+   "id": "G1-E004-000484-0",
+   "text": "The Spaceport's been closed. Now I'll never get to travel the Solar System. Aw...it was my dream."
+  },
+  {
+   "id": "G1-E004-000484-1",
+   "text": "Don't give up! When La Shiec's gone, you can make that dream come true!"
+  },
+  {
+   "id": "G1-E004-000484-2",
+   "text": "Uh... I'm a big dreamer, but that's too fantastical, even for me. \"When La Shiec's gone\"... Don't even joke!"
+  },
+  {
+   "id": "G1-E004-0005C3-0",
+   "text": "All I wanted was to fly through space."
+  },
+  {
+   "id": "G1-E004-0005F4-0",
+   "text": "Have you heard the amazing news? The Spaceport is reopening! Do you think they'll get the shuttles going again soon?"
+  },
+  {
+   "id": "G1-E004-0005F4-1",
+   "text": "I bet you they will... That means you should go and fulfill your dream!"
+  },
+  {
+   "id": "G1-E004-002798-0",
+   "text": "You're looking for Tyrone? He went out hunting Medusa! I hope he's still alive... He had an odd, talking, feline-like companion with him. I remember that it had a bottle of medicine hanging around its neck... I wonder what that was for?"
+  },
+  {
+   "id": "G1-E004-002897-0",
+   "text": "If Tyrone is trying to kill Medusa, he probably would've gone to Medusa's Cave. Trying to track him down would mean starting there. But not without talking to Faith, first. Her boyfriend kept bragging about how he found a \"weird cat\". That thing must be Tyrone's comrade, and you're going to need its help!"
+  },
+  {
+   "id": "G1-E004-0029E0-0",
+   "text": "Hey, Tyrone... Did it all go according to plan? Not a scratch on you? I always knew you could do it, man!"
+  },
+  {
+   "id": "G1-E004-0029E0-1",
+   "text": "... Not exactly what went down, Wiz..."
+  },
+  {
+   "id": "G1-E004-0029E0-2",
+   "text": "T-Tyrone! Listen, Wiz, we'll fill you in later!"
+  },
+  {
+   "id": "G1-E004-002AC8-0",
+   "text": "Hey, Tyrone... Tell me everything about your rematch with Medusa!"
+  },
+  {
+   "id": "G1-E004-002AC8-1",
+   "text": "A slimy chick like that was easy for him!"
+  },
+  {
+   "id": "G1-E004-002AC8-2",
+   "text": "Er, in all honesty, she was real tough... I'm lucky to be alive..."
+  },
+  {
+   "id": "G1-E004-002AC8-3",
+   "text": "Hey, take pride in your triumph. At this rate, you'll all but wipe out La Shiec!"
+  },
+  {
+   "id": "G1-E004-002AC8-4",
+   "text": "Hehehe, we sure will!"
+  },
+  {
+   "id": "G1-E004-002C1F-0",
+   "text": "I'm counting on you, Tyrone!"
+  },
+  {
+   "id": "G1-E004-002C1F-1",
+   "text": "Don't forget about me! I'm giving it my best!"
+  },
+  {
+   "id": "G1-E004-002C81-0",
+   "text": "You did it, Tyrone... You killed La Shiec! Thank you so much!"
+  },
+  {
+   "id": "G1-E004-002C81-1",
+   "text": "Hey...! I think you're forgetting someone again."
+  },
+  {
+   "id": "G1-E004-0018F4-0",
+   "text": "You're looking for Tyrone, too? You're too late, I'm afraid. He's no longer in Shion."
+  },
+  {
+   "id": "G1-E004-00195A-0",
+   "text": "*sigh* I like to stare out at the sea and think about Tyrone. The blue waves remind me of his limpid eyes..."
+  },
+  {
+   "id": "G1-E004-00195A-1",
+   "text": "Um...okay."
+  },
+  {
+   "id": "G1-E004-0019EB-0",
+   "text": "Oh my gosh...! It's Tyrone's cat...! Where did you find it?! Quick, give it to me!"
+  },
+  {
+   "id": "G1-E004-0019EB-1",
+   "text": "Hey... Take a few steps back, lady."
+  },
+  {
+   "id": "G1-E004-001A7C-0",
+   "text": "...?! I-It's really...y-you!"
+  },
+  {
+   "id": "G1-E004-001A7C-1",
+   "text": "T-Tyrone... She looks like she's gonna faint."
+  },
+  {
+   "id": "G1-E004-001AE0-0",
+   "text": "G-Good...l-luck...Tyrone. For p-p-peace in Al...g-gol... a-a-and... for o-o-o-our f-f-future, too! Aaah... I finally s-said it! I'm gonna faint!"
+  },
+  {
+   "id": "G1-E004-001AE0-1",
+   "text": "T-T-T-Tyrone, not again! C'mon, stay with us, lady!"
+  },
+  {
+   "id": "G1-E004-001BC1-0",
+   "text": "...?!"
+  },
+  {
+   "id": "G1-E004-001BC1-1",
+   "text": "T-T-T-Tyrone! I think she's gonna faint just from seeing you."
+  },
+  {
+   "id": "G1-E004-001DC2-0",
+   "text": "The whole thing left me stupefied! See, I wound up finding this weird cat in Medusa's Cave. No, I'm serious! And get this: the cat could talk... Now, isn't that just rare? A once-in-a-lifetime find, right? As soon as I got out, I sold it for a ton of meseta! I still feel all tingly."
+  },
+  {
+   "id": "G1-E004-001EEE-0",
+   "text": "You wanna know who I sold it to? Why? He was a merchant from Paseo, the Capital City of Motavia! I guess folks in the big city have some deep pockets."
+  },
+  {
+   "id": "G1-E004-001F93-0",
+   "text": "If you're thinking of going to Motavia, your best bet is the Parolit Spaceport."
+  },
+  {
+   "id": "G1-E004-001CE8-0",
+   "text": "Finally, things are going my way! Ah, life is good."
+  },
+  {
+   "id": "G1-E004-00219E-0",
+   "text": "Th-Thank you... L-Lovely weather we're having, right? Hahaha..."
+  },
+  {
+   "id": "G1-E004-0016F3-0",
+   "text": "The economy is in the trash... What in Algol is La Shiec thinking? We have to stand strong. We live in Shion, the Free Port City... We will persevere!"
+  },
+  {
+   "id": "G1-E004-00179B-0",
+   "text": "The economy finally seems to be making a recovery. Soon, vessels will be mooring at the harbor to unload cargo. We always come out on top, and that's what makes Shion the Free Port City!"
+  },
+  {
+   "id": "G1-E004-000720-0",
+   "text": "Southeast of the port, a peninsula stretches out and ends at Iala Cave."
+  },
+  {
+   "id": "G1-E004-000778-0",
+   "text": "The Iron Claw enshrined within Iala Cave is a venerated relic. But no one goes near the cave, now."
+  },
+  {
+   "id": "G1-E004-000878-0",
+   "text": "Alright! I can finally visit Drasgow again. I can't wait to celebrate."
+  },
+  {
+   "id": "G1-E004-001610-0",
+   "text": "This is Shion, the Port City. We used to have a steady flow of trade, but... The world went to hell, and business went with it. We're not giving up, though! If you wanna help us out, buy something at the shops."
+  },
+  {
+   "id": "G1-E004-002370-0",
+   "text": "Ever heard of Eppi Village? You need a special Compass to get there. Otherwise, you get lost in the Winding Woods around it."
+  },
+  {
+   "id": "G1-E004-0022EC-0",
+   "text": "Tyrone? Do you mean the guy with the weird animal? I saw him a few days ago... but not lately. I wonder where he went?"
+  },
+  {
+   "id": "G1-E004-0026A3-0",
+   "text": "Should I bake a cake to celebrate peace?"
+  },
+  {
+   "id": "G1-E004-0026A3-1",
+   "text": "Yeah...! And I'll help you eat it!"
+  },
+  {
+   "id": "G1-E004-000B7B-0",
+   "text": "Have you seen Torua Gate up north? It's sealed by magic. Try standing in front of it and saying \"Open Sesame\"... Or maybe it would open if you cast a spell of your own."
+  },
+  {
+   "id": "G1-E004-000974-0",
+   "text": "Huh? You're looking for who, now? Tyrone? Hmm... I think the animal that Joe found said that name."
+  },
+  {
+   "id": "G1-E004-000A64-0",
+   "text": "Huh? Oh, hi there. Hey...your cat looks awfully familiar..."
+  },
+  {
+   "id": "G1-E004-000A64-1",
+   "text": "I'll only say it once, so listen up: I am NOT a cat!"
+  },
+  {
+   "id": "G1-E004-000AED-0",
+   "text": "Huh? Hasn't that tall guy been here before? Yeah, he's the one who brought that cat..."
+  },
+  {
+   "id": "G1-E004-000AED-1",
+   "text": "I'm not a cat... Get it right!"
+  },
+  {
+   "id": "G1-E004-000CE6-0",
+   "text": "None of it seems real. La Shiec has fallen...!"
+  },
+  {
+   "id": "G1-E004-000CE6-1",
+   "text": "Well, it is real! But I get what you mean..."
+  },
+  {
+   "id": "G1-E004-002D60-0",
+   "text": "North of this port city is a knoll known as Baya Malay. Nobody knows what's up there, though, because the Torua Gate stands in the way."
+  },
+  {
+   "id": "G1-E004-002DFD-0",
+   "text": "The Robotcops imprison dissenters in Triada Prison or the Torua Gate. They say no one has ever returned from those dungeons."
+  },
+  {
+   "id": "G1-E004-002E94-0",
+   "text": "La Shiec is a monster. He's like a fairy tale tyrant trying to strangle the future of Algol."
+  },
+  {
+   "id": "G1-E004-002EFF-0",
+   "text": "I'm so grateful that you could herald a new era of peace... Thank you all, truly! But somehow...I don't feel like I'm free."
+  },
+  {
+   "id": "G1-E004-002402-0",
+   "text": "Naula Cave is due north, and there's a cake shop within it. It's supposed to be worth the trip, though; I hear the cakes are to die for. Ah...my mouth is watering at the thought."
+  },
+  {
+   "id": "G1-E004-002402-1",
+   "text": "Cake?! Yum! Hey, Alisa, let's go check out that shop! To the cave!"
+  },
+  {
+   "id": "G1-E004-002518-0",
+   "text": "Huh? You didn't try the Naula Shortcake yet? How come? How come?"
+  },
+  {
+   "id": "G1-E004-002518-1",
+   "text": "Oh! I almost forgot about it! Alisa, we should dig into that cake! Please?"
+  },
+  {
+   "id": "G1-E004-0025C5-0",
+   "text": "Ooh, something smells wonderful! It smells like cake...hey, can't you smell anything?"
+  },
+  {
+   "id": "G1-E004-0025C5-1",
+   "text": "Huh...? Um...er...no... Smells like normal air to me."
+  },
+  {
+   "id": "G1-E004-0025C5-2",
+   "text": "Really? Say, what's that behind your back?"
+  },
+  {
+   "id": "G1-E004-0011CD-0",
+   "text": "Lemme get this straight... You think you can find a Road Pass here? No way, that's illegal!"
+  },
+  {
+   "id": "G1-E005-000E04-0",
+   "text": "This is Palma's Parolit Spaceport. From here you can board a shuttle to Paseo, the Capital of Motavia."
+  },
+  {
+   "id": "G1-E005-000ECB-0",
+   "text": "What's going on?! With this damn Spaceport closure, I might get laid off... Geez, this sucks."
+  },
+  {
+   "id": "G1-E005-000F3B-0",
+   "text": "You don't know how much you did for me! I was almost out of a job. Thank you!"
+  },
+  {
+   "id": "G1-E005-000E82-0",
+   "text": "Motavia's a world of desert ruled by the Governor-general."
+  },
+  {
+   "id": "G1-E005-000FF0-0",
+   "text": "We make sure that the space shuttles are serviced. They practically sparkle when they're ready to go!"
+  },
+  {
+   "id": "G1-E005-001064-0",
+   "text": "Is this your first time flying? Don't worry, just pretend you're on a really big sea vessel."
+  },
+  {
+   "id": "G1-E005-0010CF-0",
+   "text": "La Shiec! First he institutes martial law in the districts, then he closes the Spaceports! What the hell is happening...?"
+  },
+  {
+   "id": "G1-E005-00115C-0",
+   "text": "Busy busy busy! Gotta tidy the airstrip and service the shuttles! No time to chat, gotta hustle."
+  },
+  {
+   "id": "G1-E005-001224-0",
+   "text": "These spaceships were all designed by the lab in Gothic, which just so happens to be my hometown! It makes me proud!"
+  },
+  {
+   "id": "G1-E005-0012AD-0",
+   "text": "You know...the path to Gothic is kinda close, in a way."
+  },
+  {
+   "id": "G1-E005-0012F7-0",
+   "text": "Sorry, folks, the shuttles are grounded for the time being. You say you have your own ship...? Wow, she was even made by Dr. Luveno? Who are you people?"
+  },
+  {
+   "id": "G1-E005-00139F-0",
+   "text": "Hmm... The shuttles are still undergoing maintenance! Don't you have your own spaceship? The \"Luveno\", right?"
+  },
+  {
+   "id": "G1-E005-001680-0",
+   "text": "Welcome. Our motto here is, \"Safety First\"! I'm heading to Paseo on Motavia today. Would you like to fly with us?"
+  },
+  {
+   "id": "G1-E029-000320-0",
+   "text": "This is the Paseo Spaceport. Our shuttles fly to and from Palma every day."
+  },
+  {
+   "id": "G1-E029-00037D-0",
+   "text": "We're not goin' to Dezoris right now. The shuttle needs some work."
+  },
+  {
+   "id": "G1-E029-0003CE-0",
+   "text": "Why is the Spaceport closing?! Have they gone nuts, or what? I'm tellin' ya, this is some weird business."
+  },
+  {
+   "id": "G1-E029-00044A-0",
+   "text": "Why is the Spaceport reopening?! They shut it down, then they opened it right back up... Have they gone nuts, or what?"
+  },
+  {
+   "id": "G1-E029-00052C-0",
+   "text": "The desert's full of Antlion Nests! If ya get dragged into one of 'em, you'd better say your prayers!"
+  },
+  {
+   "id": "G1-E029-0005A0-0",
+   "text": "Whaddaya mean, \"What's an Antlion Nest\"? Tch, you must be a tourist! Antlions lie in wait for their prey to fall into their nest... a patch of swirlin' sand. And they're hardly the worst you'll see while travelin' Motavia. There're these big segmented worms, too, called Sand Worms. They crawl beneath the sand, unseen by the naked eye... Way more fearsome than an Antlion, yeah?"
+  },
+  {
+   "id": "G1-E029-000730-0",
+   "text": "Don't tell me you didn't know already? The Spaceport's closed. Ain't it the worst?"
+  },
+  {
+   "id": "G1-E029-000795-0",
+   "text": "Move move move move move! We gotta hurry and get the Spaceport back up 'n runnin'! If you're not gonna help, then steer clear!"
+  },
+  {
+   "id": "G1-E029-0008E4-0",
+   "text": "Hey, I heard a rumor about a shop on Palma that sells amazing cakes. It'd be a treat to try one for myself one day!"
+  },
+  {
+   "id": "G1-E029-000968-0",
+   "text": "Hm, guess I shouldn't expect you to know everything about your planet. The cake shop is supposedly in Naula Cave..."
+  },
+  {
+   "id": "G1-E029-000BB8-0",
+   "text": "*sigh* Lost my wallet...lost my gal...and now I might lose my job... Just like a corny breakup song, isn't it?"
+  },
+  {
+   "id": "G1-E029-000BB8-1",
+   "text": "That's pretty rough... I wish I could help."
+  },
+  {
+   "id": "G1-E029-001020-0",
+   "text": "Welcome aboard. I'm heading to Parolit on Palma today. Would you like to fly with us?"
+  },
+  {
+   "id": "G1-E030-004111-0",
+   "text": "I just heard! I just heard that you're trying to take on La Shiec? You folks sure like to dream big, hahaha..."
+  },
+  {
+   "id": "G1-E030-00418B-0",
+   "text": "I just heard! I just heard that you've killed La Shiec? You're proof that dreams come true..."
+  },
+  {
+   "id": "G1-E030-00427C-0",
+   "text": "I can't see the Governor-general without a gift... What should I bring?"
+  },
+  {
+   "id": "G1-E030-0042CF-0",
+   "text": "You know, the Governor-general loves sweets... and he loves to eat, too! Sweets are rare on Motavia these days."
+  },
+  {
+   "id": "G1-E030-00434A-0",
+   "text": "You know, the Governor-general loves sweets... and he loves to eat, too! Sweets are rare on Motavia these days."
+  },
+  {
+   "id": "G1-E030-00434A-1",
+   "text": "I bet I love to eat even more!"
+  },
+  {
+   "id": "G1-E030-000CFC-0",
+   "text": "The Governor-general loves his sweets! Hehe, that's just like me."
+  },
+  {
+   "id": "G1-E030-000CFC-1",
+   "text": "...And me."
+  },
+  {
+   "id": "G1-E030-000D63-0",
+   "text": "Speaking of sweets, I've heard that there's a great cake shop on Palma...I'm jealous."
+  },
+  {
+   "id": "G1-E030-000DC6-0",
+   "text": "The Governor-general loves his sweets! Hehe, that's just like me."
+  },
+  {
+   "id": "G1-E030-000DC6-1",
+   "text": "And me! Alisa, let's go out for dessert."
+  },
+  {
+   "id": "G1-E030-000E4B-0",
+   "text": "Speaking of sweets, I've heard that there's a great cake shop on Palma...I'm jealous."
+  },
+  {
+   "id": "G1-E030-000E4B-1",
+   "text": "Alisa, can we go there? Please please pleeease?!"
+  },
+  {
+   "id": "G1-E030-000EEC-0",
+   "text": "Ooh, is that a famous Naula Shortcake? Let me have a slice!"
+  },
+  {
+   "id": "G1-E030-000EEC-1",
+   "text": "Nobody eats this...not even me! So, back off!"
+  },
+  {
+   "id": "G1-E030-000FD1-0",
+   "text": "Hey... is it true that you're going to assassinate La Shiec?"
+  },
+  {
+   "id": "G1-E030-000FD1-1",
+   "text": "Yup! He's a fiend, and has to be stopped!"
+  },
+  {
+   "id": "G1-E030-001052-0",
+   "text": "You finally did it! It's incredible, knowing that you deposed La Shiec!"
+  },
+  {
+   "id": "G1-E030-003FF4-0",
+   "text": "You can go through the desert valley to the north to find Mahal Cave. The journey sounds easier than it is, though."
+  },
+  {
+   "id": "G1-E030-004078-0",
+   "text": "Mahal Cave is a place for magic-users to develop their powers in magic and alchemy. Never go into a training area like that unprepared."
+  },
+  {
+   "id": "G1-E030-004600-0",
+   "text": "This is the Oasis City of Paseo, the Capital of Motavia."
+  },
+  {
+   "id": "G1-E030-0010FC-0",
+   "text": "You can't walk over Antlion Nests! But if you had some kinda vehicle, you could ride right over 'em..."
+  },
+  {
+   "id": "G1-E030-001170-0",
+   "text": "Hmm...if you have to travel the desert, try walking around Antlion Nests. Whatever you do, don't get dragged inside."
+  },
+  {
+   "id": "G1-E030-0011F2-0",
+   "text": "Huh? You have a vehicle to get around the Antlions? Damn, that must be nice! Try to take good care of it."
+  },
+  {
+   "id": "G1-E030-00126B-0",
+   "text": "Hey, is it true when they say that you killed La Shiec?"
+  },
+  {
+   "id": "G1-E030-00126B-1",
+   "text": "Is this the face of a liar? We kicked his butt to the curb!"
+  },
+  {
+   "id": "G1-E030-001364-0",
+   "text": "Native Motavians and Dezorians both speak indigenous languages. It makes it hard to communicate."
+  },
+  {
+   "id": "G1-E030-00157C-0",
+   "text": "You've snuffed out La Shiec? There can be peace in Algol at last... It's like a fantasy."
+  },
+  {
+   "id": "G1-E030-001B77-0",
+   "text": "Welcome to Akindo's Supply! I have an extremely rare animal for sale today... Would you like to buy it for only one billion meseta?"
+  },
+  {
+   "id": "G1-E007-000724-0",
+   "text": "Greetings. Have you thought about asking for help from the Governor-general of Motavia?"
+  },
+  {
+   "id": "G1-E007-000788-0",
+   "text": "We will all do our part to restore peace to Algol, even Elder Hashim."
+  },
+  {
+   "id": "G1-E007-0007D9-0",
+   "text": "Myau, Tyrone! Are you off to see the elder? He'll be pleased to see you."
+  },
+  {
+   "id": "G1-E007-00082E-0",
+   "text": "The final battle has come... Warriors, we will pray for your success. Return to us safely."
+  },
+  {
+   "id": "G1-E007-000894-0",
+   "text": "We are deeply proud of what you've accomplished. You have my eternal thanks."
+  },
+  {
+   "id": "G1-E007-0002FC-0",
+   "text": "Over on Motavia, there's a place for Espers to hone their magical prowess. I'd train there, too, if I could."
+  },
+  {
+   "id": "G1-E007-000377-0",
+   "text": "I know a little bit of alchemy. I think training on Motavia is the next step. I can't wait to see what I'm made of."
+  },
+  {
+   "id": "G1-E007-0003F8-0",
+   "text": "Excuse me, mister, but are you a real-life Esper?"
+  },
+  {
+   "id": "G1-E007-0003F8-1",
+   "text": "Indeed I am..."
+  },
+  {
+   "id": "G1-E007-0003F8-2",
+   "text": "I want to train on Motavia, too. What do I do?"
+  },
+  {
+   "id": "G1-E007-0003F8-3",
+   "text": "If a person is an Esper, it is evident naturally. Those with the potential must simply do what they can for the time being."
+  },
+  {
+   "id": "G1-E007-0003F8-4",
+   "text": "That's so cool! Thanks, Mr. Esper."
+  },
+  {
+   "id": "G1-E007-00054E-0",
+   "text": "Mr. Esper, do you know how long I'll need to wait?"
+  },
+  {
+   "id": "G1-E007-00054E-1",
+   "text": "..."
+  },
+  {
+   "id": "G1-E007-00059F-0",
+   "text": "Hey again, Mr. Esper... I'm getting tired of waiting to become an Esper, myself. Jusy how long do I have to wait?"
+  },
+  {
+   "id": "G1-E007-00059F-1",
+   "text": "Er..."
+  },
+  {
+   "id": "G1-E007-00059F-2",
+   "text": "Hey, Lutz... you gotta tell her the truth. She'll never be able to use magic, will she?"
+  },
+  {
+   "id": "G1-E007-00059F-3",
+   "text": "..."
+  },
+  {
+   "id": "G1-E007-00098C-0",
+   "text": "Have you ever been to Gothic Village? It's the home of Dr. Luveno's lab, but the doctor himself has gone missing!"
+  },
+  {
+   "id": "G1-E007-000A0D-0",
+   "text": "The space engineer, Dr. Luveno, is the designer of Algol's spaceships. If he's in La Shiec's clutches now...it could spell trouble."
+  },
+  {
+   "id": "G1-E007-000A9E-0",
+   "text": "I just heard the news...Dr. Luveno has been kidnapped. This isn't good."
+  },
+  {
+   "id": "G1-E007-000AF1-0",
+   "text": "I'm really glad to know that Dr. Luveno wasn't hurt."
+  },
+  {
+   "id": "G1-E007-000B31-0",
+   "text": "People all across Palma are celebrating your deeds, and their words have even reached Eppi."
+  },
+  {
+   "id": "G1-E007-000B9D-0",
+   "text": "I'm at a loss for words. You've come so far... I pray that you'll return to us victorious."
+  },
+  {
+   "id": "G1-E007-000C04-0",
+   "text": "We're free from La Shiec! Oh, you saved us all! Thank you, brave and mighty saviors."
+  },
+  {
+   "id": "G1-E007-002DF8-0",
+   "text": "Welcome to Eppi, a mysterious village hidden deep in the Winding Woods... Only a few know we exist."
+  },
+  {
+   "id": "G1-E007-002E6D-0",
+   "text": "Did the Compass guide you here? You really should go and speak to our elder. He lives on the north side of the village."
+  },
+  {
+   "id": "G1-E007-002EF9-0",
+   "text": "Welcome to Eppi, a mysterious village hidden deep in the Winding Woods... Only a few are able to visit, yourselves included."
+  },
+  {
+   "id": "G1-E007-002F87-0",
+   "text": "Welcome to Eppi. You protected this village, and the world, from evil. Thank you very much."
+  },
+  {
+   "id": "G1-E007-001A25-0",
+   "text": "Don't forget, you're looking for Hashim's Key in Camineet's North Warehouse."
+  },
+  {
+   "id": "G1-E007-002900-0",
+   "text": "Laconia is the strongest material in all of Algol. However, it's impossibly rare, and hardly anyone has ever seen it. Because of that, it's worth a hefty sum."
+  },
+  {
+   "id": "G1-E007-002900-1",
+   "text": "It is? No wonder that pot raised some eyebrows..."
+  },
+  {
+   "id": "G1-E009-00018B-0",
+   "text": "At last, customers! Sorry about the location. Would you like to buy a Shortcake baked with pride? They're 280 meseta each."
+  },
+  {
+   "id": "G1-E009-00021F-0",
+   "text": "Another customer of good taste! It's the best cake in the Solar System...no, in the universe!"
+  },
+  {
+   "id": "G1-E031-00030B-0",
+   "text": "...Identified Naula Shortcake. Acceptable gift detected. Proceeding to deliver gift to the Governor-general..."
+  },
+  {
+   "id": "G1-E031-00018A-0",
+   "text": "... No acceptable gift detected. Access to the Palace is denied."
+  },
+  {
+   "id": "G1-E031-0001D9-0",
+   "text": "... Access to the Palace is denied. Loitering is prohibited."
+  },
+  {
+   "id": "G1-E032-000418-0",
+   "text": "...?! This place is not meant for your ilk. Please leave, for I must study."
+  },
+  {
+   "id": "G1-E011-00208C-0",
+   "text": "Sorry to bug ya, but could ya spare a PelorieMate?"
+  },
+  {
+   "id": "G1-E011-002564-0",
+   "text": "It was a long time ago, but...Dr. Luveno's lab was set up here. It went dark when La Shiec's men dragged the doctor to Triada Prison."
+  },
+  {
+   "id": "G1-E011-00270F-0",
+   "text": "You four are like a breath of fresh air! I've had enough of La Shiec's rule. He can't just go and arrest the innocent! ...By the way, you got any spare change?"
+  },
+  {
+   "id": "G1-E011-0027BC-0",
+   "text": "You four are a breath of fresh air! I'd had enough of La Shiec's rule. Now, Algol can be free. ...I could still use a few more meseta, though. Can you spare any?"
+  },
+  {
+   "id": "G1-E011-002638-0",
+   "text": "...! What, are ya tryin' to mock me?!"
+  },
+  {
+   "id": "G1-E011-0021A2-0",
+   "text": "Tch... Then I have nothin' to say! Get outta here."
+  },
+  {
+   "id": "G1-E011-0025FB-0",
+   "text": "This is why I don't talk to outsiders! Get lost."
+  },
+  {
+   "id": "G1-E011-0020D2-0",
+   "text": "Outside this city, there's a trail leadin' to a hellish temple. But don't you dare to try and go inside! An awful monster lives there, and it'll turn you to stone if you so much as glance at it!"
+  },
+  {
+   "id": "G1-E011-0023A9-0",
+   "text": "Oh wow, ya beat La Shiec! Color me impressed... No, no, I mean it when I say you're amazin'. So, surely you have some meseta to spare?"
+  },
+  {
+   "id": "G1-E011-0028F8-0",
+   "text": "Sorry... Gothic Forest is off-limits to outsiders. You wanna reach Triada Prison? Follow the coast south, then turn west into the valley forest. Don't take the mountain path unless you're tryin' to die."
+  },
+  {
+   "id": "G1-E011-002B96-0",
+   "text": "Sorry... Gothic Forest is off-limits to outsiders. The doc's back, yeah? From here on out, you need his permission to get past me."
+  },
+  {
+   "id": "G1-E011-002C90-0",
+   "text": "Damn... So that big beauty paid for herself in the end, huh? And just think... you went and did somethin' insane! You killed La Shiec!"
+  },
+  {
+   "id": "G1-E011-002C29-0",
+   "text": "Well, I'll be damned! That big beauty of a spaceship is yours? By all means, go on through!"
+  },
+  {
+   "id": "G1-E012-000269-0",
+   "text": "Intruders are subject to immediate termination. Commencing termination protocol."
+  },
+  {
+   "id": "G1-E012-000760-0",
+   "text": "Through the northern mountains and west of here, Medusa's Temple imposes upon the sky. It is a tower of horrors."
+  },
+  {
+   "id": "G1-E012-0007E0-0",
+   "text": "Go where your adventures might take you, but for your own well-being, don't take that mountain path by mistake! Take the long way around instead, along the coast."
+  },
+  {
+   "id": "G1-E012-00088F-0",
+   "text": "Hurry, you must flee! If the Robotcops capture you, you'll only be sent to an early grave!"
+  },
+  {
+   "id": "G1-E012-000944-0",
+   "text": "What brings you to Triada? What, Luveno? That man's got a cranky side, but his brilliance is unmatched. He used to build the finest spaceships around, before La Shiec got him."
+  },
+  {
+   "id": "G1-E012-000A08-0",
+   "text": "Ever hear of Polymeteral? Dr. Luveno told me it's a miraculous substance, able to melt all kinds of metal... though naturally, that excludes laconia."
+  },
+  {
+   "id": "G1-E012-000AB2-0",
+   "text": "Be extremely cautious. La Shiec controls the Robotcops directly! You should get out of here, and fast."
+  },
+  {
+   "id": "G1-E012-000D24-0",
+   "text": "To get to Bartevo, you need to cross the lava lake. It requires a lot of determination and stamina...and perhaps some Roginine."
+  },
+  {
+   "id": "G1-E012-000DB6-0",
+   "text": "Your courage is admirable. I hope you all know that you're too tough to die."
+  },
+  {
+   "id": "G1-E012-000E54-0",
+   "text": "Do you know about a robot called Hapsby? I've heard it's made out of laconia, but it ended up being thrown out in a scrapyard."
+  },
+  {
+   "id": "G1-E012-000E54-1",
+   "text": "Scrapped laconia, you say?"
+  },
+  {
+   "id": "G1-E012-000F0F-0",
+   "text": "The Robotcops are out of control these days. They were made to uphold peace among mankind! Is La Shiec intent on destroying us all?"
+  },
+  {
+   "id": "G1-E012-000FA5-0",
+   "text": "Are you insane?! You've just made an enemy of every Robotcop in Algol! Hurry, get the hell out of this place."
+  },
+  {
+   "id": "G1-E012-001070-0",
+   "text": "This continent is more than just Gothic Village; there's Bartevo to the west. You can also find Medusa's Temple menacing the skies from the mountaintop. From the mountain base, a lava lake spreads out, created by a volcanic eruption in ages past. Oh, and you can't forget this secluded little spot, Triada Prison."
+  },
+  {
+   "id": "G1-E012-001231-0",
+   "text": "So, you saved Luveno... Now, who'll save you guys?"
+  },
+  {
+   "id": "G1-E012-0012F0-0",
+   "text": "Yes, yes, I'm the great and bright Dr. Luveno. You've seen the sideshow, now go away!"
+  },
+  {
+   "id": "G1-E012-001359-0",
+   "text": "What is it now? Don't tell me that you want me to build you a spaceship?! That's simply preposterous! Why should I do that for you? Just leave me alone, you crazy kids!"
+  },
+  {
+   "id": "G1-E012-001418-0",
+   "text": "Stubborn brats...fine! Why not? I have nothing left to lose. I'll help you on one condition: while the ship is being built, you will do as I ask. Do I have your word?"
+  },
+  {
+   "id": "G1-E012-001708-0",
+   "text": "I knew you overzealous hooligans wouldn't agree... The deal is off. Go home!"
+  },
+  {
+   "id": "G1-E011-0006E4-0",
+   "text": "Hmm... Which fuel would work best? Solid and liquid both have their merits."
+  },
+  {
+   "id": "G1-E011-000744-0",
+   "text": "So, you're going to Bartevo Village? After you follow the coastline, you'll have to cross a lake of lava. It's pretty rough going."
+  },
+  {
+   "id": "G1-E011-0007E0-0",
+   "text": "Nobody can cross lava without getting burned. You're going to want copious amounts of Roginine before you head out."
+  },
+  {
+   "id": "G1-E011-00086D-0",
+   "text": "You really walked through the lava lake? I'm glad you made it back in one piece! If only you'd had some kind of vehicle...wait a second. That'll be my next research topic! I'd better start right away!"
+  },
+  {
+   "id": "G1-E011-00094B-0",
+   "text": "Hmm... A terrestrial or aquatic vehicle? Or maybe it could be amphibious? I can start there, and... Okay, time for some awesome acts of science!"
+  },
+  {
+   "id": "G1-E011-0009F1-0",
+   "text": "Hey there. How's the \"Luveno\" doing? You know... I pretty much single-handedly built that ship. Er, but don't mention that to the doctor!"
+  },
+  {
+   "id": "G1-E011-000A91-0",
+   "text": "Huh? La Shiec is dead? Alright, then... What should I build next?"
+  },
+  {
+   "id": "G1-E011-000ECF-0",
+   "text": "You've kept me waiting, kids. Please go and get my assistant, Nazo. He's probably hiding somewhere in Gothic Pass! We'll talk about your spaceship after that!"
+  },
+  {
+   "id": "G1-E011-001079-0",
+   "text": "Excellent...oh, don't give me that look! Nazo and I are men of our word. You're not being conned."
+  },
+  {
+   "id": "G1-E011-001177-0",
+   "text": "What the...?! These are insufficient funds... Goodness gracious. Just where do you think your journey will go from here, hmm?"
+  },
+  {
+   "id": "G1-E011-0010EE-0",
+   "text": "What? You said that I had your word! Goodness gracious. Just where do you think your journey will go from here, hmm?"
+  },
+  {
+   "id": "G1-E011-001209-0",
+   "text": "Hohoho... If you want a quality spaceship, you'd best not rush me along! All good things come to those who wait!"
+  },
+  {
+   "id": "G1-E011-0013D7-0",
+   "text": "Hapsby? He's a robot made of laconia that I created some time ago. When the Robotcops discovered him, they tossed him to the scrapyard like trash. He never deserved that..."
+  },
+  {
+   "id": "G1-E011-0014A3-0",
+   "text": "Bartevo Village is a waste dump for scrap metal, old robots, and the like. You can probably find Hapsby there. Oh, I so hope the poor thing is intact... ...What are you waiting for, a farewell party? Hurry, go and get him!"
+  },
+  {
+   "id": "G1-E011-00199E-0",
+   "text": "I must say, Nazo and I truly outdid ourselves on the \"Luveno\"! Please, take care of her."
+  },
+  {
+   "id": "G1-E011-00190C-0",
+   "text": "The \"Luveno\" is yet another proud masterpiece! Don't you kids think so...? Why are you standing here? Take her for a joyride!"
+  },
+  {
+   "id": "G1-E011-001A0A-0",
+   "text": "Are you sure?! It's finally done! You've avenged me, haven't you?"
+  },
+  {
+   "id": "G1-E011-001A0A-1",
+   "text": "...Not really..."
+  },
+  {
+   "id": "G1-E011-001A0A-2",
+   "text": "Thank you! A burden has truly been lifted! You kids are one of a kind! Hohohoho..."
+  },
+  {
+   "id": "G1-E013-000BBC-0",
+   "text": "This is Bartevo Village... Palma's yard of scrap and robot graves. It's pretty awful! If no one does anything about this waste, this'll be the future of our entire Solar System..."
+  },
+  {
+   "id": "G1-E013-000DE0-0",
+   "text": "Most of the time, I only see people looking for scrap in this place. I never thought there might be real treasure!"
+  },
+  {
+   "id": "G1-E013-001343-0",
+   "text": "I have to admit, I never thought you'd defeat La Shiec! You're true heroes, now."
+  },
+  {
+   "id": "G1-E013-001D9C-0",
+   "text": "The Robotcops tossed out a robot made of pure laconia. By now, I bet it's buried under a pile of scrap. I've been trying to find it, but no dice."
+  },
+  {
+   "id": "G1-E013-001E3C-0",
+   "text": "Digging up the scrap metal piece by piece sounds... labor-intensive. If only I could...melt away everything but the laconia, or something. I wonder if Gerling has any ideas?"
+  },
+  {
+   "id": "G1-E013-001FB4-0",
+   "text": "Oh, Polymeteral! Now I remember. Wish I'd thought of that first."
+  },
+  {
+   "id": "G1-E013-001EF5-0",
+   "text": "Are you the heroes we've heard so much about? You've given us something money can't buy: peace. Thanks."
+  },
+  {
+   "id": "G1-E013-000C82-0",
+   "text": "You wanna melt the scrap metal?! How would you even...? ...Hang on, you want to try Polymeteral, don't you? You should be able to get some in Abion Village."
+  },
+  {
+   "id": "G1-E013-000DA3-0",
+   "text": "Bartevo Cave is directly northeast of here."
+  },
+  {
+   "id": "G1-E013-00047C-0",
+   "text": "Salutations. I am Hapsby XR45. Function: Spaceship pilot. Status: Fully operational. However, it would appear that, until now, I had been abandoned in a dismal place."
+  },
+  {
+   "id": "G1-E013-00047C-1",
+   "text": "Hehehe... Poor little guy. It's okay now. I look forward to working with you, Hapsby!"
+  },
+  {
+   "id": "G1-E013-00047C-2",
+   "text": "Affirmative."
+  },
+  {
+   "id": "G1-E015-001B30-0",
+   "text": "La Shiec's evil has even touched us here in Loar. Times are desperate."
+  },
+  {
+   "id": "G1-E015-001CB3-0",
+   "text": "Oh my word, you stopped that Mad Doctor? That's fantastic! Now Loar can regain a sense of normalcy."
+  },
+  {
+   "id": "G1-E015-001D2B-0",
+   "text": "They say the tower on Baya Malay Knoll touches the clouds. There have been whispers that, after reaching the apex of the tower, you can see La Shiec's castle."
+  },
+  {
+   "id": "G1-E015-001DD9-0",
+   "text": "So, he named his fortress \"the Air Castle\". He must have sacrificed countless lives to make it..."
+  },
+  {
+   "id": "G1-E015-001F28-0",
+   "text": "Sorry, I dunno much about no Polymeteral. Fancy stuff like that ain't my forte, you see. Might wanna try Abion."
+  },
+  {
+   "id": "G1-E015-001FAD-0",
+   "text": "Rare items're usually found in Abion's supply shop. But I never guaranteed nothin' 'bout no Polymeteral, capisce?"
+  },
+  {
+   "id": "G1-E015-002126-0",
+   "text": "La Shiec's castle was built up on a flyin' island. It's guarded by the Shadowed Divinity of Lightnin' Incarnate. Ya wanna kill La Shiec, ya gotta kill his guardian deity. That's how it works."
+  },
+  {
+   "id": "G1-E015-0021F3-0",
+   "text": "Damn... you four are heroes made real, huh? I ain't exaggeratin' when I say ya moved mountains."
+  },
+  {
+   "id": "G1-E015-000D93-0",
+   "text": "Is it true that La Shiec dwells in a flying castle? How on Palma would you get there?"
+  },
+  {
+   "id": "G1-E015-000CFF-0",
+   "text": "That solves one problem... But La Shiec, the very sum of all evil, is still our ruler. As long as he's alive, we'll never be at peace."
+  },
+  {
+   "id": "G1-E015-000DF5-0",
+   "text": "Wait, La Shiec actually had a flying castle? What? Hold on...now that he's dead, what'll happen to it?"
+  },
+  {
+   "id": "G1-E015-000DF5-1",
+   "text": "Well, that's...it'll, uh... Um. We are confident that the situation will sort itself out."
+  },
+  {
+   "id": "G1-E016-003448-0",
+   "text": "Welcome to Abion Village. Lately, it's practically a ghost town."
+  },
+  {
+   "id": "G1-E016-003497-0",
+   "text": "You're looking for Polymeteral? You can usually get it from the supply shop, but..."
+  },
+  {
+   "id": "G1-E016-003594-0",
+   "text": "Our village and laconia have a deep history. I've heard that a legendary sword was forged from our laconia, then blessed with sacred light."
+  },
+  {
+   "id": "G1-E016-0036F2-0",
+   "text": "Didja hear about the vein of laconia they found? It's an exciting prospect. I can't fathom how much it'd help Abion get back on its feet."
+  },
+  {
+   "id": "G1-E016-002961-0",
+   "text": "The Mad Doctor! I can barely bring myself to talk about him. Life has been insufferable since he came!"
+  },
+  {
+   "id": "G1-E016-0028F4-0",
+   "text": "Are you looking for Polymeteral? Now's a bad time to buy... well, anything in this village."
+  },
+  {
+   "id": "G1-E016-002B1A-0",
+   "text": "Unless you wish to meet a swift end, avoid Abion Tower at all costs. It sits on an island far to the southwest. You may think you're strong enough for it, but you're not."
+  },
+  {
+   "id": "G1-E016-002BD9-0",
+   "text": "You slew the Red Dragon? You never cease to amaze me! ...So, who's your next target? No, let me guess...it's La Shiec, isn't it?"
+  },
+  {
+   "id": "G1-E016-002C6C-0",
+   "text": "You beat La Shiec as well? Incredible, truly incredible. But what consequences will this have...?"
+  },
+  {
+   "id": "G1-E016-000350-0",
+   "text": "Oh nooo...! Oh, sorry. You startled me a bit... I thought you were the Mad Doctor, come to steal me away because of my beauty. He'll be here any day now, you know."
+  },
+  {
+   "id": "G1-E016-000350-1",
+   "text": "Oh, puh-lease! Gimme a break, lady."
+  },
+  {
+   "id": "G1-E016-000350-2",
+   "text": "And what, pray tell, do you mean by that?"
+  },
+  {
+   "id": "G1-E016-000350-3",
+   "text": "Even if he was snatching up beauties, you'd be just fine."
+  },
+  {
+   "id": "G1-E016-000350-4",
+   "text": "...?"
+  },
+  {
+   "id": "G1-E016-0004D3-0",
+   "text": "I just know I'm in danger. Villains always kidnap the beautiful, after all. Ah, how sinful beauty can be..."
+  },
+  {
+   "id": "G1-E016-0004D3-1",
+   "text": "Would that make you a pure maiden?"
+  },
+  {
+   "id": "G1-E016-00057D-0",
+   "text": "Oh my! You defeated Mad Doctor? You fought for me, even though you knew you might not survive! I'm so sorry that my beauty has shaken your world..."
+  },
+  {
+   "id": "G1-E016-00057D-1",
+   "text": "Ugh! Alisa, it sure is hard being nice all the time..."
+  },
+  {
+   "id": "G1-E016-00066C-0",
+   "text": "Oh, dear me! What if Lord La Shiec comes for me next?"
+  },
+  {
+   "id": "G1-E016-00066C-1",
+   "text": "Do you even hear the words that come outta your mouth, lady?"
+  },
+  {
+   "id": "G1-E016-0007BC-0",
+   "text": "You mean La Shiec's dead, too? How dreadful! Who will be left to stalk me?"
+  },
+  {
+   "id": "G1-E016-0007BC-1",
+   "text": "Maybe you should try to get over yourself instead!"
+  },
+  {
+   "id": "G1-E016-002E10-0",
+   "text": "Back in the day, the Abion coast was a gorgeous paradise of coral reefs. It's said that the reefs were to blame for countless wrecks as vessels headed to port. But every so often, this story goes around... The real culprit is these massive tentacles that spring out from the sea, dragging vessels and beachgoers alike down to the briny depths!"
+  },
+  {
+   "id": "G1-E016-002F7A-0",
+   "text": "The stone cliffs along the coast are man-made. Apparently, they were created to thwart off those giant tentacles. I wonder if it's true?"
+  },
+  {
+   "id": "G1-E016-003011-0",
+   "text": "One day, a merchant was searching the beach for sea turtles to sell... It was then that he noticed something had washed up among the cliffs. He realized that this object held much more value than his entire stock. It came from a shipwreck whose cargo was brimming with laconia."
+  },
+  {
+   "id": "G1-E016-003139-0",
+   "text": "Mining laconia used to be quite difficult. Thankfully, now we have Polymeteral to make it easier."
+  },
+  {
+   "id": "G1-E016-0031AC-0",
+   "text": "The prosperity of our village was founded on laconia. But these days, it's hard to find it washed ashore... We need to find a new way to prosper!"
+  },
+  {
+   "id": "G1-E016-00324A-0",
+   "text": "The news is spreading like wildfire! A vein of laconia was discovered in the nearby seabed! They're going to build an excavation site and everything."
+  },
+  {
+   "id": "G1-E040-001C04-0",
+   "text": "This is the frigid Skure Colony. It's freezing out there, isn't it? The colony's climate-controlled, so down here it's more of a \"comfortable cold\"."
+  },
+  {
+   "id": "G1-E040-001CA9-0",
+   "text": "...We're surrounded by permafrost. It's not like we can have a perpetual summer. I'm wearing plenty of layers, myself. Can't you tell?"
+  },
+  {
+   "id": "G1-E040-001D3C-0",
+   "text": "Should I really go back to Palma? There're no more travel restrictions, after all. But I dunno, I kind of like it here..."
+  },
+  {
+   "id": "G1-E040-0017B4-0",
+   "text": "Most of the immigrant Palmans live here in the colony. I'm one of them, as you can see! As they say, where you lay your hat is home."
+  },
+  {
+   "id": "G1-E040-001A9D-0",
+   "text": "If peace ever returns, I'm going on a journey to find my siblings! I'll be a real adventurer, just like you!"
+  },
+  {
+   "id": "G1-E040-001B15-0",
+   "text": "Peace is finally here. It's like a miracle... Well, I'm off to find the rest of the long-lost Numeros family! And all of it's possible thanks to the four of you!"
+  },
+  {
+   "id": "G1-E040-001843-0",
+   "text": "The Dezorians are the race indigenous to this planet. They all live in Aukbar Village."
+  },
+  {
+   "id": "G1-E040-000767-0",
+   "text": "Sacred Laconia now exists as only four pieces of equipment: The Laconian Sword, the Laconian Axe, the Laconian Shield, and the Laconian Armor."
+  },
+  {
+   "id": "G1-E040-000816-0",
+   "text": "The Dezorians have told us that, supposedly, the holy shield and armor are hidden on this planet. But where, I don't know."
+  },
+  {
+   "id": "G1-E040-00089D-0",
+   "text": "Soon, Dezoris will be booming with colonies. I'll do my part to ensure that there's always enough to go around."
+  },
+  {
+   "id": "G1-E040-000700-0",
+   "text": "The Sacred Laconian Equipment are truly blessed. Only they are able to overcome any evil..."
+  },
+  {
+   "id": "G1-E040-0009C0-0",
+   "text": "If you're determined to explore this planet, you'll need an IceDecker! It's a vehicle that can drill through weak points in the icebergs. They're sold in Aukbar Village."
+  },
+  {
+   "id": "G1-E040-000A7E-0",
+   "text": "Oh? How do you like your IceDecker? With that, you'll have no trouble getting around on Dezoris."
+  },
+  {
+   "id": "G1-E040-000AED-0",
+   "text": "I don't want another despot like La Shiec! But who will assume the throne? The Governor-general of Motavia?"
+  },
+  {
+   "id": "G1-E040-00096C-0",
+   "text": "Altiplano Plateau is blocked off by icebergs. You can't get there on foot."
+  },
+  {
+   "id": "G1-E040-0004B0-0",
+   "text": "Every thousand years, a Solar Eclipse blankets this planet in darkness. The Sun is hidden by another planet, and it remains like that for days... There's no question, Dezoris is ruled by the night."
+  },
+  {
+   "id": "G1-E040-000583-0",
+   "text": "According to legend, to protect life on Dezoris from the darkness, a holy flame is lit. This flame is the Eclipse Torch."
+  },
+  {
+   "id": "G1-E040-00060E-0",
+   "text": "It's a fact that La Shiec is gone, but that doesn't mean everything will just fall into place. It's our responsibility to promote peace."
+  },
+  {
+   "id": "G1-E040-000BBC-0",
+   "text": "The Pale Divinity of Ice Incarnate? You mean the Frost Dragon? I've heard the rumors... It's said to be hiding somewhere on this planet!"
+  },
+  {
+   "id": "G1-E040-000C55-0",
+   "text": "Hm? Where's the dragon hiding? Don't ask me, ask a Dezorian."
+  },
+  {
+   "id": "G1-E040-000D11-0",
+   "text": "What? You slew La Shiec? Hohoho, you must be made of tougher stuff than most."
+  },
+  {
+   "id": "G1-E033-002234-0",
+   "text": "Welcome to Uzo Village. This is a quiet, idyllic place...but it's the opposite just outside! The desert is teeming with Antlions."
+  },
+  {
+   "id": "G1-E033-00260E-0",
+   "text": "Welcome to Uzo Village. This is a quiet, idyllic place... Even as Algol changes, nothing here ever will."
+  },
+  {
+   "id": "G1-E033-0022C5-0",
+   "text": "If only I had a LandMaster... I could drive over the Antlions, no problem! Too bad I'll never be able to afford one."
+  },
+  {
+   "id": "G1-E033-00234A-0",
+   "text": "Geez! You bought a LandMaster? You must be rich. I'm practically green with envy..."
+  },
+  {
+   "id": "G1-E033-002700-0",
+   "text": "The next nearest village is Casba, southwest of here. Legends say that living nearby it is the Azure Divinity, known as the Wise Dragon! It's terrible..."
+  },
+  {
+   "id": "G1-E033-002944-0",
+   "text": "Are you serious...? That means I can take my vacation in Casba! Thanks! This is terrific!"
+  },
+  {
+   "id": "G1-E033-0029AE-0",
+   "text": "La Shiec is gone...and that's not a lie, right? That means I can take my vacation anywhere in the Solar System! Thanks! This is terrific!"
+  },
+  {
+   "id": "G1-E033-0027AE-0",
+   "text": "The Wise Dragon, Azure Divinity, lurks in Casba Pass, which takes you to the village. It's also said that the dragon has a beautiful gem called the Carbuncle Eye in its forehead."
+  },
+  {
+   "id": "G1-E033-00287B-0",
+   "text": "Huh?! C'mon, nobody likes a liar! Hmph, trying to say that you beat the Wise Dragon... Yeah, right. And cats can fly!"
+  },
+  {
+   "id": "G1-E033-00287B-1",
+   "text": "But we're not lying! We're bona fide dragon slayers!"
+  },
+  {
+   "id": "G1-E033-00092C-0",
+   "text": "You're travelers, eh? Have you heard about the Soothing Flute? It was nice to have when I got lost in a maze! One day, though, the flute itself got lost."
+  },
+  {
+   "id": "G1-E033-0009D7-0",
+   "text": "You want to know more about the Soothing Flute? Well, I lost it in Gothic Village, on Palma. I combed the place over and still couldn't find it. To be honest, I wanted to show my support by gifting it to you. This sucks..."
+  },
+  {
+   "id": "G1-E033-000ACB-0",
+   "text": "Huh? You found the Soothing Flute? That's great! I hope it does you some good, warriors."
+  },
+  {
+   "id": "G1-E033-000BD2-0",
+   "text": "This just blows me away... It's amazing that you folks have defeated La Shiec. ...Will you be ruling Algol in his stead?"
+  },
+  {
+   "id": "G1-E033-000BD2-1",
+   "text": "Nah, it sounds boring and difficult... Right, Alisa?"
+  },
+  {
+   "id": "G1-E033-000BD2-2",
+   "text": "Huh? Um, sure..."
+  },
+  {
+   "id": "G1-E035-00175C-0",
+   "text": "This is Casba Village. In the pass lying under our feet... dwells the Azure Divinity, the Wise Dragon."
+  },
+  {
+   "id": "G1-E035-001984-0",
+   "text": "On Palma, there's supposedly a dragon known as the Crimson Divinity. I wonder if you'll kill that one, too?"
+  },
+  {
+   "id": "G1-E035-001A8F-0",
+   "text": "Just like I knew, you four are our saviors!"
+  },
+  {
+   "id": "G1-E035-0017D8-0",
+   "text": "Embedded within the Wise Dragon's forehead is a gemstone called the Carbuncle Eye! Oh, but don't hunt the dragon down! There's no hope you could ever win against it. You'd only be marching to your graves..."
+  },
+  {
+   "id": "G1-E035-0018BF-0",
+   "text": "What? You killed the Wise Dragon? That's simply incredible! I guess it's true what they say, you can't judge a book by its cover..."
+  },
+  {
+   "id": "G1-E035-0018BF-1",
+   "text": "...What's that supposed to mean?"
+  },
+  {
+   "id": "G1-E035-0002FC-0",
+   "text": "In a village swallowed by gas, a tale is told of a legendary shield...the Mirror Shield of Perseus. This once safeguarded the Valiant against a myriad of foes."
+  },
+  {
+   "id": "G1-E035-0002FC-1",
+   "text": "Aha, that's it! The Shield of Perseus is waiting for a new owner... and that'll be me. I'll get my hands on it if it's the last thing I do!"
+  },
+  {
+   "id": "G1-E035-0002FC-2",
+   "text": "...You can't just blurt that out without a plan! You don't even know how to find it yet!"
+  },
+  {
+   "id": "G1-E035-0002FC-3",
+   "text": "...Yeah, yeah."
+  },
+  {
+   "id": "G1-E035-0002FC-4",
+   "text": "Hehe, Myau..."
+  },
+  {
+   "id": "G1-E035-0004ED-0",
+   "text": "That \"village swallowed by gas\" is called Sopia. It lies beyond the western valley and to the south. The gas is toxic, though, so you can't get too close."
+  },
+  {
+   "id": "G1-E035-0004ED-1",
+   "text": "These things are never as easy as they sound..."
+  },
+  {
+   "id": "G1-E035-0006A7-0",
+   "text": "There's a legend on this planet about Perseus! He was a real historical figure...a great Motavian hero. Honestly, though, I think he's just a myth."
+  },
+  {
+   "id": "G1-E035-000638-0",
+   "text": "My sister lives in Uzo. With La Shiec's growing influence, I wish I could know she was safe..."
+  },
+  {
+   "id": "G1-E035-000747-0",
+   "text": "You defeated not only the Four Dark Divinities, but La Shiec himself...! I'm positively gobsmacked."
+  },
+  {
+   "id": "G1-E035-000E04-0",
+   "text": "Sopia Village is shrouded in toxic gas. You'll need a set of Gas Masks if you want to reach it."
+  },
+  {
+   "id": "G1-E035-000F04-0",
+   "text": "Even La Shiec has a weakness! That's a declaration of Seer Damoah. And if a seer says it, it must be true."
+  },
+  {
+   "id": "G1-E035-000F7A-0",
+   "text": "La Shiec is gone... Algol will be at peace! Wow, it's just as the seer foretold."
+  },
+  {
+   "id": "G1-E035-000904-0",
+   "text": "Do you know anything about FlowMovers?"
+  },
+  {
+   "id": "G1-E035-00093F-0",
+   "text": "I bought one in Shion while I was on Palma. I was going to visit Drasgow, the Island City... But the FlowMover broke down on the way there... I junked it, of course, but sometimes I wonder, was I being wasteful?"
+  },
+  {
+   "id": "G1-E035-000AB2-0",
+   "text": "I wound up junking that thing in Bartevo! It's the natural home of all scrap metal."
+  },
+  {
+   "id": "G1-E035-000B17-0",
+   "text": "If you can fix that FlowMover, it might start running again. As to whether the problem can be fixed...well, who's to say?"
+  },
+  {
+   "id": "G1-E035-000BA3-0",
+   "text": "Huh? You found and repaired my FlowMover? Wow, that's pretty impressive... ...Uh, did you, by chance, come to give it back to me?"
+  },
+  {
+   "id": "G1-E035-000BA3-1",
+   "text": "We're the ones who fixed it! Besides, you only threw it out 'cause you didn't want it anymore."
+  },
+  {
+   "id": "G1-E035-000D0F-0",
+   "text": "You beat La Shiec?! Good job! So, uh, do you still need that FlowMover? If you were going to junk it, I'd take it off your hands."
+  },
+  {
+   "id": "G1-E035-000A2F-0",
+   "text": "When a FlowMover works, it's amazing! It just glides right over the water. Really, I can't recommend one enough!"
+  },
+  {
+   "id": "G1-E019-000548-0",
+   "text": "This is Drasgow, the Island City... You're welcome to stay as long as you like."
+  },
+  {
+   "id": "G1-E019-0005FD-0",
+   "text": "The port's gonna be filled with trade and tourist vessels! I never thought the day would come."
+  },
+  {
+   "id": "G1-E019-0005A6-0",
+   "text": "How did you get here? Sea travel was shut down when martial law was imposed."
+  },
+  {
+   "id": "G1-E019-001325-0",
+   "text": "Can I tell you something? I've always wished I could be a sailor...to explore the sea on a great vessel! Now I can make that dream come true, so thank you!"
+  },
+  {
+   "id": "G1-E019-000288-0",
+   "text": "I've heard that the Crimson Divinity, known as the Red Dragon, guards the apex of Abion Tower. Just thinking about it gives me the heebie-jeebies..."
+  },
+  {
+   "id": "G1-E019-000330-0",
+   "text": "It's said that the Red Dragon stands sentinel over an enchanted sword that can thwart the forces of magic. The blade itself is made of something called \"laconia\"."
+  },
+  {
+   "id": "G1-E019-0003E2-0",
+   "text": "You did what? You slew the Red Dragon? I would think that's impossible... but you really made it happen."
+  },
+  {
+   "id": "G1-E019-00045B-0",
+   "text": "Thank you! Finally, we're free to sail to the mainland. This is a great turn of events!"
+  },
+  {
+   "id": "G1-E019-0004BE-0",
+   "text": "I'm Choko Oneesan! Good luck on your next adventure!"
+  },
+  {
+   "id": "G1-E019-0010E2-0",
+   "text": "My name is Miki, and I'm a gamer. Did you ever own a Master System?"
+  },
+  {
+   "id": "G1-E019-001138-0",
+   "text": "Aha! So we both like older games, I take it? I like this version's music, but the Mark III and FM soundtracks were both good, too, right?"
+  },
+  {
+   "id": "G1-E019-0011D4-0",
+   "text": "Are you serious...? Well, you should at least give it a try! Hmmmmph!"
+  },
+  {
+   "id": "G1-E046-002A79-0",
+   "text": "De other side o' town is fulla liars!"
+  },
+  {
+   "id": "G1-E046-000F93-0",
+   "text": "North o' dis village, over de iceberg, stands de Corona Tower."
+  },
+  {
+   "id": "G1-E046-000FE4-0",
+   "text": "We dug de system o' passes 'cause it's so freakin' cold here, ye dig?"
+  },
+  {
+   "id": "G1-E046-001191-0",
+   "text": "De Laerma Berries're real tasty, but it's a cryin' shame... Ye gotsteh be quick 'n stash 'em in a Laconian Pot before dey wither, ye dig? Do ye?"
+  },
+  {
+   "id": "G1-E046-00276D-0",
+   "text": "I can tells ye somethin' 'bout de Aeroprism. It converts magic inteh controlled electromagnetic waves. Dis way, it can eradicate gravitational fields, showin' ye what used teh be unseen by de naked eye. It's kinda hard teh explain, ye dig?"
+  },
+  {
+   "id": "G1-E046-002871-0",
+   "text": "De Laerma Tree needs de light o' de Eclipse Torch teh grow. At dat point, ye can pluck de Laerma Berries dat sprout from de tree. Do ye dig?"
+  },
+  {
+   "id": "G1-E046-002917-0",
+   "text": "Dezoris, de planet o' everlastin' summer? Feh! Who told ye dat malarkey? Dis place'll always be on ice, and dat's dat, ye dig?"
+  },
+  {
+   "id": "G1-E046-002C9F-0",
+   "text": "Dis is Aukbar Village, ye dig? Ye're most welcome here, ye kind travelers from Palma."
+  },
+  {
+   "id": "G1-E046-002D6C-0",
+   "text": "Some folks're wantin' teh plant more o' dem Laerma Trees. Dere's no point, ye dig? We can't be dat dern irresponsible wit' de Eclipse Torch!"
+  },
+  {
+   "id": "G1-E046-00040E-0",
+   "text": "Da Corona Tower's past da iceberg ta da south."
+  },
+  {
+   "id": "G1-E046-00044F-0",
+   "text": "We dug da system o' passes 'cause it's so dern cold here, got it?"
+  },
+  {
+   "id": "G1-E046-0021C0-0",
+   "text": "I can tells ya somethin' 'bout da Laerma Berries. Dey convert magic inta controlled electromagnetic waves. Dis way, dey can eradicate gravitational fields, showin' ya what used ta be unseen by da naked eye. It's kinda hard ta explain, got it?"
+  },
+  {
+   "id": "G1-E046-0022C7-0",
+   "text": "Da Christmas Tree needs da light o' da Aeroprism ta grow. At dat point, ya can pluck da Eclipse Torches dat sprout from da tree. Ya got it?"
+  },
+  {
+   "id": "G1-E046-002D07-0",
+   "text": "Dis is Aukbar Village, got it? Ya're not welcome here, ya awful aliens from Palma!"
+  },
+  {
+   "id": "G1-E046-0024ED-0",
+   "text": "Da other side o' town tells nothin' but lies. Watch your back, got it?"
+  },
+  {
+   "id": "G1-E050-0000DC-0",
+   "text": "Between ye 'n me... La Shiec despises somethin' called Damoah's Crystal, which I hear is owned by a seer. Dat thing's not just some stone, ye dig? It's got way more to it den dat."
+  },
+  {
+   "id": "G1-E050-0001A4-0",
+   "text": "Ye can find Seer Damoah livin' on Palma, tucked away in Baya Malay Tower. Don't ye know dat already, ye freakin' Palmans?"
+  },
+  {
+   "id": "G1-E050-000230-0",
+   "text": "Dis is miraculous... I'm proud o' all ye've gotten done! I really am..."
+  },
+  {
+   "id": "G1-E050-0008C2-0",
+   "text": "Thank ye! De Carbuncle Eye'll remain as a symbol o' our alliance..."
+  },
+  {
+   "id": "G1-E050-000919-0",
+   "text": "Oh well... dat's too bad. But ye won't get very far against La Shiec wit'out de Eclipse Torch, ye dig? 'specially where your Musk Cat's concerned... Can ye live wit' dat?"
+  },
+  {
+   "id": "G1-E050-000EC2-0",
+   "text": "Ye needs de Carbuncle Eye, ye dig?"
+  },
+  {
+   "id": "G1-E023-000597-0",
+   "text": "I'm Otegami Chie! Thanks for all of your letters. Please write to me about how you liked this game. I'll be waiting!"
+  },
+  {
+   "id": "G1-E023-0002B8-0",
+   "text": "What...? Where did you come from?! H-Hey, if you managed to enter, then there must be an exit, right? Tell me, please! How do we escape...?"
+  },
+  {
+   "id": "G1-E023-0002B8-1",
+   "text": "Sorry, old fella...we're trapped in here, too. Is there really no way out?"
+  },
+  {
+   "id": "G1-E023-000F10-0",
+   "text": "Listen to me, you can't beat La Shiec. It doesn't matter if there's four of you or four hundred of you. Turn back, before it's too late!"
+  },
+  {
+   "id": "G1-E023-000F10-1",
+   "text": "Not a chance...! Not after all we've been through."
+  },
+  {
+   "id": "G1-E023-0004A0-0",
+   "text": "They sent me here because I called La Shiec a dictator! You guys agree, right?"
+  },
+  {
+   "id": "G1-E023-0004A0-1",
+   "text": "That gets a \"hell yeah\" from me!"
+  },
+  {
+   "id": "G1-E023-000529-0",
+   "text": "I'm never giving in to La Shiec! I know right from wrong. I have to keep fighting the good fight!"
+  },
+  {
+   "id": "G1-E023-000E88-0",
+   "text": "Many of the people in my village were arrested. I heard that some are still in Triada Prison. I pray for their safety."
+  },
+  {
+   "id": "G1-E025-000A04-0",
+   "text": "Have you come here in full knowledge of Baya Malay Tower?"
+  },
+  {
+   "id": "G1-E025-000ABD-0",
+   "text": "Then you should leave at once! Evil flows freely throughout this tower. It is not a place for idle visitors!"
+  },
+  {
+   "id": "G1-E025-000158-0",
+   "text": "I have been expecting you. I am Damoah, the greatest seer in the Solar System. Do you believe in my power?"
+  },
+  {
+   "id": "G1-E025-000336-0",
+   "text": "Ugh, that is quite enough! Off with you, now! Leave!"
+  },
+  {
+   "id": "G1-E025-0001D4-0",
+   "text": "Hmm, yes... Tell me, are you seeking something?"
+  },
+  {
+   "id": "G1-E025-0002C3-0",
+   "text": "Do you wholly accept that my word is absolute?"
+  },
+  {
+   "id": "G1-E025-000300-0",
+   "text": "Oho? You dare to dispute my foresight?!"
+  }
+ ]
+}

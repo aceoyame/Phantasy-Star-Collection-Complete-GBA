@@ -177,14 +177,8 @@ def main():
     battles.add_argument("--edge-backgrounds", choices=(*battle_choice.SIDES, battle_choice.INHERIT), help="only the battlefield of The Edge")
     battles.add_argument("--all-combinations", action="store_true", help="every combination that exists, one ROM for each")
     battles.add_argument("--output", metavar="FILE", help="name of the ROM, if only one is built")
-    parser.add_argument("--generations-pack", help="local verified dialogue pack manifest (PS1/PS2)")
+    parser.add_argument("--generations-pack", help="optional replacement for the built-in Generations tables")
     args = parser.parse_args()
-    if args.generations and not args.generations_pack:
-        bundled = os.path.join(HERE, "..", "private_generation", "pack.json")
-        if os.path.isfile(bundled):
-            args.generations_pack = bundled
-        else:
-            print("Script enabled: Adapted (I and II), Improved (III).")
     if args.generations_pack and not args.generations:
         parser.error("--generations-pack conflicts with --no-generations")
     if args.ta_mask is not None and (not 0 <= args.ta_mask <= 0xff or args.adventures == "all"):
@@ -201,7 +195,7 @@ def main():
         parser.error(str(exc))
     script_headers, script_receipt = None, None
     if args.generations:
-        script_headers = os.path.join(args.out, ".psc-script-headers", "imported" if args.generations_pack else "adapted")
+        script_headers = os.path.join(args.out, ".psc-script-headers", "imported")
         try:
             script_receipt = gen_script.generate(script_headers, args.generations_pack)
         except (OSError, ValueError, TypeError, KeyError) as exc:

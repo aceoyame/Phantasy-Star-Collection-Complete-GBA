@@ -1,0 +1,4 @@
+gen_texts.h text eol=lf
+gen_counts.h text eol=lf
+gen_far.bin binary
+dialogue/*.json text eol=lf

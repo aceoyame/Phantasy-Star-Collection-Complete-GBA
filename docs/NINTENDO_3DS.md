@@ -33,7 +33,7 @@ Saves are written to a new file first, which then takes the place of the old one
 ## Building
 
 ```
-python3 source/portable/build_portable.py ROM.gba OUT --3ds --originals CARTRIDGES [--generations-pack private_generation/pack.json]
+python3 source/portable/build_portable.py ROM.gba OUT --3ds --originals CARTRIDGES
 ```
 
 It needs devkitARM with libctru (`DEVKITPRO`, `DEVKITARM`), or `PSC_3DS_TOOLKIT=FOLDER` after `tools/make_3ds_toolkit.sh FOLDER`, which makes the same parts from their sources on GitHub.
