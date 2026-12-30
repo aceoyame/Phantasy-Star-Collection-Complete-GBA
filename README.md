@@ -86,6 +86,8 @@ Put the three matching Genesis images for II, III and IV in `donors`. [These are
 
 RetroArch already provides these settings through its Video and Shader menus.
 
+If you've already got the December 30 desktop ZIP, you can also update just the standalone window frontends without rebuilding the game engine. Extract the desktop ZIP and run `bash tools/relink_desktop_display.sh /path/to/Ready out/display` from the source directory with GCC, SDL2 development headers and MinGW-w64 installed. Copy the outputs into their corresponding Ready folders. The Windows frontend needs the new engine DLL in the same folder. Both original RetroArch cores stay unchanged. See [the build checks](docs/R26_BUILD_CHECKS.md) for what was tested.
+
 ### DS and 3DS
 
 For the DS, run the following from the same folder.
@@ -99,7 +101,7 @@ For the 3DS, install [devkitARM and libctru](https://devkitpro.org/wiki/Getting_
 
     python3 source/portable/build_portable.py "$ROM" out/3ds --3ds --originals donors --require-all-games --simple-launcher
 
-Put the .3dsx and matching collection.gba in `/3ds/phantasy_star/`. Tap Display on the bottom screen to change scaling, texture filtering, scanlines or the size of the viewport. See [3DS setup](docs/NINTENDO_3DS.md) for sound and controls.
+Put the .3dsx and matching collection.gba in `/3ds/phantasy_star/`. On a build made with the latest source, tap Display on the bottom screen to change scaling, texture filtering, scanlines or the size of the viewport. The existing prebuilt handheld ZIP still has the previous 3DS executable. See [3DS setup](docs/NINTENDO_3DS.md) for sound and controls.
 
 ### Patches
 

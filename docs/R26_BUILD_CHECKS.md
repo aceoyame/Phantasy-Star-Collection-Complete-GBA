@@ -23,3 +23,15 @@ Run `bash audit/run_display_regressions.sh`. It uses synthetic frames rather tha
 The SDL2 dummy-video runtime test also checks the actual rendered scanline pixels, filtering, window size and hotkeys. The save fixture checks both old and new desktop display settings. All 13 existing fixed regression fixture executions passed with UBSan.
 
 The updated standalone Windows frontend compiles with MinGW-w64, Linux frontend with SDL2 development headers, and 3DS frontend with ARM GCC and the included libctru headers. This is frontend verification, not a new end-to-end game build or a test on handheld hardware. The DS's existing near-full-screen renderer is unchanged.
+
+### Desktop binary relink
+
+For the Windows and Linux desktop ZIP, I rebuilt the standalone frontends using the already released R26 core as the engine. No game program translation or ROM changes were made. The Linux program links to the existing .so with a relative library path. On Windows, the new frontend links to a separate engine DLL copied from the exact old core, adding seven collection API exports in a new read-only PE section. The tool verifies the old core hash, preserves every original section byte and all 25 original exports, and leaves the original RetroArch DLL untouched. The regular full-source build remains unchanged.
+
+The Linux release executable started against the packaged R26 input with the SDL dummy video and audio drivers, accepted F2/F3/F4/F5, saved the new settings, and exited cleanly. The SDL synthetic renderer fixture and all 13 fixed UBSan fixtures also passed. The Windows executable links with MinGW-w64; its import table resolves to the new engine DLL. Native Windows execution is not verified: Wine failed before starting the guest, and the Windows test devices were offline. The 3DS renderer objects compile for ARMv6K with the included libctru headers; no new linked .3dsx was produced. The existing handheld ZIP is unchanged.
+
+Build the two desktop frontends again from the exact previous desktop package with:
+
+    bash tools/relink_desktop_display.sh /path/to/extracted-desktop/Ready out/display
+
+This frontend-only relink requires the exact released cores, not donor ROMs. The full-source build procedure above is still the usual way to build the whole project.
