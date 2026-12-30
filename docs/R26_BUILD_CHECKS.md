@@ -35,3 +35,13 @@ Build the two desktop frontends again from the exact previous desktop package wi
     bash tools/relink_desktop_display.sh /path/to/extracted-desktop/Ready out/display
 
 This frontend-only relink requires the exact released cores, not donor ROMs. The full-source build procedure above is still the usual way to build the whole project.
+
+### 1.0 3DS release build
+
+Built the complete 3DS executable with the bundled devkitPro sources and ARM GCC, using the exact R26 collection input and all three verified donor inputs. The linked ELF contains the updated scaler and display panel functions. The 3DSX header and archive checksum were verified.
+
+3DSX SHA-256: `6839e51f79a838f2b69458d956d0c87d2d80e150c6825ea857b1242bd1b6d3a2`
+
+Handheld ZIP SHA-256: `0859afaee0819f514f730c0c9e2d918c3f6df7576c212dd8c5d39a4dcce8a076`
+
+The handheld archive retains the original GBA and DS files. Physical 3DS testing remains outstanding.

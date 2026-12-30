@@ -4,7 +4,7 @@ It always bugged me that the GBA got a Phantasy Star Collection and they left IV
 
 That puts it at 14 games in one 32 MB GBA ROM. I still want this to work on an actual GBA, right down to the Micro. There are also Windows and Linux versions, RetroArch cores for both, and experimental DS and 3DS builds.
 
-This is the 1.0 launch of Phantasy Star Collection Complete, based on R26. Back up your save before switching builds. The DS and 3DS versions remain experimental, and the latest 3DS display changes are available in source.
+This is the 1.0 launch of Phantasy Star Collection Complete, based on R26. Back up your save before switching builds. The DS and 3DS versions remain experimental, and the updated 3DS display build is included in the handheld package.
 
 ## What's on here
 
@@ -101,7 +101,7 @@ For the 3DS, install [devkitARM and libctru](https://devkitpro.org/wiki/Getting_
 
     python3 source/portable/build_portable.py "$ROM" out/3ds --3ds --originals donors --require-all-games --simple-launcher
 
-Put the .3dsx and matching collection.gba in `/3ds/phantasy_star/`. On a build made with the latest source, tap Display on the bottom screen to change scaling, texture filtering, scanlines or the size of the viewport. The existing prebuilt handheld ZIP still has the previous 3DS executable. See [3DS setup](docs/NINTENDO_3DS.md) for sound and controls.
+Put the .3dsx and matching collection.gba in `/3ds/phantasy_star/`. Tap Display on the bottom screen to change scaling, texture filtering, scanlines or the size of the viewport. See [3DS setup](docs/NINTENDO_3DS.md) for sound and controls.
 
 ### Patches
 
