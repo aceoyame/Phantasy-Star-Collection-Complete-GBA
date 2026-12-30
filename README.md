@@ -5,7 +5,8 @@ It always bugged me that the GBA got a Phantasy Star Collection and they left IV
 That puts it at 14 games in one 32 MB GBA ROM. There are also Windows and Linux versions, RetroArch cores, and experimental DS and 3DS builds. To re-iterate, any platform that is not GBA is experimental and needs testing. Nothing bad should happen of course but I can't vouch for the quality of those yet as I did all of my testing in GBA
 
 
-## AI Disclosure - This was an AI assisted project done over the course of 6 months with heavy personal involvement. This series of games is quite dear to me and I will be damned if it came out as slop. There are a few pieces of AI generated art in the added content I ported over that I would LOVE if someone replaced with handmade pieces. Those are placeholders derived from the Generations games as I do not have funds for paying for art unfortunately and I am well, not an artist.
+## AI Disclosure - This was an AI assisted project done over the course of 6 months with heavy personal involvement. 
+This series of games is quite dear to me and I will be damned if it came out as slop. There are a few pieces of AI generated art in the added content I ported over that I would LOVE if someone replaced with handmade pieces. Those are placeholders derived from the Generations games as I do not have funds for paying for art unfortunately and I am well, not an artist.
 
 ## Licensing - Anyone is free to use any aspect of this for any purpose. This is for the people. I spent real time on it and I hope people enjoy it.
 
