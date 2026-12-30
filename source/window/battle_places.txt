@@ -1,0 +1,148 @@
+# battle_places.txt - single instructions and numbers of the game that know where something stands in PSIV's battles.
+#
+# The game's code was made for a smaller picture: x*3/4, y*5/7.  Everything here turns such a place into our
+# picture, which shows the original's dots (40, 42) to (280, 170) one to one.  battle.py assembles both columns, looks whether
+# the ROM has the left one, and writes the right one.
+#
+#     address   the game's instruction          ours                                  @ comment
+#
+# "arm", "thumb" and "words" at the beginning of a line say how to read the lines behind it.  Names of our own routines may be
+# used: they stand in battle.s.  Names in [brackets] are those of the routines in the older C source of the GBA version.
+
+
+# ==== where fighters stand ====
+# In the original an enemy's middle is 8 * place dots from the left, place being bits 0-6 of its byte in the group; the five
+# members of the party stand at 160, 112, 208, 64, 256.  The game computes (3 * x - 480) / 4 + 120; we want x - 40, written as
+# (4 * x - 640) / 4 + 120, so that only two instructions differ.
+
+thumb
+087F99F6  movs r1,#3               -> movs r1,#4                         @ [battle_party_center_x], original + 128
+087F9ABC  movs r0,#24              -> movs r0,#32                        @ [battle_enemy_source_center_x]
+087FB818  movs r1,#3               -> movs r1,#4                         @ [battle_source_x_to_gba], for effects
+087FB878  movs r1,#3               -> movs r1,#4
+087FD190  movs r1,#3               -> movs r1,#4
+087FB834  movs r1,#5               -> movs r1,#7                         @ [battle_source_y_to_gba]: (5 * y - 640) / 7
+arm
+088039A8  add r1,r1,r1,lsl #1      -> lsl r1,r1,#2
+088039AC  sub r1,r1,#864           -> sub r1,r1,#1152
+08804A84  add r0,r0,r0,lsl #1      -> lsl r0,r0,#2
+08804AC4  add r0,r0,r0,lsl #1      -> lsl r0,r0,#2
+088060C8  add r0,r0,r0,lsl #1      -> lsl r0,r0,#2
+08806134  add r0,r0,r0,lsl #1      -> lsl r0,r0,#2
+08806138  sub r0,r0,#864           -> sub r0,r0,#1152
+088062F4  add r0,r0,r0,lsl #1      -> lsl r0,r0,#2
+0884218C  add r0,r0,r0,lsl #1      -> lsl r0,r0,#2
+088442DC  add r2,r2,r2,lsl #1      -> lsl r2,r2,#2
+088442E0  sub r2,r2,#864           -> sub r2,r2,#1152
+words
+087F9A0C  0xFFFFFCA0               -> 0xFFFFFB80                         @ -864, -1152: the original + 128, times 3 or 4
+087FB82C  0xFFFFFCA0               -> 0xFFFFFB80
+087FB88C  0xFFFFFCA0               -> 0xFFFFFB80
+087FD250  0xFFFFFCA0               -> 0xFFFFFB80
+087FB848  0xFFFFFD80               -> 0xFFFFFB5A                         @ -640, -7 * 170: line 170 with its 128 is our line 0
+087F9AD0  0xFFFFFE20               -> 0xFFFFFD80                         @ -480, -640
+08804B00  0xFFFFFE20               -> 0xFFFFFD80
+0880617C  0xFFFFFE20               -> 0xFFFFFD80
+08806340  0xFFFFFE20               -> 0xFFFFFD80
+088421E0  0xFFFFFE20               -> 0xFFFFFD80
+
+# Tables with the middles of the party.
+08C49B5C  120, 84, 156, 48, 192    -> 120, 72, 168, 24, 216
+08CACAB8  120, 84, 156, 48, 192    -> 120, 72, 168, 24, 216
+08CAFCB8  120, 84, 156, 48, 192    -> 120, 72, 168, 24, 216
+0904B290  120, 84, 156, 48, 192    -> 120, 72, 168, 24, 216
+08C81E18  102, 66, 138, 30, 174    -> 96, 48, 144, 0, 192                @ left edges
+bytes
+08CB0DD6  120, 84, 156, 48, 192    -> 120, 72, 168, 24, 216
+halfwords
+08C7CC28  120, 84, 156, 48, 192    -> 120, 72, 168, 24, 216
+
+# ==== battlefields whose colours change ====
+# The game asks the original's list which battlefield does that; now the answer is always "none", because battle_background.c does
+# it.  Battlefield 31, where the first Dark Force is, was a case of its own.
+
+thumb
+0883CDE6  bl 0x087F996C            -> movs r0,#0; nop
+0883CDC8  bne 0x0883CDE2           -> b 0x0883CDE2
+
+# ==== enemies that move ====
+# The game kept whole pictures of small enemies in the picture memory behind the page.  Our background stands there.
+
+arm
+0883884C  bl 0x08CBA850            -> bl 0x088037B4                      @ draws only what is not in that store
+08838850  bl 0x08CBA8A8            -> mov r4,r0                          @ keeps what was drawn
+08839E40  bl 0x08C80A00            -> bl arm_next_step                   @ how fast a defeated enemy vanishes
+
+# ==== the party's place in the picture ====
+# The game's party is 36 dots wide and stands in lines 91 to 124; ours is 48 dots wide (Wren with his gun 56) and begins in line
+# 78.  These routines draw only that part of the picture, or look whether an enemy reaches into it.
+
+arm
+0880396C  cmp r0,#92               -> cmp r0,#79                         @ [battle_ui_stage_generic_anim]: enemies move
+08803998  mov r9,#102              -> mov r9,#96                         @ 120 - half a member
+0880399C  mov r5,#138              -> mov r5,#144
+08C48D1C  cmp r1,#18               -> cmp r1,#28                         @ a member changes his pose: which columns?
+08C48D20  movle r1,#18             -> movle r1,#28
+08C48D2C  sub r1,r1,#18            -> sub r1,r1,#28
+08C48D30  cmp r4,#222              -> cmp r4,#212
+08C48D34  movge r4,#222            -> movge r4,#212
+08C48D38  add r2,r4,#18            -> add r2,r4,#28
+
+087F28A4  cmp r2,#91               -> cmp r2,#78                         @ a member is painted white over his picture
+087F28B0  sub r0,r4,#223           -> sub r0,r4,#217                     @   if he stands between columns 24 and 216
+087F28B4  cmn r0,#205              -> cmn r0,#193
+087F28F0  sub r1,r4,#18            -> sub r1,r4,#24
+087F28F8  add sl,r4,#18            -> add sl,r4,#24
+087F2978  cmp r0,#91               -> cmp r0,#78
+087F2A04  add r1,r4,#21            -> add r1,r4,#27
+087F2A30  mov r3,#91               -> mov r3,#78
+087F2A3C  cmp r7,#90               -> cmp r7,#77
+087F2AA0  sub r3,r2,#18            -> sub r3,r2,#24
+087F2AB0  add r2,r2,#18            -> add r2,r2,#24
+087F2AE0  mov r3,#91               -> mov r3,#78
+
+# [battle_present_actor_pose_dirty]: only the one who acts is redrawn.  What is behind him is kept by battle_party.c.
+088442D0  mvn r4,#102              -> mvn r4,#96
+088442EC  cmn r4,#205              -> cmn r4,#193
+088442F4  mov r0,#102              -> mov r0,#96
+0884431C  mov r0,#0                -> mov r0,r1                          @ r1 = the game's room, r5 = left edge
+08844320  mov r2,#0                -> mov r1,r5
+08844324  ldrb r3,[r1,-r2]         -> bl arm_restore_behind
+08844328  strb r3,[r6,-r2]         -> b 0x08844410
+088443B0  mov r0,#255              -> mov r0,r2
+088443B4  and r0,r0,r4,lsl r9      -> mov r1,r5
+088443B8  add r1,r1,r5             -> bl arm_save_behind
+088443BC  mov r3,#0                -> mov r0,#255
+088443C0  ldrb r6,[r1,-r3]         -> and r0,r0,r4,lsl r9
+088443C4  strb r6,[r2,-r3]         -> b 0x088443E8
+0884442C  mov r0,#91               -> mov r0,#78
+
+# [battle_party_source_attack]: a swing with sword or claw
+thumb
+0883AFA4  subs r0,#18              -> subs r0,#24
+0883AFC0  cmp r0,#205              -> cmp r0,#193
+0883B060  movs r0,#91              -> movs r0,#78
+
+# [battle_process_new_party_deaths]: a member falls and flashes
+arm
+08C1FEBC  push {r0,r1,r2}          -> b 0x08C8153C                       @ here the game looks whether its room was overwritten
+08C81584  mvn r0,#199              -> mov r0,r6
+08C81588  sub r0,r0,#1024          -> sub r1,r5,sl
+08C8158C  ldrb r2,[r5]             -> bl arm_save_behind
+08C81590  add r1,r6,r0             -> b 0x08C816BC
+08C816DC  mvn r1,#199              -> mov r1,r0
+08C816E0  sub r1,r1,#1024          -> mov r0,r6
+08C816E4  add r0,sl,r0             -> bl arm_restore_behind
+08C816E8  add r2,r6,r1             -> b 0x08C81818
+08C81984  cmp r0,#92               -> cmp r0,#79
+08C819B4  add r0,r0,#36            -> add r0,r0,#48
+08C819EC  cmp r0,#92               -> cmp r0,#79
+08C81A1C  add r0,r0,#36            -> add r0,r0,#48
+08C81B04  cmp r0,#92               -> cmp r0,#79
+08C81B34  add r0,r0,#36            -> add r0,r0,#48
+08C81B6C  cmp r0,#92               -> cmp r0,#79
+08C81B9C  add r0,r0,#36            -> add r0,r0,#48
+words
+08C81BB8  0x0202F550               -> 0x0202E920                         @ the page from line 91 or 78 on
+08C81BD4  0x06005550               -> 0x06004920                         @ the screen from there on
+08C81BD8  0x840007F8               -> 0x84000B04                         @ 34 or 47 lines

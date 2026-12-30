@@ -70,3 +70,44 @@ Release48/source/psc8/core/tests/zex
 Release48/source/psc8/core/tests/allops
 Release48/source/psc8/core/tests/smslock_c
 Release48/source/psc8/core/tests/smslock
+
+__pycache__/
+*.pyc
+tests/emulator
+tests/saves
+tests/results/
+tests/cache/
+
+# Private imported script build outputs must not be committed.
+.psc-script-headers/
+script-receipt.json
+/private_generation/
+
+source/ingame/gen_far.bin
+source/art/pictures/
+tests/expected/
+
+# made by source/nds/build.sh and tests/nds/build.sh
+source/nds/work/
+tests/nds/melonDS/
+tests/nds/objects/
+tests/nds/libds.so
+
+# R26 local build inputs, outputs and third-party sources
+/BASE/
+/donors/
+/work/
+*.bps
+*.sav
+*.srm
+*.nds
+*.3dsx
+*.cdc
+*.4bpp
+*.gba.patch
+*.patch
+!tests/nds/melonds.patch
+!source/nds/collection/icon.bmp
+!source/portable/front/icon_3ds.png
+/dependencies/
+!tests/deep/vbam_deep.patch

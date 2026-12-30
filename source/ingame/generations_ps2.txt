@@ -1,0 +1,554 @@
+# Phantasy Star II, SCRIPT: GENERATIONS.  Party talks, scenes and changed lines in the spirit of the remake Generation:2.
+# The words are new; nothing is copied from the remake or its translations.  gen_script.py turns this file into gen_texts.h.
+#
+# [NAME] conditions          An entry.  A blank line begins a new page: 4 lines of 24 letters, broken by gen_script.py.
+#   stage=a-b                part of the story, see gen2_stage() in gen_ps2.c
+#   place=a-b                number of the map, hexadecimal
+#   with=1,3                 these people have to be in the party
+#   auto                     comes by itself, once, while walking; without it the entry waits for TALK
+#   hint                     what TALK says when nothing is new: the next goal
+#   gone                     only if Nei is not alive      first  not in a New Game Plus
+# Who speaks stands in front of the page: {H} the hero, {1} to {7} Nei, Rudo, Amy, Hugh, Anna, Kain, Shir, {C} and {D} the
+# people behind the hero, or Commander.  A page without a speaker keeps the faces that are there.
+
+#   pack                     this entry has words only in a pack of the owner's own discs (tools/build_generation_pack.py)
+# More conditions for packs: need=4 and absent=4 (things, decimal), after=NAME, before=NAME, flag=37 and noflag=37 (bytes of the story from
+# C700 on), pays=1000, gives=19; event text=91C tail=1: a scene in front of this text of the game, of which the last sentences remain.
+# The number of an entry is its bit in saves: new ones that are heard once belong behind all others of their kind.
+
+# ---- scenes that come by themselves ----
+
+[MORNING] auto first stage=0 place=04 with=1
+{1}: You packed for one. I counted the bread.
+
+{H}: It is the Biosystems Lab. Nobody who went there came back.
+
+{1}: Seven months ago they threw stones at me, and you stood in front.
+
+{1}: Now I stand in front. Or beside you. Choose.
+
+{H}: ~Beside me, then.
+
+{1}: Good. I packed more bread.
+
+[CALL RUDO] auto place=04 with=2
+Commander: {H}, this is the Commander. I have read the file on {2}.
+
+Commander: The monsters killed his wife and his daughter. He was out hunting that day.
+
+Commander: He does not miss. He does not forgive himself, either. Look after him.
+
+{2}: I can hear that thing from here, you know.
+
+[CALL AMY] auto place=04 with=3
+Commander: {3} is a doctor, not a soldier. The hospital wanted to keep her.
+
+Commander: She told them she was tired of mending what somebody could prevent.
+
+{3}: I said it more politely. A little.
+
+[CALL HUGH] auto place=04 with=4
+Commander: {4} studied the life of Mota. He knows every monster by its old name.
+
+Commander: Most of them were harmless two years ago. He takes it personally.
+
+{4}: They were field mice, Commander. Somebody has to take it personally.
+
+[CALL ANNA] auto place=04 with=5
+Commander: {5} is a guardian. She hunts the hunters who turned to robbery.
+
+Commander: She asked to go with you, by name. She did not say why.
+
+{5}: You were fair to somebody once, {H}. That is rarer than you think.
+
+[CALL KAIN] auto place=04 with=6
+Commander: {6} repaired machines. All the shops asked me to keep him busy elsewhere.
+
+{6}: I fix them. They break afterwards. That is not the same thing.
+
+Commander: Point him at robots, {H}. Only at robots.
+
+[CALL SHIR] auto place=04 with=7
+Commander: {7} comes from one of the best families on Mota. She also steals.
+
+Commander: I would ask for my desk clock, but I doubt it would help.
+
+{7}: It runs slow anyway.
+
+[TEIM] auto stage=2 with=1
+{1}: She put out her hand to him, and he did not know her.
+
+{H}: The veil was my idea.
+
+{1}: You wanted her safe. So did he. Everybody wanted it.
+
+{1}: I will remember her name. Teim. Somebody should.
+
+[RECORDER] auto stage=3 place=04 with=1
+{1}: Somebody poured all that power into one lab. On purpose.
+
+{H}: And it came from Climatrol. Two years ago.
+
+{1}: That is how old I am, {H}. I can count.
+
+{H}: You are you. The rest we will find out there.
+
+[CLIMATROL DOOR] auto stage=3-4 place=36 with=1
+{1}: Wait. Somebody up there knows my steps.
+
+{1}: I can hear her think. She calls me the second one, like a copy.
+
+{H}: There is no second one. There is {1}.
+
+{1}: Then hold on to that, whatever she says.
+
+[EMPTY CHAIR] auto gone stage=5-6 place=04
+{H}: I set the table for one too many. My hands did it by themselves.
+
+{C}: Leave the plate. I will sit here tonight, and we do not have to talk.
+
+{H}: She said the rain at this window told jokes. I never asked her for one.
+
+{H}: Never again, she said. So, never again.
+
+[WANTED] auto stage=6 place=00
+{C}: So we are criminals now. I always wondered how that would feel.
+
+{H}: You can still go home. They only have my face.
+
+{C}: They have a bad picture of you. Mine would be worse. I stay.
+
+[PALM] auto stage=8 place=04
+{C}: The sky has one light less tonight.
+
+{C}: I had a cousin on Palm. He wrote every year. I never wrote back.
+
+{H}: A whole world. And we stood in the room where it was aimed.
+
+{C}: Somebody else aimed it. Say that when you cannot sleep. I will say it, too.
+
+[DEZO] auto stage=8-9 place=01-03
+{C}: My breath freezes before I can curse.
+
+{H}: Ten years ago two ships crashed above this ice. My parents were on one of them.
+
+{C}: You never told us.
+
+{H}: I was there, too. I only remember the cold, and a man's hand.
+
+[LUTZ] auto stage=10 place=10-11
+{C}: So the girl in your dream was real. A thousand years ago.
+
+{H}: She won, with three friends beside her. And it came back all the same.
+
+{C}: Then we do it again. And after us somebody else will.
+
+{H}: I think that is what keeps the man in the ice awake.
+
+[LAST NIGHT] auto stage=11 place=10-11
+{H}: One door is left. I cannot promise that it opens from the inside.
+
+{C}: Nobody promised us anything at the start, either.
+
+{D}: Afterwards I want a house by the lake. With a door that creaks.
+
+{H}: Then let us go and earn it.
+
+[NOAH] auto gone place=63
+{C}: It smells of dust and oil. And a thousand years of waiting.
+
+{H}: {1} is not here to see it. So I look at everything twice.
+
+[NOAH NEI] auto stage=8-11 place=63 with=1
+{1}: It is not so big, the thing that made everyone so small.
+
+{H}: Are you afraid?
+
+{1}: Yes. I brought it along. It walks behind me, and I do not let it lead.
+
+# ---- TALK: one place, or one part of the story ----
+
+[SHELLEY] stage=0-2 with=1
+{1}: Who is Shelley?
+
+{H}: We grew up in the same orphanage. She beat me at everything but the sword.
+
+{1}: And now she is an agent, too.
+
+{H}: She went to the lab before me. I want to hear her laugh at me again.
+
+[BADGE] place=32-35
+{H}: An agent's badge under the glass. It has Shelley's number.
+
+{C}: No blood. Only her footprints, and they lead out of here.
+
+{H}: Then she is alive somewhere. Good. That is enough to go on.
+
+[RUDO AND TEIM] stage=2-4 with=2
+{2}: Darum robbed people for his girl. I would have done it, too.
+
+{H}: You did not.
+
+{2}: Nobody sent me a letter to say that she was alive.
+
+[RUDO LAB] place=32-35 with=2
+{2}: So this is the nursery. I have shot their children for two years.
+
+{H}: They did not ask to be made.
+
+{2}: No. That is the part that spoils my aim.
+
+[RUDO DAM] place=24-31 with=2
+{2}: A wall this thick, and one man with a card can drown a country.
+
+{H}: Or save it.
+
+{2}: Same card. I would feel better if it were heavier.
+
+[RUDO] stage=1-5 with=2
+{2}: I clean the gun every evening. Eighty strokes. My daughter used to count.
+
+{H}: You can teach me to count.
+
+{2}: ~Start at one, kid.
+
+[RUDO SNOW] stage=9-11 with=2
+{2}: She was afraid of snow. She had seen it in a book.
+
+{2}: I will tell her that it is quiet, and that it squeaks under your boots.
+
+[AMY] stage=2-5 with=3
+{3}: Everyone shows me where it hurts. You only say that you are fine.
+
+{H}: I am fine.
+
+{3}: You are bleeding on my bag, {H}.
+
+[AMY AT NIGHT] gone stage=5-7 with=3
+{3}: I read every book again. There was nothing I could have done.
+
+{H}: I know.
+
+{3}: I do not say it for you. I say it every night until I believe it.
+
+[AMY PALM] stage=8-11 with=3
+{3}: There is no hospital for a planet. So I take the next one, and the next.
+
+{3}: You are the next one. Sit down.
+
+[HUGH] stage=3-5 with=4
+{4}: I had a locust in a jar when I was ten. It ate from my hand.
+
+{4}: Now they carry people off. The eyes are the same. I always look at the eyes.
+
+[HUGH PAPERS] stage=5-8 with=4
+{4}: I wrote forty papers. They all begin with: According to Mother Brain.
+
+{H}: And the next one?
+
+{4}: It begins with: We went and looked.
+
+[HUGH MOSS] stage=9-11 with=4
+{4}: Moss under the ice! No machine planted it. Nobody gave permission!
+
+{H}: You are smiling.
+
+{4}: I am observing. With my whole face.
+
+[ANNA ARIMA] place=05 with=5
+{5}: The men who did this had good boots. I followed the prints for two days.
+
+{H}: And then?
+
+{5}: Then there were no more prints. Let us walk.
+
+[ANNA] stage=3-8 with=5
+{5}: I was one of them. A hunter who takes what he wants.
+
+{5}: A guardian let me go. I became one to find out why.
+
+{H}: And do you know?
+
+{5}: Ask me when I have let somebody go.
+
+[ANNA THIEF] stage=9-11 with=5
+{5}: Last night there was a thief at our packs. Half frozen. I let him go.
+
+{H}: So now you know why the guardian did it?
+
+{5}: Yes. It was cold, and I was tired of being right.
+
+[KAIN] stage=4-7 with=6
+{6}: I wanted to fly. They closed the port on the day I got my papers.
+
+{6}: So I repaired what was left. It all broke. I think I was angry.
+
+[KAIN SHIP] stage=8 with=6
+{6}: A ship! A real one, with a stick and a window!
+
+{H}: Please do not repair it.
+
+{6}: I would not dare. I only want to stand next to it.
+
+[KAIN WRENCH] stage=10-11 with=6
+{6}: The biggest machine ever made, and I am on my way to it with a wrench.
+
+{6}: {H}, I may have been born for this.
+
+[SHIR] stage=4-7 with=7
+{7}: My father owns nine shops. I have never paid in one of them.
+
+{H}: Then why do you steal?
+
+{7}: There, the door is open. Here somebody tries to stop me.
+
+[SHIR SPOON] stage=5-8 with=7
+{7}: Everyone on Mota gets what he needs. Have you seen how bored they are?
+
+{7}: I took a spoon once. A robot brought a new one and said: Good day.
+
+[SHIR SNOW] stage=9-11 with=7
+{7}: I looked for something to steal. They have ice, and each other.
+
+{7}: So I left something. Tell nobody. I have a name to lose.
+
+[NEI RUDO] stage=1-4 with=1,2
+{1}: You looked at me as if I were one of them.
+
+{2}: I did. The first evening.
+
+{1}: And now?
+
+{2}: Now I think you cannot cook. Pass the pot anyway.
+
+[NEI AMY] stage=2-4 with=1,3
+{3}: You grow a year in a month. Does it hurt?
+
+{1}: Only the shoes.
+
+{3}: If it ever hurts, come to me. Not to him. He faints.
+
+[NEI ANNA] stage=3-4 with=1,5
+{5}: You hold your claws too high. Show me. ~Better.
+
+{1}: Nobody ever taught me anything without a cage.
+
+{5}: Again. Until it is dull.
+
+[RUDO AMY] stage=2-8 with=2,3
+{3}: You should eat more than smoke, {2}.
+
+{2}: It is good smoke.
+
+{3}: ~Move over. And give me half.
+
+[HUGH ANNA] stage=3-8 with=4,5
+{4}: You move like a hunting cat, {5}. That is a compliment.
+
+{5}: You stare like a man with a net.
+
+{4}: I think that one was a compliment, too.
+
+[KAIN SHIR] stage=4-11 with=6,7
+{6}: My wrench is gone.
+
+{7}: Is it? Look in your left boot.
+
+{6}: How did you get it in there while I was walking?
+
+[RUDO KAIN] stage=4-11 with=2,6
+{6}: That cannon pulls to the left. I could fix it.
+
+{2}: I know that it does. That is worth more than straight.
+
+{2}: Touch it and I will fix you.
+
+[AMY SHIR] stage=4-11 with=3,7
+{7}: Do you need bandages? I may have found some.
+
+{3}: Found. In my bag, for example?
+
+{7}: I made sure that nobody could steal them. Somebody could.
+
+# ---- TALK, when nothing is new: the next goal ----
+
+[FILE RUDGER] pack
+
+[FILE ANNE] pack
+
+[FILE HUEY] pack
+
+[FILE AMIA] pack
+
+[FILE KEINZ] pack
+
+[FILE SILKA] pack
+
+[NEI AND RUDGER] pack
+
+[GAILA AMIA] pack
+
+[TREE NEI] pack
+
+[TREE RUDGER] pack
+
+[TREE ANNE] pack
+
+[TREE KEINZ] pack
+
+[SEA NEI] pack
+
+[TUBE] pack
+
+[ZEMA] pack
+
+[OPTANO] pack
+
+[MUSIK] pack
+
+[ENOS] pack
+
+[NANETTE] pack
+
+[ENOS BACK] pack
+
+[MOTAVIAN] pack
+
+[WEDDING] pack
+
+[NO GUESTS] pack
+
+[SHELLEY SAFE] pack
+
+[MOVING] pack
+
+[WHO IS THIS] pack
+
+[NEI SWORD] pack
+
+[LEAH] pack
+
+[PAT] pack
+
+[TEIMS FATHER] pack
+
+[TO NANETTE] hint pack
+
+[THE LETTER] hint pack
+
+[TO ARIMA] hint stage=0
+{H}: Arima lies north of here. Whatever went wrong on Mota went wrong there first.
+
+[TO SHURE] hint stage=1
+{H}: The robbers of Arima hide in Shure.
+
+{H}: And Darum will let nobody pass until he has his daughter back.
+
+[TO THE LAB] hint stage=2
+{H}: The way across is free. The lab lies south of Oputa. We need its recorder, and a key.
+
+[TO THE SEA] hint stage=3
+{H}: The power leaked from Climatrol, out in the lake.
+
+{H}: We need a way across the water. They may know one in Kueri, or in Roron.
+
+[TO UZO] hint stage=4
+{H}: The scooter crosses the sea. As far as Uzo.
+
+{H}: In the old days people ate something and walked under the water. Ask in Kueri.
+
+[TO PASEO] hint stage=5
+{H}: The lake is filling up. Back to the Central Tower. The Commander has to know.
+
+[TO THE DAMS] hint stage=6
+{H}: Four dams, four cards. The control tower keeps them, and its door listens to music.
+
+[TO THE SKY] hint stage=7
+{H}: The last dam is open. Then why is nobody cheering?
+
+[TO DEZO] hint stage=8
+{H}: Tyler spoke of somebody on Dezo. There is a ship on the roof of the Central Tower.
+
+[TO THE MANSION] hint stage=9
+{H}: Someone lives here who never ages. Not every Dezo man lies. We keep asking.
+
+[TO THE WEAPONS] hint stage=10
+{H}: Eight things in four places under this ice. They belong together, he said.
+
+[TO THE SHIP] hint stage=11
+{H}: The sword brings us back if we lose our way. So let us go forward.
+
+# ---- lines of the game that say more: 24 letters in a line, a new page after every third line ----
+
+[ARRIVES RUDGER] event pack
+
+[ARRIVES ANNE] event pack
+
+[ARRIVES HUEY] event pack
+
+[ARRIVES AMIA] event pack
+
+[ARRIVES KEINZ] event pack
+
+[ARRIVES SILKA] event pack
+
+[SILKA RETURNS] event pack
+
+[BRIEFING] event pack
+
+[RECORDER BACK] event pack
+
+[FLOOD GONE] event pack
+
+[FLOOD] event pack
+
+[FREE AGAIN] event pack
+
+[SCAR] event pack
+
+[TEIM TOWER] event pack
+
+[TEIM LETTER] event pack
+
+[NEIFIRST] event pack
+
+[NEIFIRST ACCUSES] event pack
+
+[NEI ANSWERS] event pack
+
+[NEI FALLS] event pack
+
+[CLIMATROL SHAKES] event pack
+
+[GAILA MOVES] event pack
+
+[MOTHER BRAIN] event pack
+
+[MOTHER BRAIN LAUGHS] event pack
+
+[NOAH VOICE] event pack
+
+[LAST FIGHT] event pack
+
+[TEXT 1105]
+{H}, bring me the recorder from the Biosystems Lab. It will tell us how those monsters came to be.
+
+You are not the first I send. Shelley left nine days ago. You two grew up in the same orphanage.
+
+There is no word from her. Find the recorder. And if you find her, tell her that I am waiting for a report.
+
+Come back, {H}. I hope from the bottom of my heart that we will meet again!
+
+[TEXT 1107]
+Splendid work, {H}! And Shelley is not with you. I will not ask. I will read it in the report.
+
+I believed that Mother Brain makes no mistakes. I even taught it to children.
+
+It protects us, and we have grown weak. We do not even notice.
+
+The library will read the recorder now. Go there. I will stay here and unlearn a few things.
+
+[TEXT 1810 question]
+"So the second one can talk! Did they teach you that word, human?
+
+You are a part of me that I threw away. Come then, Second! Show me what is left of you without me!"

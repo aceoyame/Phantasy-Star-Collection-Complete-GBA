@@ -1,0 +1,541 @@
+= code/bootstrap/Makefile
+d 20 3
+a 22 4
+GAME_TITLE     := Phantasy Star Collection
+GAME_SUBTITLE1 := R26, a fan project
+GAME_SUBTITLE2 := GBARunner3 by Gericom
+GAME_ICON      := $(CURDIR)/icon.bmp
+= code/core/arm7/Makefile
+d 18 1
+a 18 1
+SOURCES		:=	source source/Collection source/IpcServices source/Sound source/mmc
+a 24 6
+# source/ingame of the collection: what the lower screen has to know about the games
+ifeq ($(strip $(COLLECTION)),)
+$(error COLLECTION has to be the folder source/ingame of the collection)
+endif
+COLLECTION_FILES	:=	dungeon_map.c party.c ps2_people.c ps3_people.c
+
+d 60 1
+a 60 1
+export VPATH	:=	$(foreach dir,$(SOURCES),$(CURDIR)/$(dir)) $(COLLECTION)
+d 62 1
+a 62 1
+CFILES		:=	$(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.c))) $(COLLECTION_FILES)
+a 106 2
+
+$(COLLECTION_FILES:.c=.o) LowerScreen.o: CFLAGS += -include ds_memory.h -I$(COLLECTION) -I$(dir $(CURDIR))source/Collection -fno-strict-aliasing
+= code/core/arm7/source/IpcServices/GbaSaveIpcService.cpp
+d 22 1
+a 22 1
+    if (!_saveShared || _saveShared->saveDataSize == 0)
+= code/core/arm7/source/IpcServices/GbaSaveIpcService.h
+a 18 4
+
+    /// @brief Gets the save memory, or a null pointer when there is none yet.
+    const u8* GetSaveData() const { return _saveShared ? _saveShared->saveData : nullptr; }
+
+= code/core/arm7/source/main.cpp
+a 22 1
+#include "Collection/LowerScreen.h"
+a 115 1
+    ls_init();
+a 138 1
+    ls_update(sGbaSaveIpcService.GetSaveData());
+= code/core/arm9/Makefile
+a 32 1
+				source/Collection \
+d 38 1
+d 60 1
+a 60 1
+			-DLIBTWL_ARM9 -DARM9 $(EXTRA) #-DGBAR3_IRQ_YIELDING
+= code/core/arm9/gbarunner9.ld
+d 13 1
+a 13 1
+	ewram   : ORIGIN = 0x02040000, LENGTH = 640K
+d 28 1
+a 28 4
+/* 02000000: memory of the game; 02040000: this program; 020E0000: lower screen (LowerScreenShared.h); 02100000: translated code; 02180000: pieces of the cartridge */
+sdc_cache = 0x02180000;
+__heap_end = __heap_start + 96K;            /* tlsf.c takes 128 KB at most */
+ASSERT(__heap_end <= ORIGIN(ewram) + LENGTH(ewram), "no room for the heap")
+d 180 4
+a 183 1
+		KEEP (TranslatorAsm.o(.dtcm))
+d 221 1
+d 229 2
+d 237 2
+d 266 1
+a 266 1
+	__heap_start = ALIGN(8);
+= code/core/arm9/source/Application/GbaDisplayConfigurationService.cpp
+d 107 1
+a 107 1
+        sysipc_setBottomBacklight(displaySettings.enableCenterAndMask);
+d 145 1
+a 145 1
+        REG_MASTER_BRIGHT = 0; // the lower screen, see Collection/LowerScreen9.c
+= code/core/arm9/source/Emulator/VBlankIrq.s
+a 31 6
+#ifndef GBAR3_TEST
+    ldr sp,= dtcmIrqStackEnd
+    push {r0-r3,r12}
+    bl ls9_vblank
+    pop {r0-r3,r12}
+#endif
+d 49 1
+a 49 1
+    ldr sp,= sav_stackEnd
+= code/core/arm9/source/MemoryEmulator/MemoryLoad16.s
+d 130 1
+a 130 1
+arm_func memu_load16Vram4
+= code/core/arm9/source/MemoryEmulator/MemoryLoad32.s
+d 144 1
+a 144 1
+arm_func memu_load32Vram4
+= code/core/arm9/source/MemoryEmulator/MemoryLoad8.s
+d 82 1
+a 82 1
+arm_func memu_load8Vram4
+= code/core/arm9/source/MemoryEmulator/MemoryLoadStore.h
+d 48 7
+a 54 3
+extern void memu_load8Vram4(void);
+extern void memu_load16Vram4(void);
+extern void memu_load32Vram4(void);
+d 59 4
+= code/core/arm9/source/MemoryEmulator/MemoryStore16.s
+d 62 19
+d 86 1
+d 89 36
+= code/core/arm9/source/MemoryEmulator/MemoryStore32.s
+d 75 17
+d 97 34
+a 130 1
+    str r9, [r11, r10, lsr #15]
+= code/core/arm9/source/MemoryEmulator/MemoryStore8.s
+d 83 9
+a 96 1
+    bic r10, r10, #(1 << 15)
+d 99 10
+a 108 3
+    add r11, r11, r10, lsr #15
+    strh r9, [r11]
+    bx lr
+= code/core/arm9/source/MemoryEmulator/RomDefs.h
+a 2 1
+// There is no linear part any more: Collection/Translator.h.  These lie where no game reaches.
+= code/core/arm9/source/MemoryProtectionConfiguration.cpp
+a 3 1
+#include "Collection/Translator.h"
+d 26 2
+a 27 2
+    // mpu region 3: translated code (Collection/Translator.h)
+    MemoryProtectionRegionBuilder(TR_AREA, MPU_REGION_SIZE_512KB)
+= code/core/arm9/source/Peripherals/Graphics/RegBgCnt.s
+d 37 5
+a 41 4
+    // backgrounds 2 and 3 show the bitmap (Collection/BitmapMode.c)
+    ldr r12,= 0x4080
+    and r11, r10, #(1 << 4) // the second page
+    orr r12, r12, r11, lsl #5
+a 43 4
+    orr r9, r9, r9, lsl #16
+    bic r8, r8, #3
+    str r9, [r8]
+    bx lr
+a 51 4
+    ldrb r11, [r11]
+    and r11, r11, #7
+    cmp r11, #3
+        bxhs lr // it is a part of the bitmap
+= code/core/arm9/source/Peripherals/Graphics/RegBldCntBldAlpha.s
+a 11 7
+    ldrb r12, [r11]
+    and r12, r12, #7
+    cmp r12, #3 // the bitmap: 3 is like 2
+        andhs r12, r9, #0x4
+        orrhs r9, r9, r12, lsl #1
+        andhs r12, r9, #0x400
+        orrhs r9, r9, r12, lsl #1
+a 28 7
+    ldrb r12, [r11]
+    and r12, r12, #7
+    cmp r12, #3 // the bitmap: 3 is like 2
+        andhs r12, r9, #0x4
+        orrhs r9, r9, r12, lsl #1
+        andhs r12, r9, #0x400
+        orrhs r9, r9, r12, lsl #1
+= code/core/arm9/source/Peripherals/Graphics/RegDispCnt.c
+a 6 2
+#include <libtwl/gfx/gfxWindow.h>
+#include "Collection/BitmapMode.h"
+d 9 1
+a 9 1
+static bool isBitmapMode(u32 mode)
+d 11 10
+a 20 1
+    return mode >= 3 && mode <= 5;
+d 24 1
+a 24 1
+static void displayModeChange(bool isBitmap)
+d 26 1
+a 26 1
+    if (isBitmap)
+d 28 53
+a 80 8
+        mem_setVramFMapping(MEM_VRAM_FG_MAIN_BG_10000);
+        memu_setLoad8Handler(6, memu_load8Vram4);
+        memu_setLoad16Handler(6, memu_load16Vram4);
+        memu_setLoad32Handler(6, memu_load32Vram4);
+        memu_setStore8Handler(6, memu_store8Vram4);
+        memu_setStore16Handler(6, memu_store16Vram4);
+        memu_setStore32Handler(6, memu_store32Vram4);
+        bitmap_begin();
+a 81 22
+    else
+    {
+        mem_setVramFMapping(MEM_VRAM_FG_MAIN_OBJ_00000);
+        memu_setLoad8Handler(6, memu_load8Vram012);
+        memu_setLoad16Handler(6, memu_load16Vram012);
+        memu_setLoad32Handler(6, memu_load32Vram012);
+        memu_setStore8Handler(6, memu_store8Vram012);
+        memu_setStore16Handler(6, memu_store16Vram012);
+        memu_setStore32Handler(6, memu_store32Vram012);
+        REG_BG2CNT = *(u16*)&emu_ioRegisters[GBA_REG_OFFS_BG2CNT] & ~0x30;
+        REG_BG3CNT = *(u16*)&emu_ioRegisters[GBA_REG_OFFS_BG3CNT] & ~0x30;
+        bitmap_end();
+    }
+
+    // Two backgrounds show the bitmap: what is said about background 2 is true for 3 as well (see RegWinInOut.s, RegBldCntBldAlpha.s).
+    const u32 mask = isBitmap ? 0x0404 : 0;
+    const u32 winIn = *(u16*)&emu_ioRegisters[GBA_REG_OFFS_WININ];
+    const u32 winOut = *(u16*)&emu_ioRegisters[GBA_REG_OFFS_WINOUT];
+    const u32 blend = *(u16*)&emu_ioRegisters[GBA_REG_OFFS_BLDCNT];
+    REG_WININ = winIn | (winIn & mask) << 1;
+    REG_WINOUT = winOut | (winOut & mask) << 1;
+    REG_BLDCNT = blend | (blend & mask) << 1;
+d 89 1
+a 89 2
+    // The lower screen shows video memory bank B (Collection/LowerScreen9.cpp). The picture of the game is captured.
+    u32 dsDispCnt = 0x60000 | (newValue & ~0xFF);
+d 96 1
+a 96 1
+    if (newMode == 1)
+d 98 38
+a 135 2
+        dsDispCnt |= 2;
+        dsDispCnt &= ~(1 << 11);
+a 136 17
+    else if (newMode == 2)
+    {
+        dsDispCnt |= 2;
+        dsDispCnt &= ~(3 << 8);
+    }
+    else if (isBitmapMode(newMode))
+    {
+        dsDispCnt |= 5;
+        dsDispCnt &= ~(11 << 8);
+        dsDispCnt |= (dsDispCnt & (1 << 10)) << 1;
+        // 256 x 256 dots of one byte from 0 or, for the second page (0xA000), 0x8000
+        const u32 bitmap = 0x4080 | (newValue & (1 << 4)) << 5 | (*(u16*)&emu_ioRegisters[GBA_REG_OFFS_BG2CNT] & 3);
+        REG_BG2CNT = bitmap;
+        REG_BG3CNT = bitmap;
+    }
+    if (newValue & 0x80)
+        dsDispCnt &= ~0x1F00; // LowerScreen9.cpp makes the upper screen white
+d 138 4
+a 141 2
+    if (isBitmapMode(oldMode) != isBitmapMode(newMode))
+        displayModeChange(isBitmapMode(newMode));
+= code/core/arm9/source/Peripherals/Graphics/RegWinInOut.s
+a 13 7
+    ldrb r12, [r11]
+    and r12, r12, #7
+    cmp r12, #3 // the bitmap: 3 is like 2
+        andhs r12, r9, #0x4
+        orrhs r9, r9, r12, lsl #1
+        andhs r12, r9, #0x400
+        orrhs r9, r9, r12, lsl #1
+a 23 11
+    ldrb r12, [r11]
+    and r12, r12, #7
+    cmp r12, #3 // the bitmap: 3 is like 2
+        andhs r12, r9, #0x4
+        orrhs r9, r9, r12, lsl #1
+        andhs r12, r9, #0x400
+        orrhs r9, r9, r12, lsl #1
+        andhs r12, r9, #0x40000
+        orrhs r9, r9, r12, lsl #1
+        andhs r12, r9, #0x4000000
+        orrhs r9, r9, r12, lsl #1
+= code/core/arm9/source/Peripherals/Timers.s
+d 20 1
+a 20 1
+    bne cascaded
+a 28 19
+    // Does the next timer count the overflows of this one? Its lowest bit is bit 15 of this one then:
+    // the hardware timer is twice as fast as that of a GBA, and it has overflowed twice as often.
+    and r12, r8, #0xC
+    cmp r12, #0xC
+        beq 2f
+    ldr r12, [r8, #4]
+    tst r12, #(1 << 18)
+        beq 2f
+1:
+    ldrh r12, [r8, #4]
+    ldrh r9, [r8]
+    ldrh r10, [r8, #4]
+    cmp r12, r10
+        bne 1b
+    tst r12, #1
+    mov r9, r9, lsr #1
+    orrne r9, r9, #0x8000
+    bx lr
+2:
+a 35 10
+    bx lr
+
+cascaded:
+    sub r12, r8, #4
+    ldr r12, [r12, r11] // the timer before this one
+    tst r12, #(1 << 18)
+        bxne lr
+    movs r12, r12, lsl #16
+        bxne lr
+    mov r9, r9, lsr #1 // it has no reload value, see above
+= code/core/arm9/source/Save/Save.cpp
+a 13 1
+#include "cp15.h"
+a 28 3
+
+[[gnu::section(".ewram.bss")]]
+static u8 sSaveOnCard[SAVE_DATA_SIZE] alignas(32);
+a 116 1
+    memcpy(sSaveOnCard, gSaveData, sizeof(sSaveOnCard));
+a 185 42
+/* Only the parts that have changed are written: writing takes time, and it is not good for a card to be written to all the time.
+ * The way through a dungeon (the first 2 KB) changes with nearly every step; it is written together with something else or after
+ * some seconds. */
+#define SECTOR              512
+#define MAP_SECTORS         4
+#define MAP_WAIT_FRAMES     (5 * 60)
+
+static u32 sMapWaitFrames;
+static u32 sIsMapDue;
+
+extern "C" void sav_markDirty(void)
+{
+    gGbaSaveShared.saveState = GBA_SAVE_STATE_DIRTY;
+    dc_drainWriteBuffer();
+    emu_vblankIrqSkipSaveCheckInstruction = 0; // nop
+}
+
+extern "C" void sav_vblank(void)
+{
+    if (sMapWaitFrames != 0 && --sMapWaitFrames == 0)
+    {
+        sIsMapDue = true;
+        sav_markDirty();
+    }
+}
+
+static bool writeSectors(u32 first, u32 end)
+{
+    bool hasWritten = false;
+    for (u32 sector = first; sector < end; sector++)
+    {
+        const u32 offset = sector * SECTOR;
+        if (memcmp(gSaveData + offset, sSaveOnCard + offset, SECTOR) == 0)
+            continue;
+        UINT bytesWritten = 0;
+        if (f_lseek(&gSaveFile, offset) == FR_OK && f_write(&gSaveFile, gSaveData + offset, SECTOR, &bytesWritten) == FR_OK)
+            memcpy(sSaveOnCard + offset, gSaveData + offset, SECTOR);
+        hasWritten = true;
+    }
+    return hasWritten;
+}
+
+d 188 8
+a 195 1
+    // Set before anything is compared.
+a 197 10
+    if (gGbaSaveShared.saveDataSize == 0)
+        return;
+    if (writeSectors(MAP_SECTORS, gGbaSaveShared.saveDataSize / SECTOR) || sIsMapDue)
+    {
+        writeSectors(0, MAP_SECTORS);
+        sIsMapDue = false;
+        sMapWaitFrames = 0;
+    }
+    else if (sMapWaitFrames == 0)
+        sMapWaitFrames = MAP_WAIT_FRAMES;
+= code/core/arm9/source/Save/Save.h
+a 28 6
+/// @brief The save memory has changed.
+void sav_markDirty(void);
+
+/// @brief Called in each vertical blank.
+void sav_vblank(void);
+
+= code/core/arm9/source/Save/SaveSwi.s
+d 22 3
+= code/core/arm9/source/SdCache/SdCache.c
+a 8 1
+#include "Collection/MixerPatches.h"
+d 36 1
+a 36 3
+[[gnu::section(".ewram.bss")]]
+static DWORD sClusterTable[2048];
+static u32 sIsReady;
+a 74 1
+    mixer_patchRomBlock(sCurrentFetch.romBlock, (u32*)&sdc_cache[sCurrentFetch.cacheBlock][0]);
+a 284 1
+    sIsReady = result == FR_OK;
+a 286 5
+bool sdc_isReady(void)
+{
+    return sIsReady;
+}
+
+= code/core/arm9/source/SdCache/SdCache.h
+a 65 3
+/// @brief False if the file lies in too many pieces on the card.
+bool sdc_isReady(void);
+
+= code/core/arm9/source/SdCache/SdCacheDefs.h
+d 3 1
+a 3 1
+#define SDC_SIZE                (2544 * 1024)       // from 02180000 (gbarunner9.ld); the console keeps things of its own in the last 16 KB
+= code/core/arm9/source/VirtualMachine/VMArmUndefinedNoAsmHandler.s
+d 21 1
+a 21 1
+    bl tr_unexpected
+= code/core/arm9/source/VirtualMachine/VMDtcm.s
+d 48 1
+a 48 1
+    .word bios_irqReturn
+= code/core/arm9/source/VirtualMachine/VMIrq.s
+a 63 4
+    ldr r1,= tr_interrupts
+    ldr r2, [r1]
+    add r2, r2, #1
+    str r2, [r1]
+d 225 6
+= code/core/arm9/source/VirtualMachine/VMUndefined.s
+d 33 1
+d 52 1
+a 52 1
+    bl tr_unexpected
+d 57 3
+a 59 1
+    b .
+= code/core/arm9/source/VirtualMachine/VMUndefinedAluSPCImm.s
+d 30 1
+a 30 1
+    ldr r9,= (bios_irqReturnInstruction + 4)
+d 32 6
+a 37 9
+    cmp r11, r9
+    bne 3f
+    ldr r9,= tr_interrupts              // one has come back
+    ldr r11, [r9]
+    subs r11, r11, #1
+    strpl r11, [r9]
+    mov r11, #MEMU_BIOS_OPCODE_ID_IRQ_EXIT
+    str r11, [r12, #(memu_biosOpcodeId - vm_armUndefinedDispatchTable)]
+3:
+= code/core/arm9/source/VirtualMachine/VMUndefinedArmTable.cpp
+d 11 4
+a 15 1
+extern const void* tr_armTrapTable[16];
+d 37 1
+a 37 6
+        if ((index & 0x1FF) == 0x17F || (index & 0xFF) == 0x7F)
+        {
+            // Collection/Translator.h: TR_TRAP
+            setTableEntry(index, tr_armTrapTable);
+        }
+        else if ((prefix == 0b000) && (d == 1) && (e == 1) && (g == 0))
+d 54 22
+= code/core/arm9/source/VirtualMachine/VMUndefinedThumbTable.s
+d 8 19
+d 28 1
+= code/core/arm9/source/crt0.s
+d 38 2
+a 39 3
+    // and use low vectors. Bit 15 stays clear: loads of the pc can change the state,
+    // the translated Thumb code is ARM code
+    ldr r0,= 0x0005507D
+= code/core/arm9/source/main.cpp
+d 27 2
+d 44 1
+a 47 4
+#include "Collection/LowerScreen9.h"
+#include "LowerScreenShared.h"
+#include "Collection/MixerPatches.h"
+#include "Collection/Translator.h"
+a 48 4
+extern "C" void bios_start(void);
+extern "C" void bios_swi(void);
+
+#define ROM_SIZE                        (32 * 1024 * 1024)
+d 61 2
+d 124 67
+a 190 2
+/// @brief Opens the cartridge. Pieces of it are loaded when they are needed.
+static bool openRom(const char* romPath)
+d 194 1
+a 194 3
+    if (f_open(&gFile, romPath, FA_OPEN_EXISTING | FA_READ) != FR_OK)
+        return false;
+    mixer_init();
+d 196 68
+a 263 2
+    f_lseek(&gFile, 0);
+    return f_read(&gFile, &gRomHeader, sizeof(GbaHeader), &br) == FR_OK && br == sizeof(GbaHeader);
+d 283 47
+d 369 14
+d 443 1
+a 443 1
+    mem_setVramBMapping(MEM_VRAM_AB_LCDC); // lower screen
+d 471 2
+a 472 2
+        stopSplashScreenAnimation();
+        ls9_stop(LS_NO_CARD);
+d 478 8
+a 485 15
+    const char* const romPaths[] = { argc > 1 ? argv[1] : "", "/phantasy_star/collection.gba", "/collection.gba" };
+    [[gnu::section(".ewram.bss")]] static char romPath[256]; // bytes cannot be written in the video memory
+    bool isOpen = false;
+    for (u32 i = 0; i < 3 && !isOpen; i++)
+    {
+        if (!romPaths[i][0])
+            continue;
+        strncpy(romPath, romPaths[i], sizeof(romPath) - 5);
+        isOpen = openRom(romPath);
+    }
+    if (!isOpen || f_size(&gFile) != ROM_SIZE || !sdc_isReady())
+    {
+        stopSplashScreenAnimation();
+        ls9_stop(!isOpen ? LS_NO_ROM : f_size(&gFile) != ROM_SIZE ? LS_WRONG_SIZE : LS_FRAGMENTS);
+    }
+d 488 9
+a 496 3
+        strcpy(romExtension, ".sav");
+    static const SaveTypeInfo saveType { "SRAM_V", 6, SAVE_TYPE_SRAM, 32 * 1024, nullptr };
+    sav_initializeSave(&saveType, romPath);
+a 508 1
+    ls9_init();
+d 514 1
+d 519 1
+a 519 1
+    tr_init();
+d 522 2
+d 535 1
+d 538 3
+a 540 3
+        (void*)&bios_start,
+        (void*)&bios_swi,
+        nullptr

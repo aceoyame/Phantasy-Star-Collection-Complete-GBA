@@ -1,0 +1,258 @@
+# battle_effects.txt - where the effects of PSIV's battles stand: weapons, techniques, skills, attacks of the enemies.
+#
+# The sprites always had the size of the original; the game shrank them with a matrix, like the rest of the squeezed picture, and
+# computed their places with x*3/4 and y*5/7.  Now they are shown as they are.  How this file is to be read: battle_places.txt.
+#
+# Lines of the original (with the 128 that the Mega Drive adds) in the squeezed picture and in ours (minus 128, minus 42):
+#
+#     C4h  48  26       D0h  57  38       D8h  62  46  the middle of the enemies     F8h   85  78  hits with a weapon
+#     100h 91  86  the one who acts       101h 92  87  somebody who strikes          108h  97  94  the middle of the party
+#     110h 102 102      128h 120 126
+
+
+# ==== the size ====
+# 341/256 and 358/256, written as 85 or 102 with a second instruction "orr #256" behind it.  A sprite is mirrored with -341/256.
+
+arm
+0884231C  mov r4,#85                 -> mov r4,#0
+08842340  mov r4,#102                -> mov r4,#0
+0884459C  mov r7,#85                 -> mov r7,#0
+088445CC  mvnne r7,#340              -> mvnne r7,#255
+088445F4  mov r7,#102                -> mov r7,#0
+0884524C  mov r0,#85                 -> mov r0,#0
+08845274  mov r0,#102                -> mov r0,#0
+08845374  mov r0,#85                 -> mov r0,#0
+08845394  mov r0,#102                -> mov r0,#0
+08845424  mov r0,#85                 -> mov r0,#0
+08845444  mov r0,#102                -> mov r0,#0
+088454E0  mov r0,#85                 -> mov r0,#0
+08845508  mov r0,#102                -> mov r0,#0
+08845998  mov r0,#85                 -> mov r0,#0
+088459BC  mov r0,#102                -> mov r0,#0
+08845C0C  mov r4,#85                 -> mov r4,#0
+08845C1C  mov r4,#102                -> mov r4,#0
+08845CA8  mov r4,#85                 -> mov r4,#0
+08845CC4  mov r4,#102                -> mov r4,#0
+08845D7C  mov r5,#85                 -> mov r5,#0
+08845D94  mov r1,#102                -> mov r1,#0
+088462A0  mov r6,#85                 -> mov r6,#0
+088462A4  mov r3,#102                -> mov r3,#0
+08846414  mov r7,#85                 -> mov r7,#0
+08846418  mov r6,#102                -> mov r6,#0
+088469C0  mov r0,#85                 -> mov r0,#0
+088469EC  mov r0,#102                -> mov r0,#0
+08846AEC  mov r0,#85                 -> mov r0,#0
+08846B10  mov r0,#102                -> mov r0,#0
+08846BA0  mov r0,#85                 -> mov r0,#0
+08846BC0  mov r0,#102                -> mov r0,#0
+08846C5C  mov r0,#85                 -> mov r0,#0
+08846C88  mov r0,#102                -> mov r0,#0
+0884702C  mov r0,#85                 -> mov r0,#0
+0884704C  mov r0,#102                -> mov r0,#0
+088470CC  mov r0,#85                 -> mov r0,#0
+088470EC  mov r0,#102                -> mov r0,#0
+08847514  mov r0,#85                 -> mov r0,#0
+08847540  mov r0,#102                -> mov r0,#0
+088475C4  mov r0,#85                 -> mov r0,#0
+088475F0  mov r0,#102                -> mov r0,#0
+08847670  mov r0,#85                 -> mov r0,#0
+08847690  mov r0,#102                -> mov r0,#0
+08847B78  mov r5,#85                 -> mov r5,#0
+08847B7C  mov r4,#102                -> mov r4,#0
+08847C74  mov r0,#85                 -> mov r0,#0
+08847C94  mov r0,#102                -> mov r0,#0
+08847D68  mov r5,#85                 -> mov r5,#0
+08847D6C  mov r4,#102                -> mov r4,#0
+0884A688  mov r9,#85                 -> mov r9,#0
+0884A6E0  mov sl,#102                -> mov sl,#0
+0884A738  mov sl,#102                -> mov sl,#0
+0884A764  mov sl,#102                -> mov sl,#0
+0884AA1C  mov r0,#85                 -> mov r0,#0
+0884AA34  mov r0,#102                -> mov r0,#0
+0884ACE4  mov r7,#85                 -> mov r7,#0
+0884ACE8  mov r6,#102                -> mov r6,#0
+0884B12C  mov r0,#85                 -> mov r0,#0
+0884B144  mov r0,#102                -> mov r0,#0
+0884B1D8  mov r0,#85                 -> mov r0,#0
+0884B1F4  mov r0,#102                -> mov r0,#0
+0884B52C  mov r4,#85                 -> mov r4,#0
+0884B530  mov r9,#102                -> mov r9,#0
+0884DBF4  mov r0,#85                 -> mov r0,#0
+0884DBFC  mov ip,#102                -> mov ip,#0
+0884DC58  mvn r0,#340                -> mvn r0,#255
+0884DD04  mov r0,#85                 -> mov r0,#0
+0884DD08  mov lr,#102                -> mov lr,#0
+0884E400  mov r1,#85                 -> mov r1,#0
+0884E404  mov ip,#102                -> mov ip,#0
+0884E660  mov r1,#85                 -> mov r1,#0
+0884E66C  mov r1,#102                -> mov r1,#0
+0884E6C8  mov r1,#85                 -> mov r1,#0
+0884E6D4  mov r1,#102                -> mov r1,#0
+
+# ==== the parts of a sprite ====
+# [battle_source_obj_prebound4]: most effects.  It looked up the place of each part in two tables with x*3/4 and y*5/7; now the
+# place itself is used.
+
+08842350  ldr r6,[pc,#112]           -> nop
+08842354  add r4,r4,r6               -> nop
+08842358  ldrb r4,[r4,#416]          -> nop
+08842374  add r2,r2,r6               -> nop
+08842378  ldrsb r2,[r2,#128]         -> nop
+
+# ==== lines ====
+
+08848850  mov r0,#91                 -> mov r0,#86                       @ a blow, a technique: who acts
+088489E4  mov r9,#62                 -> mov r9,#46                       @ all enemies
+08848ABC  add r6,r6,r6,lsl #2        -> rsb r6,r6,r6,lsl #3              @ a wave around an enemy: (5 * (y + 88)) / 7 -> (7 * y + 324) / 7
+08848AC0  add r6,r6,#440             -> add r6,r6,#324
+08848B80  mov r0,#62                 -> mov r0,#46
+08849B84  mov r3,#62                 -> mov r3,#46                       @ [battle_source_ability_points]: all enemies
+08849C3C  mov r0,#97                 -> mov r0,#94                       @ the one who acts
+08849C4C  mov r0,#62                 -> mov r0,#46
+08849C5C  mov r0,#97                 -> mov r0,#94
+08849C64  moveq r0,#62               -> moveq r0,#46
+08849CC8  mov r0,#62                 -> mov r0,#46                       @ one enemy
+08849DA4  mov r7,#97                 -> mov r7,#94                       @ members of the party
+08849DD8  mov r7,#97                 -> mov r7,#94
+08849DDC  movcc r7,#62               -> movcc r7,#46
+08849DE4  moveq r7,#62               -> moveq r7,#46
+08845280  mov r0,#59                 -> mov r0,#54                       @ Foi: a sprite of 64 lines around 100h, then around D8h: 32, 64 and 32 lines
+088453A0  mov r0,#46                 -> mov r0,#30
+08845428  mov lr,#30                 -> mov lr,#14
+088454EC  mov lr,#46                 -> mov lr,#30
+088459C8  mov r1,#59                 -> mov r1,#54                       @ Gifoi
+0884629C  mov ip,#22                 -> mov ip,#17                       @ Nafoi: three parts around 100h
+08846410  mov ip,#22                 -> mov ip,#6                        @ and around D8h
+08846490  mov r0,#86                 -> mov r0,#70
+088469F8  mov r0,#59                 -> mov r0,#54                       @ Wat
+08846B1C  mov r0,#46                 -> mov r0,#30
+08846BA4  mov lr,#30                 -> mov lr,#14
+08846C68  mov lr,#46                 -> mov lr,#30
+08847058  mov r0,#59                 -> mov r0,#54                       @ Tsu
+088470D0  mov ip,#54                 -> mov ip,#38
+0884754C  mov r0,#59                 -> mov r0,#54                       @ Githu
+088475D0  mov ip,#54                 -> mov ip,#38
+0884769C  mov r0,#54                 -> mov r0,#38
+08847B74  mov r3,#54                 -> mov r3,#49                       @ Nathu: three parts around 100h
+08847CA0  mov r1,#54                 -> mov r1,#38                       @ and around D8h
+08847D64  mov r3,#54                 -> mov r3,#38
+0884B130  mov r1,#37                 -> mov r1,#21                       @ Earth
+0884B1E0  mov r1,#42                 -> mov r1,#26
+0884B534  mov lr,#75                 -> mov lr,#70                       @ Vision
+0884B950  mov r0,#62                 -> mov r0,#46                       @ skills of one member
+0884BC30  mov ip,#97                 -> mov ip,#94
+0884BCD8  mov r1,#97                 -> mov r1,#94
+0884C04C  mov r1,#91                 -> mov r1,#86                       @ skills with a pose
+0884C064  mov r0,#91                 -> mov r0,#86
+0884C10C  add r6,r6,r6,lsl #2        -> rsb r6,r6,r6,lsl #3              @ a wave again
+0884C110  add r6,r6,#440             -> add r6,r6,#324
+0884E870  mov r1,#97                 -> mov r1,#94                       @ attacks of enemies
+0884ECBC  mov r0,#85                 -> mov r0,#78
+0884EDB8  mov lr,#97                 -> mov lr,#94
+0884EEA4  mov r0,#97                 -> mov r0,#94
+08C7F2F4  mov r2,#92                 -> mov r2,#87                       @ [battle_melee]: the body
+08C7F444  mov lr,#85                 -> mov lr,#78                       @ the trail of the weapon
+08CAEBF4  mov r2,#97                 -> mov r2,#94
+08CD3CA0  mov r2,#85                 -> mov r2,#78
+08CD3D80  mov r0,#85                 -> mov r0,#78
+
+# A line that moves: (5 * y - 640) / 7 -> (7 * y - 1184) / 7, y from the original.
+
+0884A7B0  add r1,r1,r1,lsl #2        -> rsb r1,r1,r1,lsl #3
+0884A7B4  sub r1,r1,#640             -> sub r1,r1,#1184
+0884D488  add r2,r2,r2,lsl #2        -> rsb r2,r2,r2,lsl #3
+0884D48C  sub r2,r2,#640             -> sub r2,r2,#1184
+0884E184  add r2,r6,r6,lsl #2        -> rsb r2,r6,r6,lsl #3
+0884E188  sub r2,r2,#640             -> sub r2,r2,#1184
+0884E308  add r1,r2,r2,lsl #2        -> rsb r1,r2,r2,lsl #3
+0884E30C  sub r1,r1,#640             -> sub r1,r1,#1184
+0884EBB8  add r0,r0,r0,lsl #2        -> rsb r0,r0,r0,lsl #3
+0884EBBC  sub r0,r0,#640             -> sub r0,r0,#1184
+08C7C80C  add r0,r4,r4,lsl #2        -> rsb r0,r4,r4,lsl #3
+08C7C814  sub r0,r0,#640             -> sub r0,r0,#1184
+08CD3C38  add r0,r0,r0,lsl #2        -> rsb r0,r0,r0,lsl #3
+08CD3C3C  sub r0,r0,#640             -> sub r0,r0,#1184
+
+# ==== columns ====
+# The middle of an enemy or a member of the party, as in battle_places.txt.
+
+0884511C  add r1,r1,r1,lsl #1        -> lsl r1,r1,#2
+08845840  add r1,r1,r1,lsl #1        -> lsl r1,r1,#2
+0884613C  add r0,r0,r0,lsl #1        -> lsl r0,r0,#2
+0884688C  add r1,r1,r1,lsl #1        -> lsl r1,r1,#2
+08846F60  add r0,r0,r0,lsl #1        -> lsl r0,r0,#2
+0884741C  add r0,r0,r0,lsl #1        -> lsl r0,r0,#2
+08847A04  add r0,r0,r0,lsl #1        -> lsl r0,r0,#2
+0884875C  add r4,r1,r1,lsl #1        -> lsl r4,r1,#2
+08848778  sub r0,r4,#864             -> sub r0,r4,#1152
+08848A10  add r5,r5,r5,lsl #1        -> lsl r5,r5,#2
+08848AEC  add r6,r6,r6,lsl #1        -> lsl r6,r6,#2
+08848AF0  sub r6,r6,#480             -> sub r6,r6,#640
+08849BB0  add r4,r4,r4,lsl #1        -> lsl r4,r4,#2
+08849C28  add r0,r0,r0,lsl #1        -> lsl r0,r0,#2
+08849C2C  sub r0,r0,#864             -> sub r0,r0,#1152
+08849CB4  add r0,r0,r0,lsl #1        -> lsl r0,r0,#2
+08849DAC  add r2,r2,r2,lsl #1        -> lsl r2,r2,#2
+08849DB0  sub r2,r2,#864             -> sub r2,r2,#1152
+0884A9C8  add r0,r0,r0,lsl #1        -> lsl r0,r0,#2
+0884AB28  add r0,r0,r0,lsl #1        -> lsl r0,r0,#2
+0884B034  add r0,r0,r0,lsl #1        -> lsl r0,r0,#2
+0884B93C  add r0,r0,r0,lsl #1        -> lsl r0,r0,#2
+0884BC84  add r3,r3,r3,lsl #1        -> lsl r3,r3,#2
+0884BC88  sub r3,r3,#864             -> sub r3,r3,#1152
+0884C140  add r7,r7,r7,lsl #1        -> lsl r7,r7,#2
+0884C144  sub r7,r7,#480             -> sub r7,r7,#640
+0884DB50  add r0,r0,r0,lsl #1        -> lsl r0,r0,#2
+0884E16C  add r1,r1,r1,lsl #1        -> lsl r1,r1,#2
+0884E170  sub r1,r1,#864             -> sub r1,r1,#1152
+0884E320  add r1,lr,lr,lsl #1        -> lsl r1,lr,#2
+0884E324  sub r1,r1,#864             -> sub r1,r1,#1152
+0884E5A8  add r3,r3,r3,lsl #1        -> lsl r3,r3,#2
+0884E85C  add r0,r0,r0,lsl #1        -> lsl r0,r0,#2
+0884E860  sub r0,r0,#864             -> sub r0,r0,#1152
+0884EB90  add r0,sl,sl,lsl #1        -> lsl r0,sl,#2
+0884EB9C  sub r0,r0,#864             -> sub r0,r0,#1152
+0884EDD8  add r7,r7,r7,lsl #1        -> lsl r7,r7,#2
+0884EDDC  sub r7,r7,#864             -> sub r7,r7,#1152
+0884EE34  add r0,r0,r0,lsl #1        -> lsl r0,r0,#2
+0884EE90  add r0,r0,r0,lsl #1        -> lsl r0,r0,#2
+0884EE94  sub r0,r0,#864             -> sub r0,r0,#1152
+08CD3C04  add r0,sl,sl,lsl #1        -> lsl r0,sl,#2
+08CD3C18  sub r0,r0,#864             -> sub r0,r0,#1152
+0884A800  add r1,r1,r1,lsl #1        -> lsl r1,r1,#2
+0884A804  sub r1,r1,#864             -> sub r1,r1,#1152
+0884C038  moveq r0,#132              -> moveq r0,#136                    @ column 130h
+08C7F2FC  mvn r7,#169                -> mvn r7,#55                       @ the one who strikes, 12h beside the enemy: -426 -> -568
+08C7F314  sub r7,r7,#256             -> sub r7,r7,#512
+08C7F32C  add r0,r2,r2,lsl #1        -> lsl r0,r2,#2
+08C7F450  sub r1,r1,#480             -> sub r1,r1,#640
+words
+088455F8  0xFFFFFE20                 -> 0xFFFFFD80
+08845F28  0xFFFFFE20                 -> 0xFFFFFD80
+08846638  0xFFFFFE20                 -> 0xFFFFFD80
+08846D74  0xFFFFFE20                 -> 0xFFFFFD80
+08847218  0xFFFFFE20                 -> 0xFFFFFD80
+088477F0  0xFFFFFE20                 -> 0xFFFFFD80
+08847F18  0xFFFFFE20                 -> 0xFFFFFD80
+08848D84  0xFFFFFE20                 -> 0xFFFFFD80
+08849E48  0xFFFFFE20                 -> 0xFFFFFD80
+0884AE68  0xFFFFFE20                 -> 0xFFFFFD80
+0884B29C  0xFFFFFE20                 -> 0xFFFFFD80
+0884BAB4  0xFFFFFE20                 -> 0xFFFFFD80
+0884E7B8  0xFFFFFE20                 -> 0xFFFFFD80
+0884EFF0  0xFFFFFE20                 -> 0xFFFFFD80
+
+# ==== Gifoi: two shots from above and one from below ====
+# They start 35 dots beside the enemy, in lines C4h and 100h; speeds of the original in 1/65536 dots per frame.
+
+arm
+08845850  mov r2,#1703936            -> mov r2,#0x230000                 @ x + 35
+0884585C  mov r2,#15073280           -> mov r2,#0xDD0000                 @ x - 35
+08845874  mov r2,#3145728            -> mov r2,#0x1A0000
+08845880  mov r2,#5963776            -> mov r2,#0x560000
+words
+0888A048  0x0000A2C0                 -> 0x0000D900                       @ x: 0.85 dots
+0888A04C  0xFFFF5D40                 -> 0xFFFF2700
+0888A050  0xFFFF4000                 -> 0xFFFF0000                       @ y: one up, two down
+0888A054  0x00006000                 -> 0x00008000
+0888A058  0x00006000                 -> 0x00008000

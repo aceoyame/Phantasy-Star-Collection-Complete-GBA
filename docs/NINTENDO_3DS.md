@@ -1,0 +1,66 @@
+# The collection on the Nintendo 3DS
+
+**Nobody has run this on a console yet, and no emulator of a 3DS either.** What was checked is written at the end.
+
+## Playing
+
+The program is for the Homebrew Launcher, on a console with custom firmware. On the SD card:
+
+```
+3ds/phantasy_star/phantasy_star.3dsx     the program
+3ds/phantasy_star/collection.gba         the ROM from which it was made, 32 MB, no other one
+3ds/phantasy_star/collection.sav         your save, the same file as on the GBA; can be left out
+```
+
+The first start checks the ROM; that takes some seconds and happens once. If the ROM is missing or a different one, the lower screen says so and nothing is changed. Sound needs the file
+`sdmc:/3ds/dspfirm.cdc` (Rosalina menu, Miscellaneous, "Dump DSP firmware"); without it the games are silent.
+
+| 3DS | GBA |
+|---|---|
+| Cross or Circle Pad, A, B, START, SELECT | the same |
+| L or Y | L |
+| R or X | R |
+
+**The upper screen** shows the game at the size of the console it was made for, not the 240 x 160 cut of the GBA. **The lower screen** shows:
+
+- the map of the dungeon you are in, with your way, when DUNGEON MAP is on in OPTIONS (I, II, III and IV; it is the same record that the map on the GBA shows),
+- the party with level, HP and TP,
+- buttons to touch: **PICTURE** changes between EXACT, 4:3 and FULL (kept in `settings.txt`), **LIGHT OFF** darkens the lower screen until it is touched, **QUIT** saves and leaves. QUIT is there only in the
+  lists: in a game SELECT, QUIT leads back to them.
+
+Saves are written to a new file first, which then takes the place of the old one.
+
+## Building
+
+```
+python3 source/portable/build_portable.py ROM.gba OUT --3ds --originals CARTRIDGES [--generations-pack private_generation/pack.json]
+```
+
+It needs devkitARM with libctru (`DEVKITPRO`, `DEVKITARM`), or `PSC_3DS_TOOLKIT=FOLDER` after `tools/make_3ds_toolkit.sh FOLDER`, which makes the same parts from their sources on GitHub.
+
+| File | What it does |
+|---|---|
+| `front/main_3ds.c` | screens, buttons, sound, files; the second processor draws |
+| `front/second_screen.c` | the lower screen |
+| `front/scale.c` | the sizes of the picture; the desktop version uses them, too |
+| `front/rom_from_card.c` | reads the ROM in pieces, because 32 MB would be half of the memory of an old 3DS |
+| `collection/live.c`, `../ingame/party.c` | what the lower screen shows, read from the memory of the running game |
+
+## Speed
+
+One picture takes 5 to 7 million instructions of the processor (I and Gaiden most, the text adventures 1 million). A New 3DS has about 13 million cycles for each, the first models 4.5 million. So a New 3DS should
+be fast enough. **The first models (3DS, 3DS XL, 2DS) are expected to be too slow**: the program leaves pictures out when it is late, but that saves only about half of the work. This is an estimate.
+
+## What was checked
+
+- The same C files, compiled for a processor of the ARM kind as in the 3DS and run in qemu, give the same pictures and the same sound as the desktop version, bit by bit: 2,400 pictures each of I, II, IV, Adventure and a text adventure.
+- With the ROM read in pieces and with pictures left out, all 14 games end in the same state.
+- The lower screen was drawn on a PC from real saves of I to IV.
+- Memory: about 31 MB of the 64 MB that an old 3DS gives to a program.
+- `main_3ds.c` ran on a PC, with a stand-in for the console's own functions (`test/front_3ds_runs.c`) and the memory checks of the compiler: start, lists, games, touch, saves, settings, HOME, a slow console,
+  one without the second processor, one without sound. That finds faults in this file, not a wrong use of the console.
+- **Not checked:** anything on a real console or in an emulator of one.
+
+## The DS version on a 3DS
+
+There is also a program for the DS, [NINTENDO_DS.md](NINTENDO_DS.md). It runs the GBA ROM directly and should be fast enough on every model, also on the first ones, through TWiLight Menu++. It shows the picture of the GBA. Nobody has tried it on a 3DS.

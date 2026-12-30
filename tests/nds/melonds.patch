@@ -1,0 +1,324 @@
+diff --git a/src/ARM.cpp b/src/ARM.cpp
+index 3937a99..a5a3d75 100644
+--- a/src/ARM.cpp
++++ b/src/ARM.cpp
+@@ -293,6 +293,8 @@ void ARM::SetupCodeMem(u32 addr)
+ 
+ void ARMv5::JumpTo(u32 addr, bool restorecpsr)
+ {
++    if (AbortPending) return;
++    PrefetchPending = false;
+     if (restorecpsr)
+     {
+         RestoreCPSR();
+@@ -352,7 +354,7 @@ void ARMv5::JumpTo(u32 addr, bool restorecpsr)
+ 
+     if (!(PU_Map[addr>>12] & 0x04))
+     {
+-        PrefetchAbort();
++        PrefetchPending = true;                 // when the instruction is to be run; see Execute()
+         return;
+     }
+ 
+@@ -570,7 +572,7 @@ void ARMv5::PrefetchAbort()
+     JumpTo(ExceptionBase + 0x0C);
+ }
+ 
+-void ARMv5::DataAbort()
++void ARMv5::TakeDataAbort()
+ {
+     Log(LogLevel::Warn, "ARM9: data abort (%08X)\n", R[15]);
+ 
+@@ -589,6 +591,9 @@ void ARM::CheckGdbIncoming()
+     GdbCheckA();
+ }
+ 
++u32 ds_ring[65536][4]; u32 ds_ring_at; bool ds_ring_on;
++unsigned long long ds_waited;
++#define RING(size) if (ds_ring_on && (CPSR & 31) == 16) { u32 *e = ds_ring[ds_ring_at++ & 65535]; e[0] = R[15] - 2 * size; e[1] = R[13]; e[2] = R[14]; e[3] = R[0]; }
+ template <CPUExecuteMode mode>
+ void ARMv5::Execute()
+ {
+@@ -609,6 +614,7 @@ void ARMv5::Execute()
+         }
+         else
+         {
++            ds_waited += NDS.ARM9Target - NDS.ARM9Timestamp;
+             NDS.ARM9Timestamp = NDS.ARM9Target;
+             return;
+         }
+@@ -657,6 +663,7 @@ void ARMv5::Execute()
+         else
+ #endif
+         {
++            if (PrefetchPending) { PrefetchPending = false; PrefetchAbort(); }
+             if (CPSR & 0x20) // THUMB
+             {
+                 if constexpr (mode == CPUExecuteMode::InterpreterGDB)
+@@ -670,8 +677,10 @@ void ARMv5::Execute()
+                 else             NextInstr[1] = CodeRead32(R[15], false);
+ 
+                 // actually execute
+-                u32 icode = (CurInstr >> 6) & 0x3FF;
++                u32 icode = (CurInstr >> 6) & 0x3FF; RING(2)
++                u32 before[16]; memcpy(before, R, sizeof before);
+                 ARMInterpreter::THUMBInstrTable[icode](this);
++                if (AbortPending) { AbortPending = false; memcpy(R, before, sizeof before); CPSR |= 0x20; TakeDataAbort(); }
+             }
+             else
+             {
+@@ -685,10 +694,13 @@ void ARMv5::Execute()
+                 NextInstr[1] = CodeRead32(R[15], false);
+ 
+                 // actually execute
++                RING(4)
+                 if (CheckCondition(CurInstr >> 28))
+                 {
+                     u32 icode = ((CurInstr >> 4) & 0xF) | ((CurInstr >> 16) & 0xFF0);
++                    u32 before[16]; memcpy(before, R, sizeof before);
+                     ARMInterpreter::ARMInstrTable[icode](this);
++                    if (AbortPending) { AbortPending = false; memcpy(R, before, sizeof before); CPSR &= ~0x20; TakeDataAbort(); }
+                 }
+                 else if ((CurInstr & 0xFE000000) == 0xFA000000)
+                 {
+@@ -703,6 +715,7 @@ void ARMv5::Execute()
+             {
+                 if (Halted == 1 && NDS.ARM9Timestamp < NDS.ARM9Target)
+                 {
++                    ds_waited += NDS.ARM9Target - NDS.ARM9Timestamp;
+                     NDS.ARM9Timestamp = NDS.ARM9Target;
+                 }
+                 break;
+diff --git a/src/ARM.h b/src/ARM.h
+index 88f970b..67099ab 100644
+--- a/src/ARM.h
++++ b/src/ARM.h
+@@ -246,7 +246,9 @@ public:
+     void JumpTo(u32 addr, bool restorecpsr = false) override;
+ 
+     void PrefetchAbort();
+-    void DataAbort();
++    void DataAbort() { AbortPending = true; }      // the instruction ends without a trace; see ARM.cpp, Execute()
++    void TakeDataAbort();
++    bool AbortPending = false, PrefetchPending = false;
+ 
+     template <CPUExecuteMode mode>
+     void Execute();
+@@ -371,7 +373,7 @@ public:
+     void WriteMem(u32 addr, int size, u32 v) override;
+ #endif
+ 
+-protected:
++public:
+     u8 BusRead8(u32 addr) override;
+     u16 BusRead16(u32 addr) override;
+     u32 BusRead32(u32 addr) override;
+diff --git a/src/CP15.cpp b/src/CP15.cpp
+index 9fa0281..1cfc274 100644
+--- a/src/CP15.cpp
++++ b/src/CP15.cpp
+@@ -38,6 +38,40 @@ using Platform::LogLevel;
+ const int kDataCacheTiming = 3;//2;
+ const int kCodeCacheTiming = 3;//5;
+ 
++/* A model of the two caches, for tests: which outdated lines are used, how many lines are loaded.  ds_cache: 1 watches, 2 also
++ * gives the outdated contents to the program, as a real console would. */
++int ds_cache;
++struct Stale { u32 address, pc, cached, memory; } ds_stale[256];
++u32 ds_stale_count[2], ds_misses[2];
++template<int Sets> struct Cache
++{
++    u32 tag[Sets][4]; u32 line[Sets][4][8]; u32 next;
++    void clear() { memset(tag, 0xFF, sizeof tag); }
++    int find(u32 a) { u32 *t = tag[a >> 5 & (Sets - 1)]; for (int w = 0; w < 4; w++) if (t[w] == a >> 5) return w; return -1; }
++    void drop(u32 a) { int w = find(a); if (w >= 0) tag[a >> 5 & (Sets - 1)][w] = 0xFFFFFFFF; }
++};
++static Cache<64> icache; static Cache<32> dcache;
++void ds_cache_clear() { icache.clear(); dcache.clear(); }
++template<class C> static u32 through(C &c, int which, ARMv5 *cpu, u32 address, u32 actual, s32 &cycles)
++{
++    const int set = address >> 5 & (sizeof c.tag / sizeof c.tag[0] - 1);
++    int w = c.find(address);
++    if (w < 0) {
++        w = c.next++ & 3; c.tag[set][w] = address >> 5; ds_misses[which]++;
++        for (int i = 0; i < 8; i++) c.line[set][w][i] = cpu->BusRead32((address & ~31) + 4 * i);
++        cycles = address >> 24 == 2 ? 46 : 36;
++        return actual;
++    }
++    cycles = 1;
++    u32 &kept = c.line[set][w][address >> 2 & 7];
++    if (kept != actual) {
++        ds_stale[ds_stale_count[which] & 127 | which << 7] = { address, cpu->R[15], kept, actual }; ds_stale_count[which]++;
++        if (ds_cache & 2) return kept;
++        kept = actual;
++    }
++    return actual;
++}
++
+ 
+ void ARMv5::CP15Reset()
+ {
+@@ -606,10 +640,12 @@ void ARMv5::CP15Write(u32 id, u32 val)
+ 
+ 
+     case 0x750:
++        icache.clear();
+         ICacheInvalidateAll();
+         //Halt(255);
+         return;
+     case 0x751:
++        icache.drop(val);
+         ICacheInvalidateByAddr(val);
+         //Halt(255);
+         return;
+@@ -619,10 +655,17 @@ void ARMv5::CP15Write(u32 id, u32 val)
+         return;
+ 
+ 
++    case 0x760:
++        dcache.clear();
++        return;
++    case 0x7E1:
+     case 0x761:
++        dcache.drop(val);
+         //printf("inval data cache %08X\n", val);
+         return;
++    case 0x7E2:
+     case 0x762:
++        dcache.clear();
+         //printf("inval data cache SI\n");
+         return;
+ 
+@@ -809,14 +852,15 @@ u32 ARMv5::CodeRead32(u32 addr, bool branch)
+         //return *(u32*)&CurICacheLine[addr & 0x1C];
+     }
+ 
+-    if (CodeMem.Mem) return *(u32*)&CodeMem.Mem[addr & CodeMem.Mask];
+-
+-    return BusRead32(addr);
++    u32 code = CodeMem.Mem ? *(u32*)&CodeMem.Mem[addr & CodeMem.Mask] : BusRead32(addr);
++    if (ds_cache && PU_Map[addr >> 12] & 0x40) { s32 cycles; code = through(icache, 0, this, addr & ~3, code, cycles); CodeCycles = cycles; }
++    return code;
+ }
+ 
+ 
+ void ARMv5::DataRead8(u32 addr, u32* val)
+ {
++    if (AbortPending) return;
+     if (!(PU_Map[addr>>12] & 0x01))
+     {
+         DataAbort();
+@@ -840,10 +884,12 @@ void ARMv5::DataRead8(u32 addr, u32* val)
+ 
+     *val = BusRead8(addr);
+     DataCycles = MemTimings[addr >> 12][1];
++    if (ds_cache && PU_Map[addr >> 12] & 0x10) { s32 cycles; u32 word = through(dcache, 1, this, addr & ~3, BusRead32(addr & ~3), cycles); DataCycles = cycles; *val = word >> 8 * (addr & 3) & 0xFF; }
+ }
+ 
+ void ARMv5::DataRead16(u32 addr, u32* val)
+ {
++    if (AbortPending) return;
+     if (!(PU_Map[addr>>12] & 0x01))
+     {
+         DataAbort();
+@@ -869,10 +915,12 @@ void ARMv5::DataRead16(u32 addr, u32* val)
+ 
+     *val = BusRead16(addr);
+     DataCycles = MemTimings[addr >> 12][1];
++    if (ds_cache && PU_Map[addr >> 12] & 0x10) { s32 cycles; u32 word = through(dcache, 1, this, addr & ~3, BusRead32(addr & ~3), cycles); DataCycles = cycles; *val = word >> 8 * (addr & 2) & 0xFFFF; }
+ }
+ 
+ void ARMv5::DataRead32(u32 addr, u32* val)
+ {
++    if (AbortPending) return;
+     if (!(PU_Map[addr>>12] & 0x01))
+     {
+         DataAbort();
+@@ -898,10 +946,12 @@ void ARMv5::DataRead32(u32 addr, u32* val)
+ 
+     *val = BusRead32(addr);
+     DataCycles = MemTimings[addr >> 12][2];
++    if (ds_cache && PU_Map[addr >> 12] & 0x10) { s32 cycles; u32 word = through(dcache, 1, this, addr & ~3, BusRead32(addr & ~3), cycles); DataCycles = cycles; *val = word; }
+ }
+ 
+ void ARMv5::DataRead32S(u32 addr, u32* val)
+ {
++    if (AbortPending) return;
+     addr &= ~3;
+ 
+     if (addr < ITCMSize)
+@@ -919,10 +969,12 @@ void ARMv5::DataRead32S(u32 addr, u32* val)
+ 
+     *val = BusRead32(addr);
+     DataCycles += MemTimings[addr >> 12][3];
++    if (ds_cache && PU_Map[addr >> 12] & 0x10) { s32 cycles; *val = through(dcache, 1, this, addr, *val, cycles); DataCycles += cycles - MemTimings[addr >> 12][3]; }
+ }
+ 
+ void ARMv5::DataWrite8(u32 addr, u8 val)
+ {
++    if (AbortPending) return;
+     if (!(PU_Map[addr>>12] & 0x02))
+     {
+         DataAbort();
+@@ -946,11 +998,13 @@ void ARMv5::DataWrite8(u32 addr, u8 val)
+     }
+ 
+     BusWrite8(addr, val);
++    if (ds_cache) { int w = dcache.find(addr); if (w >= 0) dcache.line[addr >> 5 & 31][w][addr >> 2 & 7] = BusRead32(addr & ~3); }
+     DataCycles = MemTimings[addr >> 12][1];
+ }
+ 
+ void ARMv5::DataWrite16(u32 addr, u16 val)
+ {
++    if (AbortPending) return;
+     if (!(PU_Map[addr>>12] & 0x02))
+     {
+         DataAbort();
+@@ -976,11 +1030,13 @@ void ARMv5::DataWrite16(u32 addr, u16 val)
+     }
+ 
+     BusWrite16(addr, val);
++    if (ds_cache) { int w = dcache.find(addr); if (w >= 0) dcache.line[addr >> 5 & 31][w][addr >> 2 & 7] = BusRead32(addr & ~3); }
+     DataCycles = MemTimings[addr >> 12][1];
+ }
+ 
+ void ARMv5::DataWrite32(u32 addr, u32 val)
+ {
++    if (AbortPending) return;
+     if (!(PU_Map[addr>>12] & 0x02))
+     {
+         DataAbort();
+@@ -1006,11 +1062,13 @@ void ARMv5::DataWrite32(u32 addr, u32 val)
+     }
+ 
+     BusWrite32(addr, val);
++    if (ds_cache) { int w = dcache.find(addr); if (w >= 0) dcache.line[addr >> 5 & 31][w][addr >> 2 & 7] = BusRead32(addr & ~3); }
+     DataCycles = MemTimings[addr >> 12][2];
+ }
+ 
+ void ARMv5::DataWrite32S(u32 addr, u32 val)
+ {
++    if (AbortPending) return;
+     addr &= ~3;
+ 
+     if (addr < ITCMSize)
+@@ -1030,6 +1088,7 @@ void ARMv5::DataWrite32S(u32 addr, u32 val)
+     }
+ 
+     BusWrite32(addr, val);
++    if (ds_cache) { int w = dcache.find(addr); if (w >= 0) dcache.line[addr >> 5 & 31][w][addr >> 2 & 7] = BusRead32(addr & ~3); }
+     DataCycles += MemTimings[addr >> 12][3];
+ }
+ 
+diff --git a/src/GPU.cpp b/src/GPU.cpp
+index b695ee9..6b4f096 100644
+--- a/src/GPU.cpp
++++ b/src/GPU.cpp
+@@ -1646,6 +1646,7 @@ void GPU::SyncVRAMCaptureBlock(u32 block, bool write)
+ 
+ void GPU::SyncAllVRAMCaptures()
+ {
++    if (!Rend) return;
+     for (u32 b = 0; b < 16; b++)
+     {
+         u16 flags = VRAMCaptureBlockFlags[b];

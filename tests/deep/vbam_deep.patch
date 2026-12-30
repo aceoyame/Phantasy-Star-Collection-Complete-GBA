@@ -1,0 +1,279 @@
+diff -ruN -x '*.o' -x '*.so' a/gba/GBA-arm.cpp b/gba/GBA-arm.cpp
+--- a/gba/GBA-arm.cpp	2026-12-29 05:25:42.863381870 -0500
++++ b/gba/GBA-arm.cpp	2026-12-29 05:25:42.888044239 -0500
+@@ -2853,6 +2853,8 @@
+         }
+ #endif
+ 
++        { uint32_t xp = armNextPC >> 24; if (xp > 9 || xp == 1 || (xp > 3 && xp < 8) || (xp == 0 && armNextPC >= 0x4000)) xlog(5, armNextPC);
++          extern void xstack(void); xstack(); }
+         armNextPC = reg[15].I;
+         reg[15].I += 4;
+         ARM_PREFETCH_NEXT;
+diff -ruN -x '*.o' -x '*.so' a/gba/GBA-thumb.cpp b/gba/GBA-thumb.cpp
+--- a/gba/GBA-thumb.cpp	2026-12-29 05:25:42.864736405 -0500
++++ b/gba/GBA-thumb.cpp	2026-12-29 05:25:42.888399693 -0500
+@@ -2022,6 +2022,8 @@
+         }
+ #endif
+ 
++        { uint32_t xp = armNextPC >> 24; if (xp > 9 || xp == 1 || (xp > 3 && xp < 8) || (xp == 0 && armNextPC >= 0x4000)) xlog(5, armNextPC);
++          extern void xstack(void); xstack(); }
+         armNextPC = reg[15].I;
+         reg[15].I += 2;
+         THUMB_PREFETCH_NEXT;
+diff -ruN -x '*.o' -x '*.so' a/gba/GBA.cpp b/gba/GBA.cpp
+--- a/gba/GBA.cpp	2026-12-29 05:25:42.859956562 -0500
++++ b/gba/GBA.cpp	2026-12-29 05:25:42.886920764 -0500
+@@ -608,8 +608,10 @@
+     return (ptrdiff_t)data - (ptrdiff_t)orig;
+ }
+ 
++extern void xflush(void);
+ bool CPUReadState(const uint8_t* data)
+ {
++    xflush();
+     // Don't really care about version.
+     int version = utilReadIntMem(data);
+     if (version != SAVE_GAME_VERSION)
+@@ -2622,8 +2624,86 @@
+     }
+ }
+ 
++struct XEntry { uint32_t pc, address, count; int kind; };
++static XEntry xentries[4096];
++static int xcount;
++static uint32_t xlowest = 0xFFFFFFFF, xlowest_pc;
++void xlog(int kind, uint32_t address)
++{
++    uint32_t pc = armNextPC - (armState ? 4 : 2);
++    if (cpuDmaRunning) { pc = 0xDDDD0000; if (kind == X_READ) return; }
++    for (int i = 0; i < xcount; i++)
++        if (xentries[i].pc == pc && xentries[i].kind == kind) { xentries[i].count++; return; }
++    if (xcount < 4096) { xentries[xcount].pc = pc; xentries[xcount].address = address; xentries[xcount].count = 1; xentries[xcount++].kind = kind; }
++}
++uint32_t xwatch_from, xwatch_to;
++static uint32_t xw[3 * 65536], xwn;
++void xwatched(uint32_t address, uint32_t value)
++{
++    if (xwn < 65536) { xw[3 * xwn] = cpuDmaRunning ? 0xDDDD0000 : armNextPC - (armState ? 4 : 2); xw[3 * xwn + 1] = address; xw[3 * xwn++ + 2] = value; }
++}
++extern "C" __attribute__((visibility("default"))) void x_watch(uint32_t from, uint32_t to) { xwatch_from = from; xwatch_to = to; xwn = 0; }
++extern "C" __attribute__((visibility("default"))) uint32_t x_watched(void *out) { memcpy(out, xw, 12 * xwn); uint32_t n = xwn; xwn = 0; return n; }
++extern "C" __attribute__((visibility("default"))) uint32_t x_reg(int n) { return n < 16 ? reg[n].I : armNextPC; }
++static int xtr = -1; extern "C" __attribute__((visibility("default"))) void x_trace(int n) { xtr = n; xwn = 0; }
++struct XCall { uint32_t callee, ret, sp, r[8]; };
++static XCall xcalls[1024]; static int xdepth; static uint32_t xprev; static bool xprevarm;
++void xshforget(void); void xflush(void) { xdepth = 0; xshforget(); }
++struct XBad { uint32_t callee, ret, mask, count, reg, was, now; };
++static XBad xbad[1024]; static int xbadn; int xabi = 0;
++static void xcheck(uint32_t sp)
++{
++    static uint32_t xlast; if (xtr >= 0 && reg[xtr].I != xlast) { if (xwn < 65536) { xw[3 * xwn] = xprev; xw[3 * xwn + 1] = xlast; xw[3 * xwn++ + 2] = reg[xtr].I; } xlast = reg[xtr].I; }
++    uint32_t pc = armNextPC, size = xprevarm ? 4 : 2, lr = reg[14].I & ~1u;
++    if (xdepth && xcalls[xdepth - 1].sp < sp) while (xdepth && xcalls[xdepth - 1].sp < sp) xdepth--;
++    if (xdepth && xcalls[xdepth - 1].ret == pc && xcalls[xdepth - 1].sp == sp) {
++        XCall &c = xcalls[--xdepth]; uint32_t mask = 0; int first = 0;
++        for (int i = 0; i < 8; i++) if (c.r[i] != reg[4 + i].I) { if (!mask) first = i; mask |= 1 << (4 + i); }
++        if (mask) {
++            int k = 0; while (k < xbadn && !(xbad[k].callee == c.callee && xbad[k].ret == c.ret)) k++;
++            if (k < 1024) { if (k == xbadn) { xbadn++; xbad[k].count = 0; xbad[k].mask = 0; }
++                xbad[k].callee = c.callee; xbad[k].ret = c.ret; xbad[k].mask |= mask; xbad[k].count++; xbad[k].reg = 4 + first; xbad[k].was = c.r[first]; xbad[k].now = reg[4 + first].I; }
++        }
++    } else if (lr == xprev + size && pc != xprev + size && xdepth < 1024) {
++        XCall &c = xcalls[xdepth++]; c.callee = pc; c.ret = lr; c.sp = sp; for (int i = 0; i < 8; i++) c.r[i] = reg[4 + i].I;
++    }
++    xprev = pc; xprevarm = armState;
++}
++extern "C" __attribute__((visibility("default"))) void x_abi(int on) { xabi = on; xdepth = 0; xbadn = 0; }
++extern "C" __attribute__((visibility("default"))) int x_abi_bad(void *out) { memcpy(out, xbad, sizeof(XBad) * xbadn); return xbadn; }
++bool xsh = false; static uint8_t *xcls; static uint32_t xwr[0x48000];
++struct XCross { uint32_t a, w, r, n; }; static XCross xcross[4096]; static int xcn;
++static int xclass(uint32_t pc) { return (pc >> 25) == 4 ? xcls[(pc & 0x1FFFFFF) >> 4] : pc == 0xDDDD0000 ? 2 : 0; }
++static uint32_t xidx(uint32_t a) { return (a >> 24) == 2 ? a & 0x3FFFF : 0x40000 + (a & 0x7FFF); }
++static bool xskip(uint32_t a) { uint32_t sp = reg[13].I; return (a >> 24) == 3 ? (a - (sp - 0x40)) < 0x500 || (a & 0x7FFF) > 0x7E00 : a < 0x02010000; }
++void xshw(uint32_t a, int n) { uint32_t pc = cpuDmaRunning ? 0xDDDD0000 : armNextPC - (armState ? 4 : 2), i = xidx(a & ~(n - 1)); while (n--) xwr[i++] = pc; }
++void xshr(uint32_t a, int n)
++{
++    if (cpuDmaRunning || xskip(a)) return;
++    uint32_t pc = armNextPC - (armState ? 4 : 2), w = xwr[xidx(a)];
++    if (!w || (pc >> 24) < 8) return;
++    int cw = xclass(w), cr = xclass(pc);
++    if (cw == cr || cw == 2 || (w >> 24) < 8) return;
++    for (int i = 0; i < xcn; i++) if (xcross[i].a == (a & ~15u) && xclass(xcross[i].w) == cw) { xcross[i].n++; return; }
++    if (xcn < 4096) { XCross &c = xcross[xcn++]; c.a = a & ~15u; c.w = w; c.r = pc; c.n = 1; }
++}
++extern "C" __attribute__((visibility("default"))) void x_shadow(const uint8_t *classes) { if (!xcls) xcls = new uint8_t[0x200000]; memcpy(xcls, classes, 0x200000); xsh = true; xcn = 0; memset(xwr, 0, sizeof xwr); }
++void xshforget(void) { memset(xwr, 0, sizeof xwr); }
++extern "C" __attribute__((visibility("default"))) int x_crossed(void *out) { memcpy(out, xcross, sizeof(XCross) * xcn); return xcn; }
++void xstack(void)
++{
++    uint32_t sp = reg[13].I;
++    if (xabi && ((armMode & 0x1F) == 0x1F || (armMode & 0x1F) == 0x10)) xcheck(sp);
++    if ((armMode & 0x1F) >= 0x1F - 0 || (armMode & 0x1F) == 0x10)
++        if (sp < xlowest && (sp >> 24) == 3) { xlowest = sp; xlowest_pc = armNextPC; }
++}
++extern "C" __attribute__((visibility("default"))) int x_entries(void *out) { memcpy(out, xentries, sizeof(XEntry) * xcount); return xcount; }
++extern "C" __attribute__((visibility("default"))) void x_reset(void) { xcount = 0; xlowest = 0xFFFFFFFF; }
++extern "C" __attribute__((visibility("default"))) uint32_t x_stack(uint32_t *pc) { *pc = xlowest_pc; return xlowest; }
++
+ void CPUUpdateRegister(uint32_t address, uint16_t value)
+ {
++    if (address == 0 && (value & 0x80) && !(DISPCNT & 0x80)) xlog(X_BLANK, value);
+     switch (address) {
+     case 0x00: { // we need to place the following code in { } because we declare & initialize variables in a case statement
+         if ((value & 7) > 5) {
+diff -ruN -x '*.o' -x '*.so' a/gba/GBAinline.h b/gba/GBAinline.h
+--- a/gba/GBAinline.h	2026-12-29 05:25:42.864505517 -0500
++++ b/gba/GBAinline.h	2026-12-29 05:25:42.888289771 -0500
+@@ -47,8 +47,21 @@
+ 
+ extern uint32_t myROM[];
+ 
++extern void xlog(int kind, uint32_t address);
++extern uint32_t xwatch_from, xwatch_to;
++extern bool xsh; extern void xshr(uint32_t a, int n); extern void xshw(uint32_t a, int n);
++extern void xwatched(uint32_t address, uint32_t value);
++enum { X_READ = 1, X_WRITE, X_MIRROR, X_ODD, X_JUMP, X_BLANK, X_SRAM_WIDE, X_OAM_BYTE };
++#define X_CHECK(address, mask) do { \
++    if ((address) & (mask)) xlog(X_ODD, address); \
++    if (((address) >> 24) == 2 && (address) >= 0x02040000) xlog(X_MIRROR, address); \
++    if (((address) >> 24) == 3 && (address) >= 0x03008000 && (address) < 0x03FFFF00) xlog(X_MIRROR, address); \
++    if ((mask) && ((address) >> 25) == 7) xlog(X_SRAM_WIDE, address); } while (0)
++
+ static inline uint32_t CPUReadMemory(uint32_t address)
+ {
++    X_CHECK(address, 3);
++    if (xsh && ((address >> 24) == 2 || (address >> 24) == 3)) xshr(address, 4);
+ #ifdef BKPT_SUPPORT
+     memoryMap* m = &map[address >> 24];
+     if (m->breakPoints && BreakReadCheck(m->breakPoints, address & m->mask)) {
+@@ -63,6 +76,7 @@
+     case 0:
+         if (reg[15].I >> 24) {
+             if (address < 0x4000) {
++                xlog(X_READ, address);
+ #ifdef GBA_LOGGING
+                 if (systemVerbose & VERBOSE_ILLEGAL_READ) {
+                     log("Illegal word read from bios: %08x at %08x\n",
+@@ -134,6 +148,7 @@
+ 	/* fallthrough */
+     default:
+     unreadable:
++        xlog(X_READ, address);
+ #ifdef GBA_LOGGING
+         if (systemVerbose & VERBOSE_ILLEGAL_READ) {
+             log("Illegal word read: %08x at %08x\n",
+@@ -190,6 +205,8 @@
+ 
+ static inline uint32_t CPUReadHalfWord(uint32_t address)
+ {
++    X_CHECK(address, 1);
++    if (xsh && ((address >> 24) == 2 || (address >> 24) == 3)) xshr(address, 2);
+ #ifdef BKPT_SUPPORT
+     memoryMap* m = &map[address >> 24];
+     if (m->breakPoints && BreakReadCheck(m->breakPoints, address & m->mask)) {
+@@ -205,6 +222,7 @@
+     case 0:
+         if (reg[15].I >> 24) {
+             if (address < 0x4000) {
++                xlog(X_READ, address);
+ #ifdef GBA_LOGGING
+                 if (systemVerbose & VERBOSE_ILLEGAL_READ) {
+                     log("Illegal halfword read from bios: %08x at %08x\n",
+@@ -284,6 +302,7 @@
+ 	/* fallthrough */
+     default:
+     unreadable:
++        xlog(X_READ, address);
+         if (cpuDmaRunning|| ((reg[15].I - cpuDmaPC) == (armState ? 4 : 2))) {
+             value = cpuDmaLast & 0xFFFF;
+         } else {
+@@ -337,6 +356,8 @@
+ 
+ static inline uint8_t CPUReadByte(uint32_t address)
+ {
++    X_CHECK(address, 0);
++    if (xsh && ((address >> 24) == 2 || (address >> 24) == 3)) xshr(address, 1);
+ #ifdef BKPT_SUPPORT
+     memoryMap* m = &map[address >> 24];
+     if (m->breakPoints && BreakReadCheck(m->breakPoints, address & m->mask)) {
+@@ -350,6 +371,7 @@
+     case 0:
+         if (reg[15].I >> 24) {
+             if (address < 0x4000) {
++                xlog(X_READ, address);
+ #ifdef GBA_LOGGING
+                 if (systemVerbose & VERBOSE_ILLEGAL_READ) {
+                     log("Illegal byte read from bios: %08x at %08x\n",
+@@ -410,6 +432,7 @@
+ 	/* fallthrough */
+     default:
+     unreadable:
++        xlog(X_READ, address);
+ #ifdef GBA_LOGGING
+         if (systemVerbose & VERBOSE_ILLEGAL_READ) {
+             log("Illegal byte read: %08x at %08x\n",
+@@ -431,6 +454,9 @@
+ 
+ static inline void CPUWriteMemory(uint32_t address, uint32_t value)
+ {
++    X_CHECK(address, 3);
++    if (xsh && ((address >> 24) == 2 || (address >> 24) == 3)) xshw(address, 4);
++    if (address - xwatch_from < xwatch_to - xwatch_from) xwatched(address, value);
+ #ifdef GBA_LOGGING
+     if (address & 3) {
+         if (systemVerbose & VERBOSE_UNALIGNED_MEMORY) {
+@@ -521,6 +547,7 @@
+     // default
+     default:
+     unwritable:
++        xlog(X_WRITE, address);
+ #ifdef GBA_LOGGING
+         if (systemVerbose & VERBOSE_ILLEGAL_WRITE) {
+             log("Illegal word write: %08x to %08x from %08x\n",
+@@ -535,6 +562,9 @@
+ 
+ static inline void CPUWriteHalfWord(uint32_t address, uint16_t value)
+ {
++    X_CHECK(address, 1);
++    if (xsh && ((address >> 24) == 2 || (address >> 24) == 3)) xshw(address, 2);
++    if (address - xwatch_from < xwatch_to - xwatch_from) xwatched(address, value);
+ #ifdef GBA_LOGGING
+     if (address & 1) {
+         if (systemVerbose & VERBOSE_UNALIGNED_MEMORY) {
+@@ -630,6 +660,7 @@
+         /* fallthrough */
+     default:
+     unwritable:
++        xlog(X_WRITE, address);
+ #ifdef GBA_LOGGING
+         if (systemVerbose & VERBOSE_ILLEGAL_WRITE) {
+             log("Illegal halfword write: %04x to %08x from %08x\n",
+@@ -644,6 +675,9 @@
+ 
+ static inline void CPUWriteByte(uint32_t address, uint8_t b)
+ {
++    X_CHECK(address, 0);
++    if (xsh && ((address >> 24) == 2 || (address >> 24) == 3)) xshw(address, 1);
++    if (address - xwatch_from < xwatch_to - xwatch_from) xwatched(address, b);
+ #ifdef BKPT_SUPPORT
+     memoryMap* m = &map[address >> 24];
+     if (m->breakPoints && BreakWriteCheck(m->breakPoints, address & m->mask)) {
+@@ -780,6 +814,7 @@
+     // default
+     default:
+     unwritable:
++        xlog(X_WRITE, address);
+ #ifdef GBA_LOGGING
+         if (systemVerbose & VERBOSE_ILLEGAL_WRITE) {
+             log("Illegal byte write: %02x to %08x from %08x\n",
+diff -ruN -x '*.o' -x '*.so' a/libretro/link.T b/libretro/link.T
+--- a/libretro/link.T	2026-12-29 05:25:42.869519769 -0500
++++ b/libretro/link.T	2026-12-29 05:25:42.898404799 -0500
+@@ -1,4 +1,4 @@
+ {
+-   global: retro_*;
++   global: retro_*; x_*;
+    local: *;
+ };

@@ -1,0 +1,398 @@
+# Phantasy Star I, Script: Generations.  Party talks and scenes in the spirit of the remake Generation:1.
+# The words are new; nothing is copied from the remake or its translations.  gen_script.py turns this file into gen_texts.h.
+#
+# [NAME] conditions          An entry.  A blank line begins a new page: the name of the speaker, then 6 lines of 18 letters.
+#   stage=a-b                part of the story, see gen1_stage() in gen_ps1.c
+#   world=0                  0 Palma, 1 Motavia, 2 Dezoris
+#   with=M,T,L               these people have to be there: Myau, Tylon, Lutz
+#   has=1F  lacks=0F         a thing that somebody carries or wears, hexadecimal, as in the list of things in ps1_menu.c
+#   flag=16                  this byte of the story (C500 + 16h) is set
+#   auto                     comes by itself, once, on the map; without it the entry waits for Talk
+#   hint                     what Talk says when nothing is new: the next goal
+
+#   pack                     this entry has words only in a pack of the owner's own discs (tools/build_generation_pack.py)
+# More conditions for packs: town=04 (number of a town), after=NAME, before=NAME, more than one thing in has= and lacks=, pays=1000, gives=25.
+# The number of an entry is its bit in saves: new ones that are heard once belong behind all others of their kind.
+
+# ---- scenes that come by themselves ----
+
+[MYAU JOINS] auto stage=1 with=M
+Myau: That man sold me for a pot. A pot!
+
+Alisa: It was my brother's. I'm sorry, Nero.
+
+Myau: Then I owe your brother something. I always pay my debts. In fish, as a rule.
+
+Alisa: You really can talk...
+
+Myau: Everyone says that. Nobody ever asks what I think.
+
+[TYLON JOINS] auto stage=2 with=T
+Tylon: Your brother looked for me, and I was a stone in a hole.
+
+Alisa: You couldn't know.
+
+Tylon: No. But I'll remember it when I feel clever.
+
+Myau: You made a good statue. Very calm.
+
+Tylon: Myau.
+
+Myau: The bats liked you.
+
+[NIGHTMARE] auto stage=3 has=37
+Alisa: I had a dream in that house. Something lay under us, and it knew my name.
+
+Tylon: Horns? And a cold like an open grave?
+
+Alisa: You, too?
+
+Myau: All of us. I didn't want to be the one to say it.
+
+Alisa: Then it wasn't a dream. Something was looking at us.
+
+[LUTZ JOINS] auto stage=4 with=L
+Lutz: The Governor-General writes that you shout at Robot Cops. Is that true?
+
+Tylon: Only at the ones who shout first.
+
+Lutz: Nine years I trained to stay calm. Now I see what for.
+
+Alisa: Can you really set things on fire by looking at them?
+
+Lutz: Yes. I can also listen. People ask for that less often.
+
+[HAPSBY] auto stage=6-9
+Hapsby: The course is set. Please do not touch the red lever.
+
+Tylon: What does it do?
+
+Hapsby: Nothing. But humans always touch it.
+
+Alisa: We're flying... Nero never left Palma. I'll look out of the window for both of us.
+
+[THE SCENT] auto flag=18 with=M,T
+Myau: That room smelled like the harbor on a good morning. I just walked.
+
+Tylon: You walked right past me. I called you three times.
+
+Myau: Next time pull my tail. I'll only scratch you a little.
+
+Alisa: He won't lure anyone again.
+
+[THE DRAGON] auto has=3A with=M,T,L
+Tylon: One blow! Did you see that? One blow, and the dragon...
+
+Myau: Eleven. And Lutz had to put out your hair.
+
+Tylon: A warrior needs confidence!
+
+Myau: You had plenty in Medusa's cave. It made a lovely statue.
+
+Lutz: I would say something, but the cat has said it.
+
+[THE SHIELD] auto has=1F lacks=0F with=T
+Tylon: Perseus saw her in this, not face to face. That's all the secret.
+
+Alisa: You don't have to go first this time.
+
+Tylon: I do. LaShiec laughs at steel. He won't laugh at that axe.
+
+Tylon: But this time I won't go alone. Thank you. All of you.
+
+[THE MANTLE] auto has=18 with=L
+Lutz: He struck me as if he meant it. He did mean it.
+
+Alisa: He smiled when you won. You were on your knees. You didn't see it.
+
+Lutz: He told me why he waited so long. He wanted to know who would come with me.
+
+Myau: And?
+
+Lutz: He said a cat was a good sign.
+
+[THE AXE] auto has=0F with=T
+Tylon: She was smaller than I remembered.
+
+Myau: You saw her upside down in a shield.
+
+Tylon: I hated her for a year. Now I'm only tired. Is it always like that?
+
+Alisa: I don't know. Ask me after LaShiec.
+
+[HE IS DEAD] auto flag=16
+Alisa: It's done. Nero, it's done.
+
+Lutz: You don't sound glad.
+
+Alisa: When he fell he looked surprised. As if he had just woken up.
+
+Myau: My fur still stands on end. This isn't over.
+
+Alisa: Then we won't keep the Governor-General waiting.
+
+# ---- Talk ----
+
+[THE SWORD] stage=0
+Alisa: Nero's sword. He never let me carry it. He said it was too heavy.
+
+Alisa: It isn't. He just didn't want me to need it.
+
+[THE STREET] stage=0
+Alisa: The neighbors look away when I pass. They aren't cruel. They're afraid it's catching.
+
+[THE BOTTLE] stage=1 with=M
+Alisa: What's in the bottle, Myau?
+
+Myau: Alsuline. It turns stone back into a man.
+
+Myau: It doesn't make a thick head clever. We'll see that soon enough.
+
+[AT NIGHT] stage=1-4 with=M
+Myau: You talk to your brother when you think I'm asleep.
+
+Alisa: Does it bother you?
+
+Myau: No. I talk to my mother. She never answers either.
+
+[THE HERO] stage=2-5 with=M,T
+Tylon: Everyone in Shion knows my name. Do you know why?
+
+Myau: Because he told them. Door by door.
+
+[THE LESSON] stage=2-7 with=T
+Alisa: Teach me to hold the sword the way you do.
+
+Tylon: You hold it better. You hold it as if you wanted to put it down.
+
+Tylon: Keep that. I lost it somewhere.
+
+[ROBOT COPS] stage=2-6 world=0 with=M
+Myau: The Robot Cops never blink. Have you noticed?
+
+Alisa: One of them stood on Nero's hand. He didn't even look down.
+
+Myau: Which one was it?
+
+Alisa: They all look alike. That's the worst part.
+
+[THE MIND] stage=4-12 with=M,L
+Myau: Can an Esper read minds?
+
+Lutz: No.
+
+Myau: Good.
+
+Lutz: You were thinking about fish.
+
+Myau: ...You guessed!
+
+[COUNTING] stage=4-12 with=T,L
+Alisa: Do you ever get angry, Lutz?
+
+Lutz: Every day. I count to ten in an old language.
+
+Tylon: And after ten?
+
+Lutz: Nobody has found out yet.
+
+[THE CELL] stage=5 with=L
+Alisa: The cleverest man on Palma, and he didn't want to leave his cell.
+
+Lutz: A cell is quiet. Nobody asks you for anything.
+
+Alisa: I asked three times. I'm not proud of it. I'd do it again.
+
+[SAND] stage=4-12 world=1 with=M,L
+Alisa: So much sand. How does anyone live here?
+
+Lutz: By wasting nothing. Not water, not words.
+
+Myau: He's told us three times now.
+
+[ICE] stage=6-12 world=2 with=M,T,L
+Myau: I'm the only one dressed for this.
+
+Tylon: My armor is freezing to my back.
+
+Lutz: Stand closer. I can make a small fire.
+
+Myau: Not near the fur!
+
+[TWO VILLAGES] stage=6-12 world=2 with=T,L
+Tylon: One village says the other one lies. And the other says the same.
+
+Lutz: Ask them something you already know.
+
+Tylon: That's cheating. I like it.
+
+[COLD TEA] stage=6-12 lacks=18 with=M,L
+Myau: Lutz, your tea went cold an hour ago.
+
+Lutz: I was thinking.
+
+Myau: You were staring at the mountains south of the lake.
+
+Lutz: It's nothing that concerns you.
+
+[THE MASTER] stage=6-12 lacks=18 with=T,L
+Tylon: Out with it. We share our bread, we can share this.
+
+Lutz: My master Tajim lives in those mountains. He sent me away to finish alone.
+
+Lutz: He said we'd meet again when I was ready. And that I wouldn't enjoy it.
+
+Alisa: Then we'll stand at the door. All three of us.
+
+[LACONIA] stage=6-12 with=L
+Alisa: The pot, Hapsby, the swords. It's always Laconia. Why is LaShiec afraid of a metal?
+
+Lutz: They say it remembers the light. He sold his. He can't bear to look at it.
+
+[A BLUE ONE] stage=8-12 with=M,T
+Alisa: Years ago Lord LaShiec gave sweets to the children. I got a blue one.
+
+Alisa: I kept the paper. That's the man we are going to kill.
+
+Tylon: No. That man is gone already.
+
+Alisa: I hope so.
+
+[THE BERRIES] has=31 with=M
+Myau: Grandmother knew a story about a cat who ate these and grew wings.
+
+Alisa: And then?
+
+Myau: She always fell asleep at that part.
+
+Alisa: You don't have to do it, Myau.
+
+Myau: And you'd climb up into the sky without me? You can't climb a tree.
+
+[AFTERWARDS] has=30 with=M,T,L
+Alisa: When this is over I'll paint the house. Nero always wanted it blue.
+
+Tylon: I'll sleep for a week. In a bed. Lying down.
+
+Lutz: I'll teach. Somebody has to remember how it was done.
+
+Myau: I'll open a shop and sell merchants. One pot each.
+
+[THE DARK HOUSE] flag=16 world=1 with=M,L
+Myau: No light in the Governor-General's house. He never sits in the dark.
+
+Lutz: Stay behind me.
+
+Alisa: No. Beside you.
+
+# ---- Talk, when nothing is new: the next goal ----
+
+[ROAD PASS] pack
+
+[PASSPORT] pack
+
+[THE MERCHANT] pack
+
+[SHORTCAKE] pack
+
+[EPPI] pack
+
+[SUMMARY] pack
+
+[THE DOCTOR] pack
+
+[GALOOT] pack
+
+[SCRAP] pack
+
+[POLYMETERAL] pack
+
+[POISON GAS] pack
+
+[MOTAVIANS] pack
+
+[TAJIM] pack
+
+[THE ELDER] pack
+
+[PALACE] pack
+
+[TRES] pack
+
+[UNO] pack
+
+[DOS] pack
+
+[TRES THANKS] pack
+
+[SEIS] pack
+
+[NUEVE] pack
+
+[SIETE] pack
+
+[OCHO] pack
+
+[CINCO] pack
+
+[SHARISSA] pack
+
+[REUNION] hint pack
+
+[TO SHION] hint stage=0
+Alisa: Nekise was Nero's friend. He may know something.
+
+Alisa: And in Shion you can get anything, they say. Even a Roadpass.
+
+[TO TYLON] hint stage=1
+Myau: Tylon stands in Medusa's cave, south of Parolit. Bring a light.
+
+[TO THE KEY] hint pack
+
+[TO THE GOVERNOR] hint stage=2
+Alisa: The Governor-General on Motavia is no friend of LaShiec's.
+
+Alisa: But he wants a gift. Something sweet, like the cakes from Naula Cave.
+
+[TO LUTZ] hint stage=3
+Alisa: The letter is for Lutz. Mahal Cave, in the mountains north of Paseo.
+
+[TO LUVENO] hint stage=4
+Lutz: Dr. Luveno sits in Triada, the prison south of Gothic. The manhole at the spaceport is our way there.
+
+[TO THE DOCTOR] hint pack
+
+[TO HAPSBY] hint stage=5
+Alisa: Luveno needs his assistant, his fee and a pilot. Hapsby lies on a scrap heap in Bartevo.
+
+[TO THE SEA] hint stage=6-12 lacks=22
+Alisa: Somebody in Casba threw a FlowMover away in Bartevo. Hapsby could mend it.
+
+[TO THE MIST] hint stage=6-12 lacks=1F
+Tylon: The shield of Perseus lies behind the gas, near Sopia.
+
+Tylon: In Drasgo they sell something against it.
+
+[TO SOPIA] hint pack
+
+[TO MEDUSA] hint stage=6-12 lacks=0F
+Tylon: Medusa's Tower, in the Gothic Mountains. This time I bring a mirror.
+
+[TO THE DRAGON] hint pack
+
+[TO THE FLAME] hint stage=6-12 lacks=2F
+Lutz: The Dezorians guard a holy flame. They would trade it for a dragon's jewel.
+
+Lutz: There is one in Casba Cave.
+
+[TO THE PRISM] hint stage=6-12 lacks=30
+Lutz: The Dezorians speak of a prism that shows other worlds. LaShiec's castle can't be seen, either.
+
+[TO DAMOA] hint stage=6-12 lacks=3C
+Alisa: LaShiec fears the crystal of Damoa, the fortune-teller. Then I want it.
+
+[TO THE CASTLE] hint stage=6-12
+Alisa: A berry in the pot, the prism, the crystal. And Baya Marlay is the highest place on Palma.
+
+[TO THE END] hint stage=13
+Alisa: To Paseo. The Governor-General has to hear it from us.

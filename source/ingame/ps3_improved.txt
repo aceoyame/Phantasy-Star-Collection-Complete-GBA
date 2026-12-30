@@ -1,0 +1,547 @@
+# Phantasy Star III, SCRIPT: IMPROVED.  Made by tools/import_ps3_retranslation.py from the English retranslation by
+# Excalibur_Z, https://github.com/ExcalZ/ps3-retranslation, Copyright (c) 2026 Excalibur_Z, MIT license
+# (LICENSE-ps3-retranslation).  Changed here: people, places, things and techniques have the names of this collection, and
+# the lines are broken by the game.  {Name} follows the option NAMES; {NAME:00}, {NUM:00} are what the game puts in.
+# Address of the text in the GBA version, then the text.
+080F8185 There seems to be nothing unusual here.
+080F816B The dark goddess {Laya} bred hordes of monsters and plotted to destroy the world. But a hero named Orakio and his companions challenged her, and it is said they struck {Laya} down at the cost of their own lives... A thousand years have passed since then. On the shore of the land where Orakio was raised, a girl washed up, her memory gone.
+080F7EF1 Prince {Rhys}! Congratulations on your marriage to Lady {Maia}!
+080F7EC5 May the power of the hero Orakio protect you from the dark goddess {Laya}...
+080F7E97 Prince! Please, never marry a princess of {Laya}'s people!
+080F7E93 A princess of {Laya}'s people? How filthy!
+080F7E8F Lady {Maia} is... a good person, but...
+080F7E8B Orakio's people should marry Orakio's people, that's all!
+080F7E59 Even if Princess {Maia} consents, we, the people of Cille, will never accept it!
+080F7DF9 Oh, {Laya}, goddess of love! To think Lady {Maia} would go to one of Orakio's people...
+080F7D97 Hurray! Hurray!!
+080F7D89 For those needing assistance, please speak to the shopkeeper across the counter.
+080F7D57 Prince {Rhys}! Lady {Maia} awaits you at the castle!
+080F7D2B By Lord Lyle's orders, I cannot leave this post.
+080F7CF9 "Knights of the royal house of Landen! I, {Rhys} Sa Landen, hereby declare: on this day, in this hall, {Maia} and I are.....!?
+080F7CCB "Ha ha ha! I am of {Laya}'s clan! Princess {Maia} comes with me!"
+080F7C9D "M-{Maia}! Where have you gone!?"
+080F7C69 "{Maia}! {Maia}! {Maia}! {Maia}..."
+080F7C39 {RHYS} "Curse you, {Laya}'s clan! Knights of the Lake! Knights of the Mountain! Knights of the Forest! All of you, with me! We ride to destroy {Laya}'s clan!"
+080F7C03 KING "You fool! You would mobilize the kingdom's knights and start a war on your own, to chase {Laya}'s clan when you don't even know where they are?! Go cool your head in the dungeon, and reflect on your responsibilities as a prince!"
+080F7B65 "Father!"
+080F7B31 "Mother!"
+080F7AFF "{Maia}!"
+080F7AED "I am Lena... Come, follow me... I will help you escape, Prince {Rhys}...
+080F7ABD LENA "Please, go quickly and save Miss {Maia}."
+080F7A95 "I saw nothing..."
+080F7A91 I am the king of this land of Cille! Hounding my daughter {Maia}... there are limits to not knowing your place!
+080F7A3D To think you could defeat me... Orakian or not, perhaps you are the man Lyle spoke of. But there is something you do not know! My nephew Lyle looked into it, and found that the girl Lena there is the princess of Satera, the kingdom beside your own... a princess raised to be your betrothed. Knowing this, if you still want my daughter {Maia}, then by all means take her with you...
+080F7941 Lord {Rhys}, Lord {Rhys}... I have been waiting for you...
+080F7915 OLD MAN "Look at the bottom of the sea... You see that sunken castle, right? The tale of that castle became a song, a song handed down in legend. 'O, the folk of the fortress craved the evil god's power, and summoned its name forth from the darkness. Orakio, in his wrath, cast down his black sword and sealed the evil god's name beneath the waves, fortress and all...' or so it went, I think."
+080F788B MIEU "I am not one of {Laya}'s clan. I am an android... a Mieu type... created 580 years ago by a technology long since lost. My energy ran out, and I slept quietly in this spring for a long time, until someone woke me. Wherever I go, people hunt me down. I'm tired of running! Take me with you!" Mieu the android joined the party!
+080F77B7 LYLE "The name's Lyle La Miller! You sure kept me waiting, {Rhys}. It was me who stole the Forest Sapphire, heirloom of the royal house of Landen! I'll give it back to you! Truth is, I'd like to travel with you and see all sorts of things... ...the world... and you... But there's something I have to do to save my people... Maybe we'll meet again somewhere..."
+080F76F3 LYLE "...Been a while, hasn't it... {Rhys}... It's Lyle, the sapphire thief... I've been traveling to save my world, which lies sealed under ice, but this weather system I finally found won't work for me, and I'm at a loss... ...? Hey! Isn't that a {Wren}-type robot you have there? Please! Use it to save my frozen world! In return, I swear to fight with my life for you and for your descendants!" Lyle joined the party!
+080F75BB Ah! You are... Lord Orakio... I have waited so very long...? No! You are not Lord Orakio! You do not carry the black sword... Ah, Lord Orakio... Where can my master be...
+080F755D {WREN} "I am a {Wren} type 386 system. You are of Orakio's line, correct? I am programmed to serve the clan of Orakio. I will follow your orders." {Wren} the robot joined the party!
+080F74D9 LYLE "Now, {Rhys}! Draw your weapon! Let's see what kind of man you are!"
+080F74A7 LYLE "Just as I thought. You have every right to go on from here. ...Which brings me to this. Don't you recognize her?"
+080F744B LYLE "...{Rhys}. Before you go any further, I want to test your strength. To see whether you're truly a man worth lending my strength to. And..."
+080F7359 LENA "Prince {Rhys}! Do you remember me? I'm Lena, from the dungeon of Landen. Miss {Maia} was carried out through the back gate of this castle to the island across the water. I heard my Moon Stone was needed to reach the island, so I followed, but monsters attacked me on the way and I froze up, until Lord Lyle here rescued me and brought me this far. Now, let us go and save Miss {Maia}!"
+080F71F7 I had meant to have you marry the princess of the neighboring kingdom...
+080F71ED What am I to tell the princess of the neighboring kingdom, your betrothed...
+080F71B9 I can remember nothing but my name, {Maia}... But I am not unhappy now. Because I am with you, my lord {Rhys}...
+080F7137 Yet in the kingdom next to ours there is a princess betrothed to you since childhood...
+080F7133 May the hero Orakio's blessing be upon Lord {Rhys} and Lady {Maia}...
+080F710B Long live the kingdom of Landen! Hurray for Prince {Rhys} and Lady {Maia}!
+080F70E3 Prince {Rhys}! Congratulations on your marriage to Lady {Maia}!
+080F70CD You won't get strong just by fighting, they say. You have to visit the Master too.
+080F7079 I like Lady {Maia}!
+080F7049 May the power of the hero Orakio protect you from the dark goddess {Laya}...
+080F7013 To the south lies the port town of Yaata...
+080F6FE9 I saw it. I saw Lady {Maia} bring a withered flower back to life...
+080F6FC1 They say people long ago rose into the sky from the eastern ruins in odd machines.
+080F6F8B Prince {Rhys}! Congratulations on your marriage to Lady {Maia}!
+080F6F59 With the Forest Sapphire, you can enter the cave to the east.
+080F6F27 Prince {Rhys}! Congratulations on your marriage to Lady {Maia}!
+080F6EF5 Weapons and armor are no use at all unless you equip them!
+080F6EC3 Lady {Maia}? Just some stray the prince picked up on the beach, if you ask me... Whoa! Prince {Rhys}!! N-nothing! It's nothing!
+080F6E95 The poor princess of the neighboring kingdom, betrothed to Prince {Rhys}...
+080F6E67 She's lost her memory, and nobody knows who she is, but Lady {Maia} is a kind soul.
+080F6E35 May the power of the hero Orakio protect you from the dark goddess {Laya}...
+080F6E0F Monsters have started appearing around here lately... Could {Laya}, whom Orakio defeated a thousand years ago, have returned...?
+080F6DDF Prince {Rhys}! Congratulations on your marriage to Lady {Maia}!
+080F6DAD Not long ago, they say, a monster stole the Forest Sapphire, the key to this world, from the castle and flew off toward the island in the south.
+080F6D4F May the power of the hero Orakio protect you from the dark goddess {Laya}...
+080F6D1D We Orakians never kill our foes, even when we must fight.
+080F6CE9 Everyone in this royal city of Landen is giddy over the prince's wedding.
+080F6CC1 Prince {Rhys}! Will you truly abandon Landen and the people of this royal city?
+080F6C9D Heading back to Landen Castle? Or off into the royal city?
+080F6C75 The castle gate has been shut... Poor thing, our former prince...
+080F6C4F Let this old fortune-teller read the prince's future. When the prince of Orakio's castle forsakes his castle, the purple moon and the blue moon shall draw near! The knight of sorrow and the doll of suffering shall wake, and gain the power of beasts! The two shall burn the world in the flames of great calamity. And the prince's descendants shall wander forevermore!
+080F6B75 May Orakio's blessing be upon you and upon this port town of Yaata!
+080F6B43 The old ferryman is such a ladies' man, it's a real problem... He's the old man in white over by the fountain!
+080F6AE3 I'm getting on in years... Rowing a boat is hard work... And it's no fun sharing a boat with a bunch of men...
+080F6A81 Come, come, climb aboard! But mind you, they say a tough-looking man is guarding a jewel in the cave across the water. Can the likes of you beat him? If you still want to go, climb aboard.
+080F6A21 Knowing what it is you truly seek is a very difficult thing.
+080F6A1D A thousand years ago, Lord Orakio gave his life to defeat {Laya}'s clan, and yet...
+080F69EB {Laya}'s clan wields strange powers, and means to take the world for itself.
+080F69B7 They say the world holds a people of light called Orakio's clan and a people of dark called {Laya}'s clan, but I have never laid eyes on one of {Laya}'s clan.
+080F6989 The monsters were created by those of {Laya}'s clan.
+080F695F In the world that was lost, they say even humans could fly. Even if it takes my whole life, I want to build a machine that flies...
+080F68FB Follow the coastline and you'll come to a town called Ilan!
+080F68D1 May Orakio's blessing be upon you and upon the island town of Ilan!
+080F68A5 I want to take the boat, but the old man says no unless I bring a girl along, and he won't let me on. Oh, isn't there a girl somewhere?
+080F6845 I saw the dragon that took Lady {Maia} heading for another world. If only we had the Forest Sapphire, we could open the gate and launch an attack on that world!
+080F67EB We cornered one of {Laya}'s clan at the lake in the northeastern forest! A girl who never blinks has to be one of {Laya}'s people!
+080F678D I still think you're one of {Laya}'s clan, even now!
+080F6761 But Orakio's army wiped out {Laya} and her monsters a thousand years ago...
+080F6735 She may not blink, but that girl looks just like a human.
+080F6705 May Orakio's blessing be upon you and upon the fishing town of Rysel!
+080F66CF 'If you would meet the girl of the desert, go to the center of the four fortresses. If you would meet the girl of the sea, go on the night the two moons shine.' I am Mai, a wandering minstrel. That is a song from long, long ago...
+080F65EB To the south stood the fortresses where Orakio's army was once garrisoned. Some have crumbled away without a trace...
+080F6589 Hunger and cold will be the end of this world.
+080F6553 They say that across the sea live people who worship the dark witch {Laya} as a god.
+080F6525 Winter fell upon this land without warning. The fishing boats can't leave the harbor, and all we can do is wait to starve...
+080F649F We're saved at last! The ferry can head out to sea again, too!
+080F646B But I'm so cute... am I really going to die...? I heard there's a tower that can stop the snow, somewhere in a desert world...
+080F6407 A monster flew off across the sea with a beautiful girl in its arms!
+080F63D5 I heard there's a tower somewhere that controls the weather... I'm about to freeze to death.
+080F63D1 It's warm! Feels wonderful!
+080F63CD TRAVELERS ARE A RARE SIGHT IN HASATAKA, THE FORGOTTEN DESERT TOWN.
+080F6399 THE WEATHER CONTROL TOWER LIES TO THE EAST, BUT ONLY A {WREN} CAN REPAIR IT.
+080F6369 A THOUSAND YEARS AGO, DURING THE WAR BETWEEN {LAYA} AND ORAKIO, THE MOON STONE AND THE MOON TEAR, WHICH MOVE THE TWO MOONS, WERE REMOVED FROM THE SATELLITE SYSTEM ON THE SECOND FLOOR OF THE WEATHER CONTROL TOWER.
+080F6293 A WORLD BESET BY BLIZZARDS...? DID THE WEATHER CONTROL TOWER BREAK DOWN?
+080F625D ONCE, TWO MOONS SHONE IN THE HEAVENS: THE PURPLE MOON AND THE BLUE MOON.
+080F6231 I HEAR OUR FELLOW {WREN} DWELLS IN A CAVE TO THE WEST...
+080F6201 SET THE TWO STONES INTO THE PANEL, AND THE DISTANT MOON WILL RETURN...
+080F619D A DERANGED ANDROID IS WANDERING THE DESERT...
+080F616F I hear a pretty girl no one had ever seen before was taken into their castle...
+080F613B When I snuck into their royal city, I saw a monster come out of the fountain!
+080F60DF This land of Agoe is at war with Shusoran, the {Layan} kingdom to the north.
+080F60AB {Laya}'s people create monsters to attack us, and we Orakians fight back with the machines and robots of old.
+080F6027 You've never seen one of {Laya}'s people? They look no different from us.
+080F5FF7 We're locked in battle with {Laya}'s people, but whether we can win remains to be seen...
+080F5FC1 If {Laya}'s people attack, what will become of us?
+080F5F93 Go to their town and {Laya}'s people just stay hidden, they never show themselves.
+080F5F5F Their castle is shut behind sturdy doors that we cannot break through!
+080F5F27 {Laya}'s people have gone and built a mighty castle just north of this land.
+080F5EF7 I don't know what Lord Lyle has in mind. But I believe in him.
+080F5EC7 If you are Lord Lyle's friends... even if you are of Orakio's clan...
+080F5EC3 The Moon Stone and Lord Lyle's Moon Tear have both been brought together. If the two stones were carried to the tower in the desert...
+080F5E6B A thousand years ago, Lady {Laya}, goddess of love, was slain by your land's Orakio.
+080F5E39 Prince Lyle! Welcome home to Shusoran!
+080F5E0D Hey! Is it true that Orakio's people eat {Laya}'s people?
+080F5DE1 When I grow up, I'm going to be a great sorcerer and make monsters, and wipe out those devils who believe in Orakio!
+080F5DB7 They say that once, at low tide, you could wade north from this island to the kingdom of Cille, but since the two moons drifted apart, the tide no longer ebbs.
+080F5D29 Lord Lyle! Shall I cut these people down?
+080F5CF3 Filthy Orakians! Don't come near me!
+080F5CCB Lord Lyle! Why do you take the side of Orakio's clan?
+080F5CA5 Use the Moon Stone to cross the sea, and learn the truth for yourselves!
+080F5C75 {Maia} or Princess Lena? Go to the church and make your choice! Then your journey, too, will be over...
+080F5C71 Princess {Maia} is going to marry me!
+080F5C6D This is the weather system!
+080F5C45 {Wren} repaired the weather system. The weather system is running!! {WREN} "The weather system has returned to normal operation." LYLE "Thank goodness! To repay you, I'd like to invite you to my country. It lies across the sea; you can take the boat from Rysel."
+080F5B91 This is the satellite system!
+080F5B67 The Moon Stone and the Moon Tear were set into the panel. The satellite system is running!! {WREN} "The two moons should soon begin to draw together. It is now possible to cross the sea north of Shusoran."
+080F5AA7 You could not get inside.
+080F5A7B Prince {Rhys}! Lady {Maia} is waiting in your room!
+080F5A4B The preparations for the wedding aren't finished yet!
+080F5A1B Prince {Rhys}! What are you so fidgety about?
+080F59FD Lady {Maia} looks especially beautiful today.
+080F59CB {NAME:00} opened the chest and found {NAME:04} inside.
+080F59B1 No one can carry any more.
+080F597D {NAME:00} opened the chest and found {NUM:00} meseta inside.
+080F595D {NAME:00} obtained {NAME:04}.
+080F5929 A voice comes from nowhere... "This is the temple of {Laya}... Show proof that {Laya}'s blood runs in you..."
+080F58D5 The {Laya} Pendant shone brightly!
+080F58A1 {RHYS} "For {Maia}, I renounce my homeland and my claim to the throne." {MAIA} "Then, in return, I dedicate to you my country and all that I am."
+080F57ED And so {Rhys} Sa Landen, after a long journey, won back his lost beloved, {Maia}. {Rhys} became king of {Maia}'s land, Cille, as {Rhys} Le Cille, and a prince named Ayn was born to the two of them. More than a decade of peace passed. However, that peace now is... This is the story of {Rhys} and {Maia}'s son, Ayn Le Cille.
+080F56FD K-King {Rhys}! Queen {Maia}! Prince Ayn! I bring news! A great army of robots has appeared out of nowhere!
+080F56AB The robots fly Orakio's banner and are invading our country. Our army of monsters has been all but wiped out!
+080F5677 A plea for aid has arrived from King Lyle of Shusoran!
+080F5645 {RHYS} "Ayn, my son... What I feared has come to pass... On my journey, I learned that many different worlds exist... and I have worried that one day the people of another would come and invade... Ayn! I will defend these lands! But, you must leave with Mieu and {Wren}! Go and seek Azura, the 'world of eternal peace...'"
+080F5533 {THEA} "Lord Ayn! Lord Ayn! Lord Ayn! You came all this way for me... The robots sought to know how to use my Twins' Ruby... My father Lyle entrusted it to me; I'm sure it will be of use. Speaking of which, what has become of my father? Please take me to him!" Ayn and his party rescued {Thea}!
+080F548B {SARI} "I am {Sari}, daughter of Lena, who took up the throne of heirless Landen! What do you want, you wretches who have betrayed the people of Orakio? Hand over the Power Topaz, the treasure of the royal house of Satera? It is the key to Orakio's fortress of old! Traitors, hold your tongues!"
+080F5403 {SARI} "I admit defeat... The Power Topaz is yours. But I will see for myself how this business of yours ends!" {Sari} joined the party!
+080F538B DRAGON "Climb onto my back... I will carry you to Techna."
+080F5355 LYLE "Did you see...? I have... the power... to change... into a dragon... Once... in this form... I carried... {Maia}... away..... Please keep it... a secret... from {Rhys}... Take care... of {Thea}....."
+080F5297 Covered in wounds, his strength spent, Lyle died.
+080F5267 To think, {Laya}'s people, in a place like this... Surely, you could never reach Azura...?? Oh! That is the Power Topaz! The mark of the spaceship's rightful owner! Then use the spaceship that lies further ahead... And learn the true form of this world, the 'Alisa III'...
+080F51AD AYN "Look at the place we just took off from....." MIEU "The world we lived in... So this is what it truly was..." {SARI} "A giant spaceship, built by an ancient civilization..."
+080F5149 {WREN} "Boarding Azura."
+080F5117 {THEA} "Azura... So the moon floating in our sky was a spaceship too..."
+080F50E3 SIREN "To think {Laya}'s people still survived! I thought the robot army I sent had destroyed every last one of them! I am a Siren-type robot! Your companion {Wren} was built in my image. A thousand years ago, I served Lord Orakio alongside the android Miun! But {Laya}, with her strange powers, cast me away, Azura and all! For a thousand years I have waited... for the day I could take my revenge on {Laya}!"
+080F4FFB SIREN "Why not finish me! Does {Laya}'s law forbid you to kill? If you don't destroy me, I will return! I won't stop until I have avenged Lord Orakio, who gave me my very heart!" Siren fled. Ayn's journey was over... {Laya}'s people made preparations to relocate to their new home on Azura. And for Ayn, the time had come to take a wife.
+080F4ED1 And so the {Layans}, bearing the living memory of their homeland, came to settle on Azura, the world of legend. Ayn's journey of exploration was over!
+080F4E45 {RHYS} "I will honor the promise of old, and Lena's sincerity and devotion." LENA "Ever since I was a little girl, I have dreamed of this day..."
+080F4DE7 And so {Rhys} Sa Landen found true love in the course of his journey. In time a prince was born to them, who would inherit both Landen and Satera. The prince was named {Nial} Sa Landen, and he grew up in a time of peace. This is the story of {Rhys} and Lena's son, {Nial} Sa Landen.
+080F4D29 "I-I bring word! A messenger has come from Satera, Queen Lena's homeland."
+080F4D01 "Queen Lena! A massive army of monsters has invaded the kingdom of Satera! His Majesty the King of Satera has fallen in battle! We beg you, send the armies of Landen!"
+080F4CA3 {RHYS} "{Nial} Sa Landen, my son. You heard the news... Satera, the homeland of your mother Lena, has been invaded by monsters. It is {Laya}'s people who command monsters, but from which land, I cannot say... Take {Wren} and Mieu and go at once to investigate! I will muster the armies of this land!"
+080F4C17 {ALAIR} "Thank you for rescuing me. I am {Alair}, Lune's sister... My brother Lune was once a very gentle person... But now, for reasons of his own, he has lost himself in revenge... I can no longer stop him... Please, stop my brother Lune." {Alair} returned to Lune's side.
+080F4B29 {RYAN} "I am {Ryan} Ka Shium, leader of this rebel army. Welcome, spies of Lune!" {NIAL} "You're wrong! We are of the clan that is fighting against Lune!" {RYAN} "You think I don't know who rescued Lune's sister {Alair}? Men! String them up!"
+080F4A9B LUNE "Squabbling amongst yourselves? How unseemly..."
+080F4A67 {RYAN} "L... Lune Kay Eshyr..."
+080F4A35 LUNE "From now on you will call me Emperor Lune, {Ryan} Ka Shium... By rights I should tear every one of you to pieces, but that man there, enemy though he is, has not lost a knight's pride, it seems. Just this once, I will look the other way! Put an end to this foolish revolt!"
+080F49DD {RYAN} "It seems I was mistaken. If you seek to fight Lune, let me join you! I have parts from a robot that once moved freely underwater! Junk to us {Layans}, but that robot of yours could use them, couldn't he?" {Ryan} Ka Shium joined the party!
+080F4965 {WREN} "There is an underground waterway. We will follow it down below ground."
+080F4937 You surfaced in another world, hidden beneath the desert dome...
+080F4907 {NIAL} "Look at the place we just took off from..." MIEU "The world we lived in... So this is what it truly was..." {RYAN} "A giant spaceship, built by an ancient civilization..."
+080F48AF {WREN} "Boarding the satellite."
+080F4883 {LAYA} "A satellite... So the moon floating in our sky is a spaceship too..."
+080F4853 LUNE "This purple moon was given to us by Lady {Laya}. A thousand years ago, Orakio banished us, purple moon and all. I went into cryosleep to await the day I would fight at her side again. When I awoke, a thousand years had passed, and she had perished with Orakio..." {NIAL} "Lune! Listen to me!" LUNE "Filthy Orakians! Hear the wrath of my Lune Slicer!"
+080F4797 LUNE "...Beaten by mere Orakians... ...Go on, kill me..." ...Why do you not kill me?... ...?...?...!! ...That is... the {Laya} Pendant! Then you... no, you must be...!" {LAYA} "I received the name of {Laya} from my elder sister. I, too, have transcended a thousand years. Please, hear me out, Lune." {Laya} and the pendant told the whole story. Lune sank to his knees... LUNE "I see... So Lady {Laya} fought side by side with Orakio... ...And you are the very treasure she left behind for the future..." Lune put away his slicer. {Nial}'s journey was over!
+080F4687 LUNE "{Nial} Sa Landen! You did well to stop me... ...And I have yet to thank you for rescuing my sister {Alair}... It seems {Alair} has had you on her mind ever since... Well... would you consider taking {Alair} as your wife?" {Laya}'s people and Orakio's people learned the whole truth, and laid down their arms.
+080F45FD We are Lord Lune's soldiers, searching for Lady {Laya}'s lost treasure! Do not get in our way!
+080F45D5 AYN "In Lyle's place, I will protect {Thea} from now on." {THEA} "Lord Ayn..."
+080F4575 And so Ayn Le Cille took Lyle's daughter {Thea} as his wife. On Azura, the two of them built a new country. The war did not end, but Ayn defended Azura admirably. In time, a boy was born to them, and he was named {Sean} Le Cille. This is the story of Ayn and {Thea}'s son, {Sean} Le Cille.
+080F4481 AYN "I will keep the promise my father could not!" {SARI} "If it's with you... I suppose I have no complaints..."
+080F4421 And so Ayn Le Cille returned to Landen, his father's homeland, and became its king. Attacks from the west by unknown {Layans} went on, but Ayn and {Sari} together defended Landen. Yet, amidst these days of war, a prince named {Crys} was born to the two of them. This is the story of Ayn and {Sari}'s son, {Crys} No Satera.
+080F4333 {NIAL} "Together, let us fulfill the dream Orakio and {Laya} could not..." {LAYA} "Now I am grateful that I awoke a thousand years later..."
+080F42D3 And so {Nial} Sa Landen was wed to the girl who had transcended a thousand years... {Laya}'s people and Orakio's people ceased their strife. To the couple were born twins, a prince and a princess. The prince was named {Adan}, and the princess received the name {Laya} from her mother. The two spent fifteen years in a peaceful world... But {Adan}'s sister {Laya} began to dream, every night, of falling into a dark abyss. This is the story of {Adan} Sa Landen and {Laya} Sa Landen.
+080F4189 {NIAL} "I want you to be my wife." {ALAIR} "...Yes..."
+080F4133 {Nial} became king of the purple moon, and divulged everything; {Laya}'s people and Orakio's people sheathed their swords. In time, a prince named {Aron} was born to {Nial} and {Alair}, and Lune became father to a princess named {Kara}. In peace, the people placed many hopes and dreams in {Aron} and {Kara}. The two grew into fine young adults, but... This is the story of {Aron} Sa Landen and his cousin, Princess {Kara} Kay Eshyr.
+080F3FE1 King Ayn! Something strange is going on down below.
+080F3FAF AYN "{Sean}, my son. Azura, which we defended for so many years, is doomed. As its king, I will share the fate of this satellite, but you are young and you must survive. Escape in the rocket at once. Then, for now, take refuge in Landen, my father's homeland. Farewell, {Sean}. You must live on..."
+080F3EEB {THEA} "I will stay with Ayn... You take the citizenry and go, quickly! Mieu! {Wren}! I leave {Sean} to you! Goodbye, my son..."
+080F3E8F MIEU "It seems we crash-landed in the desert dome. Lord {Sean}. To Landen... Let us make for Landen..."
+080F3E31 {WREN} "Lord {Sean}! To the rocket, quickly! We must escape!"
+080F3E07 To think this is all that survived of Azura, once so prosperous...
+080F3E03 Who on earth fired a beam cannon at Azura..
+080F3DFF {LAYA} "My name is {Laya}... I am the sister of the {Laya} of legend. I inherited this name from my elder sister, who fought Orakio... I was still very young then, and I do not remember much of her. Only her back as she went away with a knight who bore a black sword... I want to know the truth about my sister. Please take me outside with you." {Laya} joined the party!
+080F3D55 {LAYA} "My name is {Laya}... I once traveled with your father, Lord {Nial}... When Lord {Nial} married Lady {Alair}, I went back to sleep... I gave him the {Laya} Pendant so that he could come here again, but now it is his son's turn to journey, I see..." {Laya} joined the party!
+080F3CA9 King Ayn! A messenger from Azura!
+080F3C7B Lord Ayn, it has been a long time... I come to make my report, as one of the survivors from Azura. Siren, whom you defeated, appeared on our Azura once more and slaughtered nearly everyone, Lady {Thea} among them. Laughing triumphantly, he vowed to exterminate the traitors, and said he had set this spaceship, the Alisa III, on a heading toward the sun, before he vanished without a trace.
+080F3BEB AYN "When I was young, I traveled and learned that our world is a spaceship. Somewhere, there must be pilots who can steer this ship back on course! Tell those pilots that Siren has changed our heading! Otherwise, this spaceship will burn up inside the sun."
+080F3B25 {GWYN} "Brother {Adan}! That earthquake just now was no ordinary tremor! It may have something to do with my dreams of falling into a dark pit... Brother! Let's go outside and look into it together!"
+080F3A8F Lord {Nial}! Lady {Alair}! Lord Lune! S-something terrible! P-please, look out the w-window!
+080F3A63 A ship shaped just like ours...
+080F3A3D T-the two ships... are firing at each other...
+080F3A11 {KARA} "Lord {Aron}. What could have happened to our world... I grew up in peace, never even taught how to fight... Nevertheless, I am the daughter of Lune Kay Eshyr. In place of my father, who must fulfill his duties as king, I will go with you." Princess {Kara} joined the party!
+080F39C7 {Laya} held the pendant to her ear... A beautiful voice could be heard... "I pass on the truth of this world to my little sister... A thousand years before your time, I was at war with Orakio. In that war, Orakio and I were both wounded, and we both lost friends. But we had been deceived, and manipulated... We, with our strange powers, and Orakio's people, who wield machines... There was a dark force pitting our two peoples against each other... By the time Orakio and I realized it, we had lost friends such as Lune. Now Orakio and I will go alone to challenge that evil. To you I leave my name, {Laya}, and this pendant. Farewell... my little sister..."
+080F3815 For a thousand years, generation after generation, we have guarded the sleeping princess... She wakes once every seven years, for a single month.
+080F37B1 The sleeping princess is the younger sister of {Laya}, the goddess of legend. The sleeping princess's name is also {Laya}... {Laya}, the goddess of legend, gave her own name to her sister.
+080F375B Lady {Laya} entrusted the future, a thousand years hence, to her little sister...
+080F372D If you wish to know the truth, use Lady {Laya}'s Mystery Star to pass through the cave to the southwest and go to the world of snow!
+080F36A4 Lord {Nial}! Please, avenge us!
+080F3673 The royal city of Landen welcomes Lord {Sean} Le Cille.
+080F3647 The people of the royal city of Landen await Lord {Crys}'s return.
+080F361F The citizens of Landen will await the return of Lord {Adan} and Lady {Gwyn}.
+080F35F9 Lord {Aron}, welcome to the royal city of Landen!
+080F35DB War? Huh, so that's what's going on outside... I'm busy carrying on my old man's dream of building a machine that flies.
+080F35D7 The blue moon went up in flames... Is Lord Ayn safe, I wonder?
+080F35B1 Lune! Lune Kay Eshyr! The man who was once {Laya}'s right hand... He's the greatest enemy of us Orakians, back after a thousand years!
+080F355B Lord Lune on the satellite might know something...
+080F3529 What on earth has happened...
+080F34FD With the Twins' Ruby, you can go beyond the cave to the southeast.
+080F34A3 As long as Lord {Rhys} is here, Landen will be just fine!
+080F3471 Lately even the robots attack us. They're not supposed to attack Orakians.
+080F343B Lately even the robots attack us. They're not supposed to attack Orakians.
+080F3405 The struggle between {Laya}'s people and Orakio's is supposed to be over, so who...
+080F33D1 If Lord Ayn had married Lady {Sari}, we could have beaten the likes of Lune...
+080F33A1 Never mind Azura... we have to do something about Lune's army!
+080F3375 What on earth was that earthquake?
+080F3347 Is it true that we were attacked by another spaceship?
+080F3311 Lune is the man who was {Laya}'s right hand a thousand years ago. Lord Orakio banished him, Dahlia and all, but I hear he crossed the ages in frozen sleep and has now returned.
+080F3255 And Lune of {Laya}'s people is attacking from the west...
+080F3227 And I thought the fighting between {Laya}'s people and Orakio's was finally over...
+080F31F9 Who on earth attacked a ship just like our own?
+080F31C7 Some {Layan} called Lune has come attacking from the west!
+080F3195 As long as we have King Ayn and Lady {Sari}, we'll never lose to the likes of Lune!
+080F315F As long as King {Nial} and Lady {Laya} are here, Landen will be just fine!
+080F3129 Lord {Aron}! Please come back to this country!
+080F30F5 Lune's monsters have been appearing around this port town of Yaata as well.
+080F30C3 The name Lune... I believe it came up in the old legends...
+080F308D The man who was once {Laya}'s right hand was also named Lune. That's right! Lune, heir of the house of Eshyr! Lune Kay Eshyr was his name.
+080F3061 Welcome to the port town of Yaata.
+080F3031 Robots aren't supposed to attack Orakians... What's going on?
+080F3001 Someone who is neither {Layan} nor Orakian seems to be controlling the robots and monsters and terrorizing the populace.
+080F2FAD Please protect Ilan, our island village, from Lune! Lord {Nial}!
+080F2F85 Lune... That cannot be! Lord Orakio banished Lune to the ends of the world a thousand years ago!
+080F2F4F I heard Orakio banished Lune to the ends of the world...
+080F2F23 Welcome to Ilan, the island village! You who carry the blood of heroes.
+080F2EF7 The world's gone mad! Robots are attacking Orakio's people, and monsters are attacking {Laya}'s!
+080F2E93 It's terrible! Just after you left, a new army of robots crossed the sea! By now, your country might be... At any rate, you'd better hurry back!
+080F2E31 We won't forget that your father saved this village of Rysel.
+080F2E05 Moving to Azura? So you believe in the legend!
+080F2DD1 We will never forget that your grandfather saved this village of Rysel...
+080F2D9D There used to be {Layan} kingdoms across the sea, I've heard, but they've fallen!
+080F2D6F HUMANS ARE A RARE SIGHT IN HASATAKA, THE FORGOTTEN VILLAGE OF ROBOTS.
+080F2D3B THE POWER TOPAZ, I HEAR, HAS BEEN HANDED DOWN IN THE LAND OF SATERA. IT IS THE HOMELAND OF LENA, WHO ONCE CAME TO THIS TOWN, AS WELL. BUT NOW, RUMOR HAS IT, LENA'S DAUGHTER HOLDS IT, AND LIVES IN THE CASTLE OF LANDEN.
+080F2CDF SOUTH OF THIS TOWN, WATER WELLS UP FROM OUT OF NOWHERE...
+080F2CAD SOUTH OF THIS TOWN, WATER WELLS UP FROM OUT OF NOWHERE...
+080F2C79 A DERANGED ROBOT WANDERS THE DESERT...
+080F2C47 IN TECHNA, TO THE EAST, THERE IS A WAY TO REACH AZURA. BUT WITHOUT THE POWER TOPAZ, YOU LIKELY COULDN'T GET THERE...
+080F2BEF WITH THE SUBMARINE PARTS, YOU COULD DIVE AND FIND OUT WHERE THAT WATER COMES FROM.
+080F2B89 WITH THE SUBMARINE PARTS, YOU COULD DIVE AND FIND OUT WHERE THAT WATER COMES FROM.
+080F2B27 ARE THE FOOLISH HUMANS STILL FIGHTING AMONGST THEMSELVES...?
+080F2AF5 REFUGEES WHO SEEMED TO BE {LAYA}'S PEOPLE FLED TOWARD THE WEST. AMONG THEM WAS THE MAN WHO, TWENTY YEARS AGO, STOLE THE TWINS' RUBY FROM US AND SLIPPED THROUGH THE NORTHWEST CAVE TO LANDEN.
+080F2A95 WE FEAR SEEING OUR COMRADES BROKEN. THAT IS WHY WE DO NOT FIGHT.
+080F2A6B WE FEAR SEEING OUR COMRADES BROKEN. THAT IS WHY WE DO NOT FIGHT.
+080F2A39 Agoe is a land of Orakio's people... But you are welcome here.
+080F2A23 There's been no fighting here for years... Who could be controlling the robots?
+080F29F5 Even King {Rhys} and King Lyle can no longer save their countries, I fear...
+080F29C1 I hear the people of Cille and Shusoran have fled somewhere.
+080F2995 Agoe, the land of the sword clan, is at peace for now.
+080F2967 Cille and Shusoran, which flourished long ago, were beautiful lands.
+080F2933 Lyle, the legendary one-eyed knight who fought on amidst the flames... I met him just once, when I was young...
+080F28FF This land of Shusoran will never fall while Lord Lyle, the dragon knight, lives!
+080F28A9 The world of eternal peace... Please find Azura, the world of legend.
+080F287D Who on earth is sending these robots against us!
+080F2850 Our homeland, where we were born and raised... What will become of Cille of the shining sea...
+080F281D Has King Lyle's kingdom of Shusoran, to the south, already fallen to the enemy?
+080F27CB If only my family, at least, could move to this Azura place...
+080F279B On Azura, the world of legend, we wouldn't have to live in fear!
+080F2769 Cille and Shusoran have both fallen. The people escaped to the desert world. I couldn't bring myself to abandon this town, where my family's graves are...
+080F2707 This is the royal city of Techna, the Castle of Power...
+080F26DB You can reach Azura from beneath this castle. But be careful! The Azura of legend is no world of eternal peace!
+080F267B The castle's been taken over by robots that appeared out of nowhere... The robots will spread out from here across every world...
+080F264F We are Orakio's people, but we sympathize with {Laya}'s people.
+080F2621 "Azura"? I see... So that's what you're after. Did you know? The rampaging robot army came from there!
+080F25EF Where is Azura, the world of legend? Look up at the sky... You see the moon shining blue...? Flung far away by {Laya} a thousand years ago, and returned twenty years ago: the blue moon... That is Azura.
+080F25BF Do you know why Techna is called the Castle of Power?
+080F258B Beneath this world lies the engine that drives this spaceship. We are the descendants of the engineers who ran that engine!
+080F2527 On the far side of this spaceship live the descendants of its pilots. They're so bossy, always barking orders at us!
+080F24CF Please rest well in Lashute, the holy city.
+080F2499 Sleep for eternity in Lashute, the city of evil!
+080F2465 The king of this city is Lord Rulakir... Orakio's elder twin brother...
+080F2435 It was we who stole {Maia}'s memories and sent her off to Landen! Your grandfather, seeking {Maia}, called the satellites back just as we planned! Thanks to that, Siren and Lune awoke, and we could start a great war!
+080F23AB Lord Rulakir survived a thousand years through a certain mysterious power...
+080F2379 Fearing the war would spread to every world, {Laya} sealed the passages. And your father opened them up again, one after another!
+080F22BD Lord Rulakir lost his family in the war a thousand years ago...
+080F228B You broke the seal on the name of our god, Dark Force! It's thanks to you that our god could now manifest once more.
+080F2263 Lord Rulakir dreams of a world of absolute peace...
+080F223B You did everything exactly as we planned! Now perish along with your own foolishness!
+080F220D RULAKIR "...The waves roll in... onto the shining shore... ...Yet those very waves... are dragged back to the dark sea floor... Like us, struggling desperately to guard our own happiness, only to be beaten down... That is what we are... O you who carry the blood of my lineage."
+080F21E7 At last, one of Lady {Laya}'s blood has come to Mystoke, the Castle of Silence...
+080F2189 Please, enter Mystoke Castle quickly, you who have come as the legend foretold...
+080F2161 You will be tested, to see whether you are worthy to inherit the name of {Laya}. And when you obtain the {Laya} Pendant, every temple of {Laya} will open to you.
+080F20D3 Mystoke is where one learns the truth of Lady {Laya} and Lord Orakio.
+080F20A1 Hold the {Laya} Pendant to your ear. Then carry the truth to Lune. From Aerone, south of Divisia, go to Lune's moon Dahlia.
+080F2041 Here in New Mota, the secret village, you shall learn of lost history.
+080F2011 Listen to the tales of the storytellers of history.
+080F1FDB What business do {Laya}'s people have in Endora, the artisans' village of Orakio's people?
+080F1FC3 To the east is a cape called Cape Dragon Spine. Across the sea from there lies Techna, the Castle of Power of the engineers.
+080F1F5F It seems a beautiful princess was carried off to the castle of Lensol, to the south... Ever since, my childhood friend Quist has been acting strangely...
+080F1F07 Someday, surely, Quist will notice how I feel about him!
+080F1ED5 I'm Quist. Please! Save Lady {Thea}! ...The truth is, one look at the captive princess and I was her captive instead... I wanted to save her, and I did manage to get the castle gate open, but beyond it was full of fearsome-looking robots, and I'd never stand a chance. I got scared and ran all the way here without even looking back. I'm hopeless... I could never be a hero...
+080F1E1D L-Lady {Thea}.. L-l-lovely weather, isn't it. I-I-I'm Q-Quist.
+080F1DF1 Welcome to Endora, the artisans' village of Orakio's people, you of {Layan} blood...
+080F1DC5 Welcome to Endora, the artisans' village of Orakio's people...
+080F1D9F I am Elina, wife of Quist, the leader of this village.
+080F1D45 I am Quist, the leader of this village. I believe I met that robot and that young android lady once before.
+080F1D19 Long ago, as I was walking on the beach, I saw a wounded, one-eyed dragon take off toward the sea from the cape they call Cape Dragon Spine... But its strength must have given out; it gave a sorrowful roar and fell into the sea. My wife Elina is the only one who believes that story, though.
+080F1CB3 Welcome to Lensol, the castle of lost technology, people of {Laya}.
+080F1C89 The people of this land fought {Laya}'s clan for generations. But not anymore. It seems the enemy we should be fighting is someone else!
+080F1C29 Once, the spaceship's technicians lived in this dome... But their knowledge was lost in the war between {Laya} and Orakio...
+080F1BA7 These days, it seems the only place that keeps science and technology alive is Techna, on the island offshore...
+080F1B55 LUNE "I am Lune, heir of the house of Eshyr. Lune Kay Eshyr... The man who fought Orakio a thousand years ago as Lady {Laya}'s right hand. Banished by Orakio along with this satellite, I traversed the ages in cryosleep... When I awoke, I burned for revenge, and I continued to torment Orakio's people. But I was wrong... What I have done cannot be undone..."
+080F1A65 {ALAIR} "I am {Alair}, Lune's sister. I transcended the thousand years with him. As soon as I awoke, I was captured by Orakio's people... And that only enraged my brother further... I beg you, please forgive my brother! It is true that we were the ones who destroyed the kingdom of Satera... But the rampaging monsters now were made by some other power!"
+080F1919 So Lady {Laya}'s little sister there was the 'Treasure of {Laya}' all along, then...
+080F18E3 Below here are the parts that enable robots to fly. We {Layans} cannot use them, but you could manage something, couldn't you? Use them to reach the floating city that is said to be in the world of snow. Then, with the help of those who dwell there, defeat the evil power.
+080F1851 Lord Lune, emperor of Dahlia, is utterly dispirited.
+080F181F LUNE "In an era of conflict once more... And I had thought peace had come at last! I raised my daughter {Kara} as a princess, not as a warrior... But my clan, the house of Eshyr, has been a line of warriors for generations! Take her with you into battle, along with my Lune Slicer... But {Kara} is a gentle, timid girl, ill-suited for combat! {Adan}! Please protect her!"
+080F178F {ALAIR} "Long ago, Lord {Nial} came to my rescue... Lord {Adan}, as his son, you will surely protect my niece, {Kara}. That is what I believe..."
+080F1731 Back when I was searching for the 'Treasure of {Laya}', I heard that in the world of snow there is a flying city where sages reside. Those sages might know something about the evil power. Below here are flight parts for a robot which might help you get there. But there are monsters and robots down there that even Lord Lune cannot handle.
+080F16D1 The cause of the earthquake? We were shot by another spaceship! Another spaceship, the same shape as this one, appeared. Then, all of a sudden, our spaceship attacked it, and before it exploded, the other ship fired a beam back at us in retaliation. We sustained damage from it, and we were thrown off-course. Who on earth were they, and who was it that attacked them...
+080F15BF {NIAL} "What on earth has happened down below! {Aron}, my son! Go with Mieu and {Wren} and find out! What was that second spaceship? Why did they fire on each other...?"
+080F152D LUNE "{Aron}, my nephew... An era of conflict has come again... And I believed the peace of this world would last forever... That is why I raised my daughter {Kara} as a princess... But the house of Eshyr is a warrior clan. Running away is not permitted... Take her with you, along with my Lune Slicer... Join your strength as cousins, and be sure to come back safely!"
+080F14A3 {ALAIR} "My son, {Aron}... My niece, {Kara}... My brother and {Nial} meant for the two of you to inherit this satellite... You must come back safely..."
+080F146F I'm told that parts of a flying machine are kept below here. They're broken, but they might just be of use to Lady {Kara} and Lord {Aron}?
+080F1415 If anything happened to Lady {Kara} or Lord {Aron}, I couldn't go on living...
+080F13B3 {RHYS} "It is my duty to defend this land of Landen... But to think there were {Layan} lands other than Cille and Shusoran..."
+080F1323 LENA "If it gets dangerous, don't push yourself. Come home."
+080F12F9 I am a messenger from Satera. The enemy called themselves Lune's army.
+080F12C7 They say the {Layans}' army of monsters attacked from the south of Satera.
+080F1295 And we'd finally built a bridge between Landen and Satera...
+080F1263 Poor Lady Lena.
+080F1233 {SARI} "I see... So Ayn, as king... ...is dead..... One after another, people fall because of this conflict... Somehow, the fighting must be stopped... Rumor has it that an ancient machine for obtaining the 'Treasure of {Laya}', which has the power to end strife, lies in another world to the southwest."
+080F1173 Lune's monsters, who destroyed the neighboring kingdom of Satera, have built a bridge over the western river and are attacking us!
+080F1141 The western half of this dome has been occupied by a {Layan} called Lune. If you are heading that way, please take care...
+080F10E5 Lune was after the 'Treasure of {Laya}', which lies in the desert world. But Lune's people couldn't use the diving machine, and gave up.
+080F1085 Queen {Sari} held back Lune's army of monsters admirably.
+080F1025 AYN "{Crys}, my son! Strike down Siren! And put this spaceship back on its proper course!"
+080F0FC9 {SARI} "{Crys}, my son! Go and fulfill your duties as a prince! But do not throw your life away. I do not recall raising you to be that kind of fool....."
+080F0F95 Legend has it that the pilots are in the world beyond neighboring Satera.
+080F0F65 And the monsters of some {Layan} called Lune are attacking from the west...
+080F0F39 {NIAL} "{Adan}, my son! {Gwyn}, my daughter! Find out what has happened, and what is about to happen! My friend Lune may know something."
+080F0EE9 {LAYA} "My {Adan}... My {Laya}... {Laya}'s dream of falling into a dark pit... That dream makes me so uneasy..."
+080F0EB5 They say Princess {Gwyn} has a strange power that even her mother lacks... Could her dream of falling into a dark pit be an ominous premonition?
+080F0E7F What on earth has happened to this spaceship...
+080F0E5B Perhaps Lord Lune might know something.
+080F0E2D This land has no king... Lord {Aron}! Won't you come back to us?
+080F0E03 Oh, Lord {Nial}! You have come too late! Monsters calling themselves Lune's army suddenly appeared from the southwest cave! In an instant, this land was... What can I possibly tell Lady Lena.....
+080F0D9F Rumor has it that Landen, the homeland of your father King {Rhys}, is under attack by monsters of unknown origin. The Orakians' robot armies, the {Layans}' monster armies... where on earth are they all coming from...
+080F0D43 Things have taken a terrible turn...
+080F0D0F Which Orakians could possibly be attacking your country...
+080F0CE5 Cille, and Shusoran too... ...in... flames.....!
+080F0CBF {Laya}'s people and Orakio's haven't fought for over ten years now.
+080F0C65 I hope the people of Cille and Shusoran have somehow managed to escape...
+080F0C33 How do you expect to search for Azura if it only exists in legend?
+080F0C07 I pray that you find Azura, the place of legend...
+080F0BD9 Welcome to the castle of Agoe!!
+080F0BBB Nothing but strange things have been happening lately...
+080F0B87 I hear there is an island in this dome called Sage Isle... I would love to receive the wisdom of the sages who live there.
+080F0B5F Apparently, some have said they saw robots crossing the sea...
+080F0B31 LYLE "Ayn! How you've grown! I hear you're searching for Azura. I'd like to help you, as I did when I traveled with {Rhys}... But as king of this land, it is my duty to protect my people..."
+080F0AD5 {THEA} "Do you remember me, Lord Ayn? I'm Lyle's daughter, {Thea} La Miller!"
+080F0AA7 Lord Lyle lost an eye in the battle just now...
+080F0A75 As long as Lord Lyle is here, Shusoran will never fall!
+080F0A43 Orakio's people deserve to perish!
+080F0A11 Lord Lyle is wounded all over from fighting the robot army... He's told no one, and no doubt he'll still go out to fight without a word...
+080F09DD {RHYS} "Find Azura!"
+080F09B5 {MAIA} "This country is probably already... Ayn! You must go!"
+080F0985 Because of Orakio's Law, they will not kill us directly. But they send robots and set fires, driving us to annihilation.
+080F0951 I have heard of Azura, which they called the world of eternal peace. When the world is filled with strife, only those chosen by the gods, they say, will be allowed to live there...
+080F08F9 Prince Ayn! You are our only hope! Please, come back to us...
+080F08C7 Outside the castle it's swarming with robot armies!
+080F0895 Welcome, you who carry the blood of both Orakio's people and {Laya}'s... You yet continue your journey of discovery, it seems, but take heed. Hordes of robots and monsters have been emerging from the eastern cave. Something lies in the world beyond that cave...
+080F083B Long ago, when I was young, a man who looked a lot like you crept into the castle and spirited a captive woman right out of the dungeon!
+080F07DF Long ago, when I was young, a dragon came rampaging into this castle! It carried off the woman in the dungeon, but I left a wound on its wing!
+080F075D Lord Rulakir is Orakio's elder brother... To bring absolute peace to this world, he survived for a thousand years through a mysterious power... So why do the ones who attack people come from Lord Rulakir's world...
+080F0737 In the south of this dome world there is a cave leading to another dome, and some say they have seen hordes of robots and monsters coming out of it.
+080F06B3 Long ago, this castle of Techna was taken over by a robot army... But the robots learned the truth about {Laya} and Orakio, and left... So the robots running wild now do not belong to Orakio's people! And most likely the monsters aren't {Laya}'s people's either...
+080F0681 This world was once called the Engine Room...
+080F064F Beneath this dome lies the engine that drives the whole spaceship. They say there was a small spaceship there for going to Azura... but who knows where it is now...?
+080F05C5 Taking a princess hostage is no way for a knight to behave...
+080F0591 So you let {Alair} go... Well, so be it. Taking hostages was never any way for a knight to behave...
+080F0567 Welcome, people of Orakio! This castle is safe. Make yourselves at home!
+080F053B L-Lune is coming! He's sure to come for revenge!
+080F0513 It was I who caught Lune's sister, who was wandering around aimlessly!
+080F04DF I don't know anything! I wasn't the one who captured {Alair}...
+080F04B3 {Alair} will spend the rest of her life in the dungeon below.
+080F048B What's the king so relaxed about? Lune might come for revenge any moment!
+080F045B If not for Orakio's law, "You must not kill," then someone like that {Alair} would...!
+080F042F Will Lune uphold {Laya}'s law, "You must not kill," I wonder...
+080F0409 Have you heard? They say the great Lord Rulakir has appeared in this world again. Lord Rulakir is Lord Orakio's elder twin brother. He is our new god!
+080F03A3 Oh, isn't that a {Wren}-type robot?! With Submarine Parts it dives underwater, with Sky Parts it flies through the air, and with Marine Parts it skims the sea: the all-purpose robot!
+080F0313 Lord Rulakir is somewhere aboard this spaceship, the Alisa III. As long as Lord Rulakir is with us, there's nothing to worry about!
+080F0281 LYLE "Ayn... They once called me the dragon knight, and now look at me... I beg you, Ayn! Save my daughter... she was carried off to the eastern world! Getting ahold of the key to the eastern world was all I could manage... The pearl in that chest, the one they call the Dragon's Tear, is the key. Please! Save {Thea}... save my daughter!"
+080F01C5 LYLE "Ayn! I can't thank you enough. Use the Twins' Ruby that {Thea} carries! Long ago, I used that ruby to slip into the world of Landen..."
+080F0163 LYLE "Go to the eastern world! To the place called Cape Dragon Spine... Go there! You'll understand why when you arrive! Hurry! There's no time!"
+080F0109 {RHYS} "Ayn! Grant Lyle's wish... grant the wish of my dearest friend!"
+080F00D5 {RHYS} "Well done, my son..."
+080F00AF {RHYS} "Find Azura!"
+080F0083 {MAIA} "Lyle is already... He acts as if he's well, but..."
+080F0051 We fled here from the ruined kingdoms of Cille and Shusoran...
+080F001F When I grow up, I'm going to be just like Lord Ayn!
+080F0009 King {Rhys}, King Lyle and Queen {Maia} are further inside...
+080EFFD5 Prince Ayn, for all this to happen while you were away...
+080EFFA5 Hurray for Prince Ayn! Hurray for Lady {Thea}! Glory to {Laya}'s people!
+080EFF73 Lord Lyle was gravely wounded. Alas, I'm afraid he doesn't have long...
+080EFF3F When the robot army attacked, Lord Lyle was wounded even more deeply, and Princess {Thea} was carried off by the robots. Citizens were also scattered far and wide...
+080EFF09 I pledge you the same loyalty I gave to Lord Lyle!
+080EFEDB We fled here from the ruins of Cille and Shusoran...
+080EFEA9 Please, tell Lord {Rhys}.... A great army of robots appeared out of nowhere, and Lord Lyle's Shusoran and Lady {Maia}'s Cille were both destroyed...
+080EFE73 When the castle of Cille fell, Lady {Maia} was lost in the flames... Lord Lyle's daughter, Princess {Thea}, was carried off by the robot army, and Lord Lyle went all alone to rescue her...
+080EFE13 Lord Lyle asked me to pass one message on to Lord {Rhys}. "I couldn't keep my promise. Forgive me..." That was all...
+080EFDE5 This is the hideout of the {Layans} who rose up against Lune.
+080EFDB9 Somebody somewhere went and called Dahlia back. And so Lune, who was slumbering on Dahlia, woke up. What a truly foolish thing to do!
+080EFD67 Even Orakio struggled against Lune... He's the strongest and worst devil of all!
+080EFD35 A great many of Lune's soldiers are searching for something in the desert world. We'd like to go to the desert world too, but we don't know how. The Twins' Ruby that {Ryan} has is said to be the key to the desert...
+080EFCA9 Orakio banished Lune and {Alair}, who lived on Dahlia, along with the moon itself, but Lune swore revenge and went into cryosleep, taking {Alair} with him!
+080EFC11 WELCOME TO THE WANDERING CASTLE OF CRANCLAIR, KIN OF ORAKIO AND {LAYA}.
+080EFBE3 PLEASE DO NOT TAKE MY MASTERS FROM ME...
+080EFBB5 ALREADY, MY MASTERS' LIVES TOO...
+080EFB89 To overcome the evil power that seeks to destroy this world, you will need the ultimate weapons.
+080EFB23 You have done well to obtain the lost name.
+080EFAF3 The ultimate weapons bear a special name! So terrible were those weapons that the name itself was sealed away.
+080EFA91 Now, through the prayer we offer with our very lives, the ultimate weapons are borm. The legendary weapons have transformed into weapons that bear the name of Nei!
+080EFA69 If we learn the special name, then by its power we shall make the legendary weapons the mightiest in all the world!
+080EFA11 It seems our task, too, is at an end.
+080EF9E3 The legendary weapons are the ones the heroes of old put their very souls into! Orakio's Sword, the Miun Claw, the Siren Shot, {Laya}'s Bow and the Lune Slicer: those are the five!
+080EF95B With the weapons named Nei, we ask you to destroy the evil one...
+080EF92B The special name, an ancient Algo word meaning "a weapon, yet not a weapon," is sealed on Sage Isle, in the world where the {Layan} kingdoms your grandfather once visited stood! To reach Sage Isle you will need the ancient machine on the floor below, but can you retrieve it? If you have the confidence, then go.
+080EF83F Equip the Nei-series weapons you carry!
+080EF813 The town of glorious Divisia is split in two, north and south of the castle.
+080EF7DD Glorious Divisia is finished...
+080EF7B9 This Lune is THAT Lune! {Laya}'s right hand, Lune Kay Eshyr! He leapt across a thousand years in frozen sleep, together with his sister {Alair}!
+080EF789 Lune's sister {Alair} is being held here in the castle of Divisia.
+080EF759 Please, put in a good word for us with Lady {Alair} and Lord Lune...
+080EF729 I hear that beyond the forest far to the west there's a rebel army fighting Lune.
+080EF6F5 The rebels wanted to go to the desert world... But they don't seem to know the only way is through the cave southeast of Landen Castle.
+080EF695 Welcome to the northern town of glorious Divisia!
+080EF673 On the other side of the castle lies the southern half of Divisia. Leave from there and cross the river, and you'll find the true pilots.
+080EF617 These days it's the villagers of Aerone, to the west, who set this ship's course. With the 'Treasure of {Laya}', you could cross over to that village.
+080EF5E9 In a cave far to the west there were once people who resisted Lune. They say they hid a machine for searching out the treasure of the desert world. A machine for diving underwater, I believe it was...
+080EF505 Welcome to Aerone, village of guidance, keeper of the lost technology.
+080EF4DF Lune's stronghold is on a satellite: Dahlia in the sky.
+080EF4AB You wish to go to Dahlia? Then use the rocket underground. At the end of this town's footpath is a secret passage leading below.
+080EF44B Long ago, the two satellites, Azura and Dahlia, were artificial satellites orbiting this world, which is called the Alisa III.
+080EF3F3 You are about to learn the true form of our world, the Alisa III!
+080EF3BF Welcome to Aerone, village of the pilots of the dome ship Alisa III. You want to go to Lune's satellite, Dahlia? The end of the path in the south of the village leads to the rocket launch pad.
+080EF35D We know that Azura was destroyed...
+080EF32F Siren has changed the Alisa III's course and pointed it at the sun... We tried to steer away from the sun, but some power is blocking us....
+080EF2CD That explosion just now knocked this dome ship off its course...
+080EF299 A dream of being sucked into a dark pit? I-it couldn't be... the one from the legend...
+080EF20F The beam that struck Azura came from a dome that is supposed to have no village or castle at all...
+080EF1A9 At this rate, the dome ship Alisa III will fly right into the sun!
+080EF175 Ahead on the spaceship's new course there's nothing at all, just empty space...
+080EF149 That earthquake just now knocked the spaceship off its course... Since you're an esper, judging from your dream, what lies ahead is a black hole...
+080EF0E7 The explosion of Azura was a terrible thing to see...
+080EF0BB Please, destroy the power that is blocking our change of course!
+080EF05D We tried to change course, but some force is interfering! We have no means of removing that power ourselves...
+080EEFFF We tried to change course, but some force is interfering! We have no means of removing that power ourselves...
+080EEFA1 You could have seen Azura explode from tens of thousands of kilometers away...
+080EEF75 The Alisa III is headed right into the middle of the sun. It must be scorching...
+080EEF45 Well, whichever way we go, it's pretty much the same! The ship's controls won't respond, for some reason...
+080EEF17 What happens if you get sucked into a black hole? Part of me kind of wants to find out...
+080EEEE5 People call this place Sage Isle...
+080EEEBF You wish to know the sealed ancient Algo word for "a weapon, yet not a weapon"?
+080EEE61 In the legendary weapons you carry, I sense a deep sorrow...
+080EEE31 It is said that in the purest of places, the most defiled things are born...
+080EEE01 Fool!
+080EEDA3 All the legendary weapons have been brought together, for the first time...
+080EED4F Orakio's twin brother... Tragically, he has been corrupted by evil...
+080EED1F Once there were those who bore the five weapons that are the keys to breaking this seal. But they split into two factions, and the weapons were scattered all over...
+080EECC9 Perhaps the time has come to break the seal...
+080EEC95 The weapons named Nei will shatter the false world...
+080EEC65 If you wish to break this seal and learn the lost word, then gather the legendary weapons that were scattered a thousand years ago!
+080EEC2F Listen well! I shall now break the seal! "A weapon, yet not a weapon of this world..." Brought into this world for a fleeting moment of brilliance... Its name is "Nei"... ...The beautiful ancient word lives again, and through its power, Mieu learned the technique Grantz!
+080EEBD3 And with this, the history of a thousand years ago repeats itself!
+080EEBAD You pulled out Orakio's Sword, embedded in the floor! .....? There are letters carved into the floor... "I shall lead the world to ruin! My name is Dark Force!"
+080EEB4B DARK FALZ "Well done, freeing my name from its seal! Thanks to you, I can now manifest myself in this world! In return, I shall destroy you, along with this world! Ha ha ha ha ha!!" You released the name "Dark Force" and revived an evil power. In your rage and despair, you mastered the ultimate technique of destruction: Megido!
+080EEA89 SIREN "A thousand years ago I fought at Lord Orakio's side, but {Laya} locked me away on that satellite. I swore revenge on {Laya}. When the satellite drew near, I had my chance at last, and I continued killing {Laya}'s people. I had broken Lord Orakio's law... But here on Sage Isle, I learned who Lord Orakio's true enemy was. In the afterlife, I wish to beg forgiveness of Lord Orakio and {Laya}..."
+080EE9C9 Siren broke down.
+080EE9B3 MIUN "Ah! You are Lord Orakio... How I longed to see you... ...? No! You are not Lord Orakio! You do not have the black sword! Ah! Where is my Lord Orakio?"
+080EE959 MIUN "Ah! The black sword! You are Lord Orakio... Before I broke down, I was able to see Lord Orakio once more..." Miun broke down...
+080EE8E7 RULAKIR "So you have come this far at last, you who bear my brother's blood... I am the man who sold his soul to Dark Force, the god of destruction... Do you understand why I did such a thing? A thousand years ago, I lost my wife and child to the war... And I thought, then: I have no need of the world! Let it find ruin!"
+080EE857 RULAKIR "Do you truly believe so strongly that happiness exists...? Then proceed further, and destroy the god of evil... Farewell... you who bear my brother's blood!" Rulakir departed for the world where his wife and child awaited him...
+080EE7F9 Dark Force appeared!
+080EE7DF DARK FALZ "I am Dark Force! That which is summoned to bring about ruin!
+080EE7AD The anger, the suffering, the sorrow of people... these are my joy!
+080EE77B As long as I exist, you humans shall never lay hands on happiness!
+080EE749 You, too, shall die in agony within my clutches!"
+080EE719 DARK FALZ "This time, I shall be content with having erased one satellite... But I am a demon lord who rises anew once every thousand years... When next I appear, what will your descendants do, I wonder..." Dark Force vanished!
+080EE63F DARK FALZ "I meant for your peaceful world to be incinerated by the sun, but no matter! I am a demon lord who gains new life once every thousand years... I shall sleep once more, and look forward to my next opportunity..." Dark Force vanished!
+080EE599 DARK FALZ "What a pity! A little more time, and I could have plunged you into the black hole! ...But no matter... I shall revive every thousand years! I'll save this last remaining ship as my next amusement." Dark Force vanished!
+080EE51B DARK FALZ "Heh heh heh! Satisfied, now that you've beaten me? You have, after all, defeated the power that set the last two spaceships against each other, destroyed one, and disrupted the other's course! But do you know where I have steered this ship? Into the cosmic unseen pit, a black hole! That is this ship's destination!" Dark Force vanished!
+080EE43F {KARA} "Lord father has lost all of his strength... But as his daughter, I, too, am of the Eshyr clan, warriors for generations! I shall atone for my father's mistakes with my own blood. Father! I shall borrow your Lune Slicer!"
+080EE3C9 One day, without warning, in the peaceful great hall of Landen Castle...
+080EE399 A massive earthquake struck!
+080EE36D KING {NIAL} "What on earth was that earthquake! What could have happened to this spaceship... {Adan}! Take Mieu and {Wren} and go investigate at once!"
+080EE30B {GWYN} "Brother {Adan}! That earthquake just now was no ordinary tremor! It may have something to do with my dreams of falling into a dark pit... Brother! Take me with you!" {Gwyn} joined the party!
+080EE2C7 {KARA} "Why did the two ships fire on each other... I grew up in times of peace, and was never taught how to fight... Nevertheless, I am the daughter of Lune Kay Eshyr. In place of my father, who must fulfill his duties as king, I will join you on your quest." Princess {Kara} joined the party!
+080EE251 That bombardment just now changed the ship's course... will we be all right?
+080EE1F7 Back when I was searching for the 'Treasure of {Laya}', I heard that in the world of snow there are people of great knowledge. Those people might just know something... There are robot parts below here, and with them, I think you could get there.
+080EE167 Lady {Laya}, who once traveled with Lord {Nial}, has gone back to sleep, but why not go to the desert world and ask for her help once more?
+080EE109 It was definitely our ship that fired first. Who would do such a thing, provoking a war, and for what?
+080EE0D9 Oh! I cannot believe what I saw! A ship exactly the same shape as this one appeared. Then we fired beam cannons at each other, and the other ship was reduced to cosmic dust... Our ship was hit by a beam too, and the shock threw us far off course. That is the truth behind the earthquake that struck this ship.
+080EDFF3 When the two ships fought, it was our side that attacked first. Who on earth could have started such a terrible war! The people of great knowledge said to live in the world of snow might just know something about it. With the Sky Parts below here, I think you could get there...
+080EDF5F {NAME:00} "Such kind people... lost to monsters like these...!" {NAME:00}'s rage unleashed Megido, the ultimate technique of destruction!
+080EDF01 {WREN} "The explosion from Megido is bringing down this floating city!" {KARA} "Hurry! We have to get out of here!" {LAYA} "It's no use! We'll never make it in time!"
+080EDE75 MIEU "Don't make the people I love suffer anymore!" Mieu's heartfelt wish unleashed Grantz, the technique of light! By the power of Grantz, Mieu and the others teleported out of the aerial city!
+080EDDE9 The floating city of the evil one sank to the bottom of the lake...
+080EDD83 Oh! Having an Escapipe ready ahead of time... you've got me there! Even I, Saiki Sa Landen, {Rhys}'s father, must salute your cleverness. But you see, this way the story can go no further. Sorry, but would you press that Reset button there and try again?
+080EDCFB MIEU "Look at the sky! {Sean}!" {LAYA} "A ship with the same shape as our own..." {WREN} "It is sending us a message."
+080EDC6D MIEU "Look at the sky! {Crys}! We will collide with the sun!" {KARA} "Hey, you pilots! Change course, quickly!"
+080EDBE1 {KARA} "They nearly roasted us alive..." {WREN} "A message from those pilots."
+080EDB8F MIEU "Look at the sky! {Adan}!" {LAYA} "The pit of darkness is receding..." {KARA} "The people of Aerone did it!" {WREN} "A message is coming in."
+080EDAED MIEU "Look at the sky! {Aron}! A black hole..."
+080ED9B3 {Wren} transformed into Marine {Wren}!
+080ED989 {Wren} transformed into Aqua {Wren}!
+080ED961 {Wren} transformed into Sky {Wren}!
+080ED93B {Wren} returned to normal form!
+080ED90B Their strength spent, they fell midway through their journey.
+080ED8E9 Listen well! We are the descendants of a planet called Palm... Palm, once said to shine the most beautifully in all the Algo star system... Its people asked no more than their loved ones gave, and gave more than their loved ones asked... That was the joy of the people of Palm... We are the descendants of those Palmans, and so are you...
+080ED85F Listen well! We are the descendants of a planet called Palm... On Palm, the mother planet, our ancestors lived in happiness. But because of the evil power that is said to appear once every thousand years, our Palm was destroyed...
+080ED771 Listen well! We are the descendants of a planet called Palm... Two thousand years ago, the heroes Ohario and Aina challenged the evil power that appeared on Palm. But..... they could not win........
+080ED6B1 Listen well! We are the descendants of a planet called Palm... Learning that Ohario and Aina had been defeated, the people decided to abandon Palm. In secret they built a fleet of 400 spaceships. And just before the evil power destroyed Palm,
+080ED67D they escaped...
+080ED61D Listen well! We are the descendants of a planet called Palm... The 400 spaceships tried to flee from the Malevolent Force. But a part of the Malevolent Force had already infiltrated our ships. And so they were destroyed, one ship after another, until by the Era of Orakio and {Laya}, only two were left: this Alisa III, and the Neo Palm...
+080ED4D5 Whoa! A beam of light, coming this way! It's a beam attack from a spaceship! A direct hit on Azura's energy reactor! Azura is going to explode! Evacuate, quickly!

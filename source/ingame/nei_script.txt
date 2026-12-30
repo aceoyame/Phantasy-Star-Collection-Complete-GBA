@@ -1,0 +1,196 @@
+# Own text for the Nei route of PSII.  A blank line starts a new page (4 lines of 25 letters, wrapped by gen_text.py).
+# {H} = the hero, {2}-{7} = names of Rudo, Amy, Hugh, Anna, Kain, Shir (they can be renamed), {C} {D} = who stands behind him.
+[PASEO]
+Nei: This city never stops talking. When you found me, every voice was a shout.
+
+{H}: And now?
+
+Nei: Now I listen for yours. Then the others are only people.
+[MOTA]
+Nei: The grass is green because a machine says so. Somebody pressed a button for me, too.
+
+{H}: That made you. It does not own you.
+
+Nei: Say that again some day. I want to remember it right.
+[ARIMA]
+Nei: They blame monsters for what was done here. It was men.
+
+Nei: Nobody looks at a man's ears before he blames him.
+
+{H}: Let them look. I stand next to you.
+[SHURE]
+Nei: There is a smell in this tower. I know it from before I had words.
+
+{H}: We can turn back.
+
+Nei: No. It frightened me once. I want to see how small it is.
+[OPUTA]
+Nei: A boy asked if my ears can hear the sea. I said yes.
+
+{H}: Can they?
+
+Nei: No. But he was so happy. One day I want to make it true.
+[NIDO TOWER]
+Nei: A father robbed a whole town to get his girl back. Who would do that for me?
+
+{H}: No robbing. But I would come.
+
+Nei: Good. Then I only have to wait.
+[ZEMA]
+Nei: They made things by hand here once. So I made you a cup. It leaks.
+
+{H}: It is the best cup in the house.
+
+Nei: You put flowers in it. That is cheating.
+[KUERI]
+Nei: The lake is gone. Can something that is gone come back?
+
+{H}: Sometimes. If somebody keeps its place free.
+[PIATA]
+Nei: I looked for myself in their books. I found a number and the word FAILURE.
+
+{H}: Then the book is not finished.
+
+Nei: Give me a pen.
+[BIO LAB]
+Nei: These tanks. I remember light through glass, and somebody crying behind it.
+
+{H}: Who was it?
+
+Nei: I think it was me. There were two of us.
+[RORON]
+Nei: What nobody wants is thrown down here. I dream of this place.
+
+Nei: You come with a lamp and call my name.
+
+{H}: And you?
+
+Nei: I answer. Every time.
+[UZO ISLAND]
+Nei: A leaf of this tree lets you breathe under the sea. Nobody planted it.
+
+{H}: It wanted to live.
+
+Nei: Yes. I know how that feels.
+[CLIMATROL]
+Nei: She is up there. When she is hurt, I am hurt. If she stops, I may stop too.
+
+{H}: Then you will not face her alone.
+
+Nei: Promise me one thing. If I fall, do not be silent. Call me.
+
+Nei: I always answer.
+[RUDO]
+{2}: Monsters took my wife and my girl. I swore to shoot every one.
+
+Nei: I am half of one.
+
+{2}: I know. My girl had your laugh. It took me a while to say so.
+[AMY]
+{3}: Your pulse is fast, and your cuts close overnight. No book explains you.
+
+Nei: Is that bad?
+
+{3}: It means I write my own. If you ever get lost, I want to know the way back.
+[HUGH]
+{4}: Ten books I wrote about animals. None says how one of them felt. How do you feel?
+
+Nei: Hungry. And happy.
+
+{4}: Page one, then.
+[ANNA]
+{5}: Stay behind me in a fight.
+
+Nei: I am faster than you.
+
+{5}: Then stay beside me. I should have said that first.
+[KAIN]
+{6}: Folks say I only break things.
+
+Nei: They say I only fight.
+
+{6}: Tell ya what. When this is over, we two build somethin'. A boat, maybe.
+[SHIR]
+{7}: I took a ribbon in Paseo. The lady had forty of them.
+
+Nei: Take it back!
+
+{7}: I did. Then I bought it. Hold still, it goes with your hair.
+[TOGETHER1]
+Nei: I can't. Not against her. Not alone.
+[TOGETHER2]
+{C}: Who said alone?
+[TOGETHER3]
+{D}: We heard you, Nei. All the way from Paseo.
+[TOGETHER4]
+{H}: You are one, Neifirst. She is all of us.
+
+Nei: Then we end it together. And if I fall...
+
+{H}: I will call you.
+[LAB1]
+Grandma: There you are! The tank has been glowing since this morning. Quick!
+[LAB2]
+Nei floats in the green light. She does not move.
+
+{H} sits down by the glass. He talks to her, as he promised.
+
+He tells her of the city, the sea and a cup that leaks. He talks all night.
+[LAB3]
+Nei...
+
+It is time to get up.
+[LAB4]
+...You called.
+
+I heard all of you. It was a long way, so I ran.
+[LAB5]
+{H}: Welcome home, Nei.
+
+Nei: Is there still room in that book? The next page is mine.
+[LAB6]
+Nei is with you again!
+[LAB7]
+Grandma: Her old claws and clothes will not do any more.
+
+Grandma: Towns far from here may sell better ones.
+
+Grandma: If you missed it, {2} has a friend in Oputa.
+[GIFT]
+{2}: This man and I hunted together, long ago.
+
+Hunter: So that is her. Give her the necklace, {2}. Your girl would like it.
+
+Nei now wears a silver bullet on a chain.
+[GIFT2]
+Nei: I will take good care of it.
+
+{2}: A cat on Dezoris once collected shiny things. If you meet one, take me along.
+
+{2}: Wear the Magic Cap down there.
+[TRADE]
+Cat: Shiny! You have a shiny on you. Swap? I have a claw. Very old. Very bad beast.
+
+Nei: It was a present...
+
+Cat: Claw keeps you safer than shiny. Cat knows.
+
+{2}: Keep the memory, not the metal. Take the claw, Nei.
+
+Nei got the ANIMALCLAW.
+[TRADE_RUDO]
+Cat: Who gave you that shiny thing? Bring him here. Cat has questions.
+
+[TRADE_CAP]
+Nei: Try the Magic Cap. The cat might understand us then.
+[TRADE_HINT]
+Cat: I have something sharp. Bring me a shiny keepsake.
+
+[FULL]
+Cat: Your hands are full! Make room, then swap.
+[SMALL1]
+Nei: I am fine. You can stop looking at me like that.
+[SMALL2]
+Nei: Everything smells new. Even {H}'s boots.
+[SMALL3]
+Nei: When this is over, we go to the sea. I owe a boy the truth.

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>PSC • BPS patcher</title>
+<style>
+body{font:17px/1.5 system-ui;background:#111a30;color:#edf2ff;margin:6vh auto;padding:0 1.25rem;max-width:36rem}
+h1{line-height:1.2}p,small{color:#c6d4eb}label,input{display:block}label{font-weight:600;margin-top:1.5em}
+input{font:inherit;width:100%;margin:.4em 0}button,::file-selector-button,a{background:#31496d;color:white;font:inherit;border:0;padding:.6em 1em;border-radius:6px}
+button,a{display:inline-block;background:#80e7d5;color:#0b2435;margin:1.4em 0;font-weight:bold;cursor:pointer}
+output{display:block;overflow-wrap:anywhere}[hidden]{display:none}hr{margin:1.6em 0;border:1px solid #31496d}
+</style>
+<main>
+<small>PHANTASY STAR COLLECTION COMPLETE</small>
+<h1>BPS patcher</h1>
+<p>If you already have the finished ROM, you can skip this. Everything runs here on your device. Your original file stays untouched.</p>
+<form>
+<label>1. Choose your base ROM<input id="rom" required type="file" accept=".gba"></label>
+<small>Use FM R2 Stage26 for merged or scaled. Use FM R2 Mainline for resized or proportional. For rollback, choose the finished ROM instead.</small>
+<label>2. Choose one BPS patch<input id="patch" required type="file" accept=".bps"></label>
+<button>Check and apply</button>
+</form>
+<output aria-live="polite"></output>
+<a hidden>Save patched ROM</a>
+<hr><small>The SuperFW .patch goes next to the .gba on the card. Rename them together. Keep a backup of your save.</small>
+</main>
+<script>
+"use strict";
+const crcTable = Uint32Array.from({length:256}, (_,v)=>{
+  for(let i=0;i<8;i++) v=(v>>>1)^((v&1)?0xedb88320:0);
+  return v;
+});
+function crc(bytes){
+  let x=-1;
+  for(const b of bytes) x=crcTable[(x^b)&255]^(x>>>8);
+  return (~x)>>>0;
+}
+const hex=n=>n.toString(16).padStart(8,"0").toUpperCase();
+function apply(base,p){
+  const check=(ok,msg="Invalid or truncated BPS patch.")=>{if(!ok) throw Error(msg)};
+  const end=p.length-12;
+  let i=4, pos=0;
+  check(end>=7 && String.fromCharCode(...p.slice(0,4))==="BPS1");
+  const footer=new DataView(p.buffer,p.byteOffset+end,12);
+  check(crc(p.subarray(0,end+8))===footer.getUint32(8,true),"Patch checksum failed.");
+  const expected=footer.getUint32(0,true);
+  check(crc(base)===expected,"Wrong base ROM. Expected CRC32 "+hex(expected)+".");
+  function read(){
+    let v=0, scale=1;
+    for(;;){
+      check(i<end && scale<=2**42);
+      const b=p[i++];
+      v+=(b&127)*scale;
+      if(b&128) return v;
+      scale*=128;
+      v+=scale;
+    }
+  }
+  check(read()===base.length);
+  const size=read(), metadata=read();
+  check(size<=33554432);
+  i+=metadata;
+  const out=new Uint8Array(size), offset=[0,0,0,0];
+  while(i<end){
+    const cmd=read(), k=cmd%4, n=Math.floor(cmd/4)+1;
+    check(pos+n<=size);
+    if(k===0){
+      check(pos+n<=base.length);
+      out.set(base.subarray(pos,pos+n),pos);
+    }else if(k===1){
+      check(i+n<=end);
+      out.set(p.subarray(i,i+n),pos);
+      i+=n;
+    }else{
+      const d=read(), start=offset[k]+Math.floor(d/2)*(d%2?-1:1);
+      check(start>=0 && (k===2?start+n<=base.length:start<pos));
+      const data=k===2?base:out;
+      for(let j=0;j<n;j++) out[pos+j]=data[start+j];
+      offset[k]=start+n;
+    }
+    pos+=n;
+  }
+  check(i===end && pos===size && crc(out)===footer.getUint32(4,true),"Output checksum or size failed.");
+  return out;
+}
+</script>
+<script>
+const q=s=>document.querySelector(s), link=q("a"), statusLine=q("output");
+function clearOutput(){
+  if(link.href) URL.revokeObjectURL(link.href);
+  link.removeAttribute("href");
+  link.hidden=true;
+  statusLine.textContent="";
+}
+q("form").onchange=clearOutput;
+q("form").onsubmit=async event=>{
+  event.preventDefault();
+  clearOutput();
+  const base=q("#rom").files[0], patch=q("#patch").files[0];
+  try{
+    if(base.size>33554432 || patch.size>67108864) throw Error("File too large for PSC.");
+    statusLine.textContent="Checking files…";
+    const out=apply(new Uint8Array(await base.arrayBuffer()),new Uint8Array(await patch.arrayBuffer()));
+    if(base!==q("#rom").files[0] || patch!==q("#patch").files[0]) return;
+    link.href=URL.createObjectURL(new Blob([out]));
+    link.download=patch.name.replace(/\.bps$/i,"")+".gba";
+    statusLine.textContent="Verified. CRC32 "+hex(crc(out))+"  /  "+out.length+" bytes";
+    link.hidden=false;
+  }catch(e){statusLine.textContent=e.message}
+};
+</script>
+</html>

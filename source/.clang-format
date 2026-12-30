@@ -1,0 +1,20 @@
+# The layout of all C code in this project:  clang-format -i file.c
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 120
+BreakBeforeBraces: Linux
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: true
+SpaceAfterCStyleCast: false
+AlignConsecutiveMacros: Consecutive
+AlignTrailingComments: true
+SpacesBeforeTrailingComments: 4
+IndentCaseLabels: false
+SortIncludes: Never
+ReflowComments: Never
+MaxEmptyLinesToKeep: 1
+SeparateDefinitionBlocks: Always
+Cpp11BracedListStyle: false
+KeepEmptyLinesAtTheStartOfBlocks: false
