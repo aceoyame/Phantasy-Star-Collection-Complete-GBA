@@ -44,7 +44,9 @@ These commands use Debian 13 packages and Arm GCC 14.2. On Windows I'd do this i
 
 The packages are [build-essential](https://packages.debian.org/trixie/build-essential), [Git](https://git-scm.com/), [Python 3](https://www.python.org/), [Pillow](https://python-pillow.org/), [NumPy](https://numpy.org/), [Arm GCC](https://packages.debian.org/trixie/gcc-arm-none-eabi), [Arm binutils](https://packages.debian.org/trixie/binutils-arm-none-eabi), [Newlib headers](https://packages.debian.org/trixie/libnewlib-dev) and [z80asm](https://packages.debian.org/trixie/z80asm).
 
-### Which ROMs do I need?
+### Which ROMs do I need? 
+
+LINK: https://drive.google.com/file/d/1OZk4_HP6gUC38d4NKKcJVD8yjRgKouna/view?usp=sharing This is the archive I have of the roms needed. This will be made available in other spots for a while and then removed to give it time to propogate.
 
 If you're just building the merged GBA version, all you need is the scaled R2 file. The resized R2 file is for the resized and proportional layouts. The build accepts the old filenames in the ZIP or the renamed files, PSC_0608_FM_R2_RESIZED.gba and PSC_0608_FM_R2_SCALED.gba. These are earlier builds of this project. The retail GBA cartridge won't work here. The desktop, RetroArch and 3DS builds also use the three Genesis ROMs below.
 
