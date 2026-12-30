@@ -112,3 +112,4 @@ tests/nds/libds.so
 /dependencies/
 !tests/deep/vbam_deep.patch
 !flashcart/*.patch
+!flashcart/PSC_R26_SuperFW_Patches.zip
