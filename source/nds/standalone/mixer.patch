@@ -1,0 +1,88 @@
+--- TranslatorAsm.s
++++ TranslatorAsm.s
+@@ -66,0 +67,5 @@
++    .if \rm == 0
++    .word tr_sampleLoad
++    .elseif (\rm == 1) || (\rm == 2)
++    .word tr_menuSample
++    .else
+@@ -67,0 +73 @@
++    .endif
+@@ -77,0 +84,77 @@
++@ Permanent slots 3c00 + 16*n and 3e00 + 16*n implement
++@ LDRB lr, [r4 or r7, r12, LSR #n]. Keep the user registers banked.
++.section ".text.tr_sampleLoad", "ax"
++.arm
++.balign 4
++tr_sampleLoad:
++    bic r8, lr, #0x3f00
++    ldr r9, =0xe7f3c0f0
++    cmp r8, r9
++    bne slowSample
++    sub sp, sp, #4
++    stmia sp, {r12}^
++    nop
++    ldr r8, [sp], #4
++    mov r9, lr, lsr #8
++    ands r9, r9, #31
++    moveq r9, #32
++    tst lr, #0x2000
++    moveq r10, r4
++    movne r10, r7
++    add r8, r10, r8, lsr r9
++    sub r9, r8, #0x08000000
++    cmp r9, #0x06000000
++    bhs slowSample
++    mov r9, r8, lsl #7
++    mov r9, r9, lsr #19
++    ldr r10, =sdc_romBlockToCacheBlock
++    ldr r10, [r10, r9, lsl #2]
++    cmp r10, #0
++    beq slowSample
++    mov r8, r8, lsl #20
++    ldrb r8, [r10, r8, lsr #20]
++    ldr r9, [r12, #(vm_undefinedSpsr - vm_armUndefinedDispatchTable)]
++    str r8, [sp, #-4]!
++    ldmia sp, {lr}^
++    nop
++    add sp, sp, #4
++    msr spsr_cxsf, r9
++    movs pc, r11
++@ The menu mixer advances r3 by one or by the user-mode r9.
++@ Commit writeback only after the sample is available.
++tr_menuSample:
++    ldr r8, =0xe7f3fdf1
++    cmp lr, r8
++    addeq r8, r3, #1
++    beq menuRead
++    ldr r8, =0x17f3fdf2
++    cmp lr, r8
++    bne slowSample
++    sub sp, sp, #4
++    stmia sp, {r9}^
++    nop
++    ldr r8, [sp], #4
++    add r8, r3, r8
++menuRead:
++    sub r9, r8, #0x08000000
++    cmp r9, #0x06000000
++    bhs slowSample
++    mov r9, r8, lsl #7
++    mov r9, r9, lsr #19
++    ldr r10, =sdc_romBlockToCacheBlock
++    ldr r10, [r10, r9, lsl #2]
++    cmp r10, #0
++    beq slowSample
++    mov r9, r8, lsl #20
++    ldrb r10, [r10, r9, lsr #20]
++    mov r10, r10, lsl #24
++    tst lr, #1
++    movne r1, r10, asr #24
++    moveq r0, r10, asr #24
++    mov r3, r8
++    ldr r9, [r12, #(vm_undefinedSpsr - vm_armUndefinedDispatchTable)]
++    msr spsr_cxsf, r9
++    movs pc, r11
++slowSample:
++    ldr pc, =tr_armTrap0
++.pool

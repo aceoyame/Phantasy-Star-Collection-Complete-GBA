@@ -192,17 +192,110 @@
      }
  }
 +
+--- a/code/core/arm7/source/FramerateAdjustment.c
++++ b/code/core/arm7/source/FramerateAdjustment.c
+@@ -12,0 +13,7 @@
++static bool sAdjustedThisFrame;
++
++void fps_beginVBlank(void)
++{
++    sAdjustedThisFrame = false;
++}
++
+@@ -14,0 +22,5 @@
++    // Repeating the match line can raise a second VCOUNT interrupt.
++    if (sAdjustedThisFrame)
++        return;
++    sAdjustedThisFrame = true;
++
+@@ -53 +65 @@
+-    while (gfx_getVCount() <= FPS_ADJUST_LINE);
++    // Let the first match arrive asynchronously so boot can notify ARM9 immediately.
+--- a/code/core/arm7/source/FramerateAdjustment.h
++++ b/code/core/arm7/source/FramerateAdjustment.h
+@@ -12 +11,0 @@
+-/// @warning This method will busy-wait until the right moment to start the adjustment.
+@@ -13,0 +13,2 @@
++
++void fps_beginVBlank(void);
 --- a/code/core/arm7/source/main.cpp
 +++ b/code/core/arm7/source/main.cpp
-@@ -129,7 +129,7 @@
-     }
- 
-     fps_initializeFramerateAdjustment();
--    fps_startFramerateAdjustment();
-+    // Standalone boot does not adjust VCOUNT during initialization.
- 
-     notifyArm7Ready();
- }
+@@ -35,0 +36 @@
++    fps_beginVBlank();
+--- a/code/core/arm7/source/Sound/GbaTimer.c
++++ b/code/core/arm7/source/Sound/GbaTimer.c
+@@ -24 +24 @@
+-u32 gbat_updateTimer(gbat_t* timer)
++u32 gbat_updateTimer(gbat_t* timer, bool cascade, u32 previousOverflows)
+@@ -41,6 +41,4 @@
+-        if (control & GBAT_CONTROL_SLAVE)
+-        {
+-            return 0; // todo: implement chaining
+-        }
+-
+-        u32 ticks = sPrescaleShiftedTicksPerUpdate[control & GBAT_CONTROL_PRESCALE_MASK];
++        // Timer 0 ignores count-up mode. Timer 1 counts individual timer 0 wraps.
++        u32 ticks = cascade && (control & GBAT_CONTROL_SLAVE)
++            ? previousOverflows << TICK_SHIFT
++            : sPrescaleShiftedTicksPerUpdate[control & GBAT_CONTROL_PRESCALE_MASK];
+--- a/code/core/arm7/source/Sound/GbaTimer.h
++++ b/code/core/arm7/source/Sound/GbaTimer.h
+@@ -31 +31 @@
+-u32 gbat_updateTimer(gbat_t* timer);
++u32 gbat_updateTimer(gbat_t* timer, bool cascade, u32 previousOverflows);
+--- a/code/core/arm7/source/Sound/GbaSound7.c
++++ b/code/core/arm7/source/Sound/GbaSound7.c
+@@ -15 +15 @@
+-static s8 updateDirectChannel(gbas_direct_channel_t* channel, gbas_direct_channel7_t* channel7, u32 timerOverflows)
++static int updateDirectChannel(gbas_direct_channel_t* channel, gbas_direct_channel7_t* channel7, u32 timerOverflows, const gbat_t* timer)
+@@ -21 +21 @@
+-        return (s8)samples;
++        return (s8)samples * 512;
+@@ -23,0 +24,8 @@
++    // Integrate held FIFO values over the 512 guest clocks of one DS sample.
++    // The timer counter uses half-clock units. Each change contributes for
++    // the clocks remaining after its overflow, including multiple wraps.
++    int mixed = (s8)samples * 512;
++    int period = 65536 - timer->reload;
++    int remaining = (int)(timer->counter >> 1) - timer->reload
++        + (timerOverflows - 1) * period;
++    bool directClock = !(timer->control & (GBAT_CONTROL_PRESCALE_MASK | GBAT_CONTROL_SLAVE));
+@@ -25,0 +34 @@
++        int previous = (s8)samples;
+@@ -43,0 +53,2 @@
++        mixed += ((s8)samples - previous) * remaining;
++        remaining -= period;
+@@ -47 +58 @@
+-    return (s8)samples;
++    return directClock ? mixed : (s8)samples * 512;
+@@ -52,4 +63,4 @@
+-    int outSample = inSample << 23;
+-    if (inSample != (outSample >> 23))
+-        outSample = 0x7FFFFFFF ^ (inSample >> 31);
+-    return outSample >> 16;
++    int output = inSample >> 2;
++    if (output > 32767) return 32767;
++    if (output < -32768) return -32768;
++    return (s16)output;
+@@ -102,2 +113,2 @@
+-        u32 timer0Overflows = gbat_updateTimer(&sTimers[0]);
+-        u32 timer1Overflows = gbat_updateTimer(&sTimers[1]);
++        u32 timer0Overflows = gbat_updateTimer(&sTimers[0], false, 0);
++        u32 timer1Overflows = gbat_updateTimer(&sTimers[1], true, timer0Overflows);
+@@ -111 +122,2 @@
+-                (soundCntH & GBA_SOUNDCNT_H_DIRECT_A_TIMER_1) ? timer1Overflows : timer0Overflows);
++                (soundCntH & GBA_SOUNDCNT_H_DIRECT_A_TIMER_1) ? timer1Overflows : timer0Overflows,
++                &sTimers[(soundCntH & GBA_SOUNDCNT_H_DIRECT_A_TIMER_1) != 0]);
+@@ -114 +126,2 @@
+-                (soundCntH & GBA_SOUNDCNT_H_DIRECT_B_TIMER_1) ? timer1Overflows : timer0Overflows);
++                (soundCntH & GBA_SOUNDCNT_H_DIRECT_B_TIMER_1) ? timer1Overflows : timer0Overflows,
++                &sTimers[(soundCntH & GBA_SOUNDCNT_H_DIRECT_B_TIMER_1) != 0]);
+@@ -117 +130 @@
+-                sampA <<= 1;
++                sampA *= 2;
+@@ -127 +140 @@
+-                sampB <<= 1;
++                sampB *= 2;
 --- a/code/core/arm9/source/Emulator/VBlankIrq.s
 +++ b/code/core/arm9/source/Emulator/VBlankIrq.s
 @@ -10,22 +10,23 @@

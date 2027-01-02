@@ -28,7 +28,7 @@ standalone=${PSC_NDS_STANDALONE:-0}
 case "$standalone" in
     0) ;;
     1) inputs="$inputs
-$(cd "$here" && sha256sum standalone/runtime.patch standalone/Bios.c standalone/Translator.c)" ;;
+$(cd "$here" && sha256sum standalone/runtime.patch standalone/mixer.patch standalone/Bios.c standalone/Translator.c)" ;;
     *) echo "PSC_NDS_STANDALONE must be 0 or 1" >&2; exit 1 ;;
 esac
 if [ ! -d "$work/GBARunner3" ]; then
@@ -53,6 +53,7 @@ mkdir -p "$code/core/arm9/source/Collection" "$code/core/arm7/source/Collection"
 cp "$here"/collection/arm9/* "$code/core/arm9/source/Collection/"
 if [ "$standalone" = 1 ]; then
     cp "$here"/standalone/{Bios,Translator}.c "$code/core/arm9/source/Collection/"
+    patch --batch --forward --fuzz=0 "$code/core/arm9/source/Collection/TranslatorAsm.s" < "$here/standalone/mixer.patch"
 fi
 cp "$here"/collection/arm7/* "$code/core/arm7/source/Collection/"
 cp "$here"/collection/common/* "$code/core/common/"

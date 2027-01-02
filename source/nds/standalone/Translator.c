@@ -123,6 +123,9 @@ static void forget_everything(void)
     traps[0x3fed].what=K_BANKED_LOAD|(0x0796e104u<<4);
     /* Battle tile conversion reads its masks into guest LR. */
     traps[0x3fee].what=K_BANKED_LOAD|(0x051ce0f0u<<4);
+    /* Menu PCM interpolation uses pre-indexed signed sample loads. */
+    traps[0x3fd1].what = K_NARROW | (0x01f310d1u << 4);
+    traps[0x3fd2].what = K_NARROW | (0x01b300d9u << 4);
     /* Diagnostic: copied IWRAM LDRB r1,[r2],#1 in PS1 map-buffer producer. */
     traps[0x3fef].what=K_OVERLAP_LOAD|(0x04d21001u<<4);
     free_trap = 0;
@@ -911,6 +914,8 @@ u32 tr_trap(u32 instruction, u32 site, u32 *registers, u32 cpsr)
             if(kind==96)v=(s16)v;
             else if(a&1)v=v>>8|v<<24;
         }
+        if (number == 0x3fd1 || number == 0x3fd2)
+            registers[3] = a;
         registers[op>>12&15]=v;
         return site+4;
     }
