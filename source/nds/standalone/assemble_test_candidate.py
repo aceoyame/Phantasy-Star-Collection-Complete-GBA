@@ -11,8 +11,14 @@ import struct
 
 BOOT_AREA = 0x40000
 PARENT_SHA = "5b681584a33f9bfbf4cc1b2e1ce5e1fb39079925042501a503a711ca5e8d8904"
-BOOT_SHA = "b1f92289929d3cfffb1b521eb5ec86c2b492ea32b7bd7928361d7ba6c1ed8d1a"
-RESULT_SHA = "f0127536d0b4138cb515cd3592bfa3d7ce59b5051e6fbc7816bb35ea62886b4c"
+# Original extensively tested build, followed by the fresh source rebuild
+# (same PS1 rendering and save/cold-reload; additional regressions separate).
+BOOT_RESULTS = {
+    "b1f92289929d3cfffb1b521eb5ec86c2b492ea32b7bd7928361d7ba6c1ed8d1a":
+        "f0127536d0b4138cb515cd3592bfa3d7ce59b5051e6fbc7816bb35ea62886b4c",
+    "412c01165ad70f873b2964d5bb0531aab335b2e30bb18c95eb2030b2316e37c3":
+        "e6afbc7eb80331c950285d72e3160e146a4a7476b667c0f79c07e841cb430733",
+}
 
 
 def sha(data):
@@ -31,7 +37,8 @@ def crc16(data):
 def assemble(parent, bootstrap):
     if len(parent) != 0x4000000 or sha(parent) != PARENT_SHA:
         raise ValueError("Expected the verified standalone parent, not a generic GBA ROM.")
-    if len(bootstrap) > BOOT_AREA or sha(bootstrap) != BOOT_SHA:
+    expected = BOOT_RESULTS.get(sha(bootstrap))
+    if len(bootstrap) > BOOT_AREA or expected is None:
         raise ValueError("Unexpected standalone bootstrap; do not combine unverified builds.")
     image = bytearray(parent)
     image[:BOOT_AREA] = bootstrap.ljust(BOOT_AREA, b'\xff')
@@ -47,7 +54,7 @@ def assemble(parent, bootstrap):
     struct.pack_into('<I', image, at, 0xe7f3feff)
     if image[BOOT_AREA:at] != parent[BOOT_AREA:at] or image[at+4:] != parent[at+4:]:
         raise ValueError('Unexpected change outside the guest patch.')
-    if sha(image) != RESULT_SHA:
+    if sha(image) != expected:
         raise ValueError('Output checksum mismatch.')
     return image
 

@@ -247,7 +247,8 @@ class Compiler:
 
     def __init__(self, out, windows, generations=False, script_headers=None, script_key=None, toolkit=None):
         self.windows, self.out, self.toolkit = windows, out, toolkit
-        self.command = shlex.split(os.environ.get("CC", toolkit.compiler if toolkit else "x86_64-w64-mingw32-gcc" if windows else "gcc"))
+        override = os.environ.get("CC")
+        self.command = shlex.split(override) if override else [toolkit.compiler if toolkit else "x86_64-w64-mingw32-gcc" if windows else "gcc"]
         self.objects = os.path.join(out, ("objects_3ds" if toolkit else "objects_windows" if windows else "objects") + ("_pack_" + script_key if script_key else "_adapted" if generations else "_original"))
         self.options = ["-DPORTABLE", *(f"-I{os.path.join(HERE, folder)}" for folder in INCLUDES), f"-I{out}"]
         if generations:
@@ -271,7 +272,7 @@ class Compiler:
     def compile(self, source, *options):
         """source: a path from this folder, or an absolute one."""
         path = os.path.join(HERE, source)
-        target = os.path.join(self.objects, os.path.relpath(path, HERE).replace("../", "").replace("/", "_")[-80:] + ".o")
+        target = os.path.join(self.objects, os.path.relpath(path, HERE).replace("..\\", "").replace("../", "").replace("\\", "_").replace("/", "_")[-80:] + ".o")
         if not self.is_up_to_date(target):
             run(*self.command, *self.options, *options, "-MMD", "-MF", target + ".d", "-c", "-o", target, path)
         return target
