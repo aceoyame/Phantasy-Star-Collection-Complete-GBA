@@ -59,6 +59,7 @@ void aptHook(aptHookCookie *cookie, aptHookFn callback, void *data);
 void aptUnhook(aptHookCookie *cookie);
 Result APT_SetAppCpuTimeLimit(u32 percent);
 void osSetSpeedupEnable(bool on);
+Result romfsInit(void);
 
 /* threads */
 typedef enum { RESET_ONESHOT, RESET_STICKY } ResetType;

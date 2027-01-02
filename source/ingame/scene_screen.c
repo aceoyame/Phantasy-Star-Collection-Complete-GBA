@@ -17,10 +17,15 @@
 #define PAGE_MAP     ((volatile u16 *)0x0600E000)                     /* map of the picture in sc_page() */
 
 #define KEPT_TILES   ((u16 *)0x02036000)
+#define KEPT_TILES_TAIL ((u16 *)0x02038004) /* leave the live 32-bit PSII interrupt-work flag at 02038000 */
 #define KEPT_MAPS    ((u16 *)0x02038500)
 #define UNPACKED_MAP ((u16 *)0x02039E00)                              /* map of the picture that is shown */
 
-enum { WORDS_PER_TILE = 16, HIGH_TILE = 0x280, OTHER_MAPS_WORDS = 3072 };
+enum { WORDS_PER_TILE = 16, HIGH_TILE = 0x280, OTHER_MAPS_WORDS = 3072,
+       KEPT_HEAD_WORDS = (0x02038000 - 0x02036000) / 2,
+       KEPT_TAIL_WORDS = WORDS_PER_TILE * ART_LOW_TILES - KEPT_HEAD_WORDS };
+typedef char scene_backup_fits[(KEPT_TAIL_WORDS > 0 &&
+    0x02038004 + 2 * KEPT_TAIL_WORDS <= 0x02038500) ? 1 : -1];
 
 /* the registers of the GBA that are used here */
 #define DISPLAY_CONTROL R16(0x04000000)
@@ -85,7 +90,8 @@ void sc_open(void)
     sc_light(0, 16, 0);
     ui_open(2);
     display_before = DISPLAY_CONTROL;
-    copy16(KEPT_TILES, TILES(1), WORDS_PER_TILE * ART_LOW_TILES);
+    copy16(KEPT_TILES, TILES(1), KEPT_HEAD_WORDS);
+    copy16(KEPT_TILES_TAIL, TILES(1) + KEPT_HEAD_WORDS, KEPT_TAIL_WORDS);
     copy16(KEPT_MAPS, OTHER_MAPS, OTHER_MAPS_WORDS);
     sc_clear(0, 0, 31, 21);
     DISPLAY_CONTROL = (display_before & DISPLAY_MODE_BITS) | DISPLAY_WINDOW_LAYER;
@@ -94,7 +100,8 @@ void sc_open(void)
 
 static void put_back(void)
 {
-    copy16(TILES(1), KEPT_TILES, WORDS_PER_TILE * ART_LOW_TILES);
+    copy16(TILES(1), KEPT_TILES, KEPT_HEAD_WORDS);
+    copy16(TILES(1) + KEPT_HEAD_WORDS, KEPT_TILES_TAIL, KEPT_TAIL_WORDS);
     copy16(OTHER_MAPS, KEPT_MAPS, OTHER_MAPS_WORDS);
     ui_close();
     DISPLAY_CONTROL = display_before;

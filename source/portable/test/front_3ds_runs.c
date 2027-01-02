@@ -109,6 +109,8 @@ void gfxFlushBuffers(void) { }
 Result gspLcdInit(void) { return 0; }
 void gspLcdExit(void) { }
 void osSetSpeedupEnable(bool on) { (void)on; }
+/* The existing PC test models SD-card loading, not a mounted 3DSX RomFS. */
+Result romfsInit(void) { return -1; }
 
 Result GSPGPU_FlushDataCache(const void *address, u32 size)
 {

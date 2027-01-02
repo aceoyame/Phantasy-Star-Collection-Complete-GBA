@@ -20,6 +20,7 @@ import hashlib
 import json
 import os
 import shlex
+import shutil
 import struct
 import subprocess
 import sys
@@ -315,7 +316,7 @@ def make_program(cc, collection):
     cc.link("phantasy_star.exe" if cc.windows else "phantasy_star", [main_object, save_object, scale_object, *window, *collection], *libraries, *LIBRARIES)
 
 
-def make_3ds(cc, collection):
+def make_3ds(cc, collection, rom_path=None):
     """phantasy_star.3dsx, with an icon and a name for the list of the Homebrew Launcher"""
     front = cc.compile_all(["front/main_3ds.c", "front/rom_from_card.c", "front/scale.c", "front/second_screen.c"], "-O2", *WARNINGS)
     before, behind = cc.toolkit.link_flags()
@@ -323,7 +324,14 @@ def make_3ds(cc, collection):
     run(*cc.command, *before, "-Wl,-Map," + os.path.join(cc.out, "phantasy_star_3ds.map"), "-o", program, *front, *collection, *behind)
     run(os.path.join(cc.toolkit.tools, "smdhtool"), "--create", "Phantasy Star Collection", "All games in one program", "private build",
         os.path.join(HERE, "front", "icon_3ds.png"), about)
-    run(os.path.join(cc.toolkit.tools, "3dsxtool"), program, result, "--smdh=" + about)
+    if rom_path:
+        # A clean temporary RomFS contains only the matching local input.
+        with tempfile.TemporaryDirectory(dir=cc.out, prefix="romfs-") as romfs_dir:
+            shutil.copyfile(rom_path, os.path.join(romfs_dir, "collection.gba"))
+            run(os.path.join(cc.toolkit.tools, "3dsxtool"), program, result,
+                "--smdh=" + about, "--romfs=" + romfs_dir)
+    else:
+        run(os.path.join(cc.toolkit.tools, "3dsxtool"), program, result, "--smdh=" + about)
     print("made", result)
 
 
@@ -350,6 +358,8 @@ def main():
     parser.add_argument("what", nargs="*", choices=["program", "libretro", "test", []], help="default: program")
     parser.add_argument("--windows", action="store_true")
     parser.add_argument("--3ds", dest="n3ds", action="store_true")
+    parser.add_argument("--3ds-embed-rom", action="store_true",
+                        help="embed the matching local collection.gba in the 3DSX RomFS")
     parser.add_argument("--originals", metavar="DIR")
     parser.add_argument("--simple-launcher", action="store_true", help="plain lists instead of the pages of the GBA version, for a computer "
                                                                        "without the emulator of the tests")
@@ -360,6 +370,8 @@ def main():
     parser.add_argument("--require-all-games", action="store_true", help="fail unless all three exact MD donors are present")
     parser.add_argument("--generations-pack", help="optional replacement used when building a custom ROM")
     args = parser.parse_args()
+    if args.n3ds_embed_rom and not args.n3ds:
+        parser.error("--3ds-embed-rom requires --3ds")
     makers = {"program": make_program, "libretro": make_libretro, "test": make_tests}
 
     out = os.path.abspath(args.out)
@@ -412,7 +424,7 @@ def main():
     collection = cc.compile_all(programs, "-O1", "-w")
     collection += cc.compile_all(MACHINES + COLLECTION + MENUS + (GENERATIONS if generations else []), "-O2", *WARNINGS)
     if toolkit:
-        make_3ds(cc, collection)
+        make_3ds(cc, collection, args.rom if args.n3ds_embed_rom else None)
     else:
         for what in args.what or ["program"]:
             makers[what](cc, collection)

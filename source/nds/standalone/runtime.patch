@@ -1,0 +1,1206 @@
+--- a/code/bootstrap/arm9/source/dldi_stub.s
++++ b/code/bootstrap/arm9/source/dldi_stub.s
+@@ -25,7 +25,7 @@
+ 	.byte	0x01			@ Version number
+ 	.byte	0x0E	@16KiB	@ Log [base-2] of the size of this driver in bytes.
+ 	.byte	0x00			@ Sections to fix
+-	.byte 	0x0E	@16KiB	@ Log [base-2] of the allocated space in bytes.
++	.byte	0x0F	@16KiB	@ Log [base-2] of the allocated space in bytes.
+ 	
+ @---------------------------------------------------------------------------------
+ @ Text identifier - can be anything up to 47 chars + terminating null -- 16 bytes
+@@ -73,8 +73,11 @@
+ 	.align
+ 	.pool
+ dldi_data_end:
+-.space 16384 - (dldi_data_end - _dldi_start)		@ Fill to 16KiB
++.space 32768 - (dldi_data_end - _dldi_start)		@ Fill to 16KiB
+ 
+ _dldi_end:
+ 	.end
+-@---------------------------------------------------------------------------------
+\ No newline at end of file
++@---------------------------------------------------------------------------------
++
++
++
+--- a/code/bootstrap/arm9/source/main.cpp
++++ b/code/bootstrap/arm9/source/main.cpp
+@@ -81,7 +81,7 @@
+     rtos_ackIrqMask(~0u);
+ 
+     initIpc();
+-    tryInitDldi();
++    // Standalone builds read the embedded cartridge directly.
+ 
+     mem_setVramAMapping(MEM_VRAM_AB_LCDC);
+     mem_setVramBMapping(MEM_VRAM_AB_LCDC);
+--- a/code/core/arm7/gbarunner7.ld
++++ b/code/core/arm7/gbarunner7.ld
+@@ -69,7 +69,7 @@
+ 	.crt0	:
+ 	{
+ 		KEEP (*(.crt0))
+-		. = ALIGN(4);  /* REQUIRED. LD is flaky without it. */
++		. = ALIGN(64);  /* REQUIRED. LD is flaky without it. */
+ 	} >ewram :crt0
+ 
+ 	.text :
+@@ -87,12 +87,12 @@
+ 		. = ALIGN(4);  /* REQUIRED. LD is flaky without it. */
+ 	} >iwram AT>ewram :arm7
+ 
+-	.fini           :
++	.fini           : AT(__arm7_lma__ + ADDR(.fini) - __arm7_start__)
+ 	{
+ 		KEEP (*(.fini))
+-	} >iwram AT>ewram
+-
+-	.rodata :
++	} >iwram
++
++	.rodata : AT(__arm7_lma__ + ADDR(.rodata) - __arm7_start__)
+ 	{
+ 		*(.rodata)
+ 		*all.rodata*(*)
+@@ -101,40 +101,40 @@
+ 		*(.gnu.linkonce.r*)
+ 		SORT(CONSTRUCTORS)
+ 		. = ALIGN(4);   /* REQUIRED. LD is flaky without it. */
+-	} >iwram AT>ewram
+-
+-	.ARM.extab   : { *(.ARM.extab* .gnu.linkonce.armextab.*) } >iwram AT>ewram
+-
+-	.ARM.exidx   : {
++	} >iwram
++
++	.ARM.extab   : AT(__arm7_lma__ + ADDR(.ARM.extab) - __arm7_start__) { *(.ARM.extab* .gnu.linkonce.armextab.*) } >iwram
++
++	.ARM.exidx   : AT(__arm7_lma__ + ADDR(.ARM.exidx) - __arm7_start__) {
+ 		__exidx_start = .;
+ 		*(.ARM.exidx* .gnu.linkonce.armexidx.*)
+ 		__exidx_end = .;
+-	 } >iwram AT>ewram
++	 } >iwram
+ 
+ /* Ensure the __preinit_array_start label is properly aligned.  We
+    could instead move the label definition inside the section, but
+    the linker would then create the section even if it turns out to
+    be empty, which isn't pretty.  */
+-	.preinit_array     : {
++	.preinit_array     : AT(__arm7_lma__ + ADDR(.preinit_array) - __arm7_start__) {
+ 		. = ALIGN(32 / 8);
+ 		PROVIDE (__preinit_array_start = .);
+ 		KEEP (*(.preinit_array))
+ 		PROVIDE (__preinit_array_end = .);
+-	} >iwram AT>ewram
+-
+-	.init_array     : {
++	} >iwram
++
++	.init_array     : AT(__arm7_lma__ + ADDR(.init_array) - __arm7_start__) {
+ 		PROVIDE (__init_array_start = .);
+ 		KEEP (*(.init_array))
+ 		PROVIDE (__init_array_end = .);
+-	} >iwram AT>ewram
+-
+-	.fini_array     : {
++	} >iwram
++
++	.fini_array     : AT(__arm7_lma__ + ADDR(.fini_array) - __arm7_start__) {
+ 		PROVIDE (__fini_array_start = .);
+ 		KEEP (*(.fini_array))
+ 		PROVIDE (__fini_array_end = .);
+-	} >iwram AT>ewram
+-
+-	.ctors :
++	} >iwram
++
++	.ctors : AT(__arm7_lma__ + ADDR(.ctors) - __arm7_start__)
+ 	{
+ 	/* gcc uses crtbegin.o to find the start of the constructors, so
+ 		we make sure it is first.  Because this is a wildcard, it
+@@ -147,32 +147,32 @@
+ 		KEEP (*(SORT(.ctors.*)))
+ 		KEEP (*(.ctors))
+ 		. = ALIGN(4);   /* REQUIRED. LD is flaky without it. */
+-	} >iwram AT>ewram
+-
+-	.dtors :
++	} >iwram
++
++	.dtors : AT(__arm7_lma__ + ADDR(.dtors) - __arm7_start__)
+ 	{
+ 		KEEP (*crtbegin.o(.dtors))
+ 		KEEP (*(EXCLUDE_FILE (*crtend.o) .dtors))
+ 		KEEP (*(SORT(.dtors.*)))
+ 		KEEP (*(.dtors))
+ 		. = ALIGN(4);   /* REQUIRED. LD is flaky without it. */
+-	} >iwram AT>ewram
+-
+-	.eh_frame :
++	} >iwram
++
++	.eh_frame : AT(__arm7_lma__ + ADDR(.eh_frame) - __arm7_start__)
+ 	{
+ 		KEEP (*(.eh_frame))
+ 		. = ALIGN(4);   /* REQUIRED. LD is flaky without it. */
+-	} >iwram AT>ewram
+-
+-	.gcc_except_table :
++	} >iwram
++
++	.gcc_except_table : AT(__arm7_lma__ + ADDR(.gcc_except_table) - __arm7_start__)
+ 	{
+ 		*(.gcc_except_table)
+ 		. = ALIGN(4);   /* REQUIRED. LD is flaky without it. */
+-	} >iwram AT>ewram
+-	.jcr            : { KEEP (*(.jcr)) } >iwram AT>ewram
+-	.got            : { *(.got.plt) *(.got) } >iwram AT>ewram
+-
+-	.data ALIGN(4) : 	{
++	} >iwram
++	.jcr            : AT(__arm7_lma__ + ADDR(.jcr) - __arm7_start__) { KEEP (*(.jcr)) } >iwram
++	.got            : AT(__arm7_lma__ + ADDR(.got) - __arm7_start__) { *(.got.plt) *(.got) } >iwram
++
++	.data ALIGN(4) : AT(__arm7_lma__ + ADDR(.data) - __arm7_start__) 	{
+ 		__data_start = ABSOLUTE(.);
+ 		*(.data)
+ 		*(.data.*)
+@@ -180,7 +180,7 @@
+ 		CONSTRUCTORS
+ 		. = ALIGN(4);
+ 		__data_end = ABSOLUTE(.) ;
+-	} >iwram AT>ewram
++	} >iwram
+ 
+ 	.bss ALIGN(4) (NOLOAD) :
+ 	{
+--- a/code/core/arm7/source/Sound/GbSound.c
++++ b/code/core/arm7/source/Sound/GbSound.c
+@@ -642,7 +642,7 @@
+ }
+ 
+ //The frame sequencer generates low frequency clocks for the modulation units. It is clocked by a 512 Hz timer.
+-void gbs_frameSeqTick()
++void gbs_frameSeqTick(u32 irqMask)
+ {
+     if (!sMasterEnable)
+         return;
+@@ -965,3 +965,4 @@
+             break;
+     }
+ }
++
+--- a/code/core/arm7/source/main.cpp
++++ b/code/core/arm7/source/main.cpp
+@@ -129,7 +129,7 @@
+     }
+ 
+     fps_initializeFramerateAdjustment();
+-    fps_startFramerateAdjustment();
++    // Standalone boot does not adjust VCOUNT during initialization.
+ 
+     notifyArm7Ready();
+ }
+--- a/code/core/arm9/source/Emulator/VBlankIrq.s
++++ b/code/core/arm9/source/Emulator/VBlankIrq.s
+@@ -10,22 +10,23 @@
+     nop
+ 
+ updateDisplayCaptureVramC:
+-    ldr lr,= 0x84808036
++    ldr lr,= 0x80360000
+     mov r13, #0x04000000
+-    strh lr, [r13, #0x66]! // REG_DISPCAPCNT
+-    mov lr, lr, lsr #16
+-    add r13, r13, #(0x242 - 0x66)
+-    strh lr, [r13]
++    str lr, [r13, #0x64] // REG_DISPCAPCNT, full 32 bits
++    ldr lr,= 0x8480
++    add r13, r13, #0x240
++    strh lr, [r13, #2] // VRAM C/D controls
+     ldr r13, jumpToUpdateDisplayCaptureVramDInstruction
+     b checkSaveWrite
+ 
+ updateDisplayCaptureVramD:
+-    ldr lr,= 0x80848037
++    ldr lr,= 0x80370000
+     mov r13, #0x04000000
+-    strh lr, [r13, #0x66]! // REG_DISPCAPCNT
+-    mov lr, lr, lsr #16
+-    add r13, r13, #(0x242 - 0x66)
+-    strh lr, [r13], -r13 // r13 becomes 0
++    str lr, [r13, #0x64] // REG_DISPCAPCNT, full 32 bits
++    ldr lr,= 0x8084
++    add r13, r13, #0x240
++    strh lr, [r13, #2] // VRAM C/D controls
++    mov r13, #0
+ 
+ checkSaveWrite:
+     str r13, jumpToCaptureUpdate
+--- a/code/core/arm9/source/MemoryEmulator/MemoryLoad16.s
++++ b/code/core/arm9/source/MemoryEmulator/MemoryLoad16.s
+@@ -6,6 +6,15 @@
+ #include "SdCache/SdCacheDefs.h"
+ #include "MemoryEmulator/RomDefs.h"
+ #include "MemoryEmulator/MemoryLoadStoreTableDefs.inc"
++
++arm_func memu_load16FromC
++    push {r8-r11,lr}
++    mov r8, r0
++    bl memu_load16
++    mov r0, r9, lsl #16
++    mov r0, r0, lsr #16
++    pop {r8-r11,lr}
++    bx lr
+ 
+ /// @brief Loads a 16-bit value from the given GBA memory address.
+ ///        When unaligned rotation is applied.
+--- a/code/core/arm9/source/MemoryEmulator/MemoryLoad8.s
++++ b/code/core/arm9/source/MemoryEmulator/MemoryLoad8.s
+@@ -6,6 +6,14 @@
+ #include "SdCache/SdCacheDefs.h"
+ #include "MemoryEmulator/RomDefs.h"
+ #include "MemoryEmulator/MemoryLoadStoreTableDefs.inc"
++
++arm_func memu_load8FromC
++    push {r8-r11,lr}
++    mov r8, r0
++    bl memu_load8
++    and r0, r9, #0xff
++    pop {r8-r11,lr}
++    bx lr
+ 
+ /// @brief Loads an 8-bit value from the given GBA memory address.
+ /// @param r0-r7 Preserved.
+--- a/code/core/arm9/source/MemoryEmulator/MemoryStore16.s
++++ b/code/core/arm9/source/MemoryEmulator/MemoryStore16.s
+@@ -53,6 +53,15 @@
+     bx lr
+ 
+ arm_func memu_store16Vram012
++    ldr r10,= psc_trace_store16_count
++    ldr r11, [r10]
++    add r12, r11, #1
++    str r12, [r10]
++    and r11, r11, #255
++    add r10, r10, #4
++    add r10, r10, r11, lsl #3
++    str r8, [r10]
++    str r9, [r10, #4]
+     bic r11, r8, #0xFE0000
+     tst r11, #0x10000
+         addne r11, r11, #0x3F0000
+@@ -80,18 +89,34 @@
+     tst r8, #1
+         bxne lr
+     ldr r10,= gSaveData
+-    and r11, r8, sp, lsr #17
+-    ldrh r11, [r10, r11]!
++    mov r11, r8, lsl #17
++    ldrb r11, [r10, r11, lsr #17]!
+     and r9, r9, #0xFF
+-    orr r9, r9, r9, lsl #8
+     cmp r9, r11
+         bxeq lr
++    strb r9, [r10]
++    mov r11, #1 // GBA_SAVE_STATE_DIRTY
+     ldr r12,= gGbaSaveShared
+-    strh r9, [r10]
+-    mov r11, #1 // GBA_SAVE_STATE_DIRTY
+     strb r11, [r12]
+     mov r11, #0
+     ldr r12,= emu_vblankIrqSkipSaveCheckInstruction
+-    mcr p15, 0, r11, c7, c10, 4 // drain write buffer
+-    str r11, [r12] // nop, do not skip the save check when dirty
++    mcr p15, 0, r11, c7, c10, 4
++    str r11, [r12]
+     bx lr
++
++arm_func memu_store16FromC
++    push {r8-r11,lr}
++    mov r8,r0
++    mov r9,r1
++    bl memu_store16
++    pop {r8-r11,pc}
++
++
++.section ".ewram.bss", "aw", %nobits
++.balign 16
++.global psc_trace_store16_count
++psc_trace_store16_count:
++    .space 4
++.global psc_trace_store16_records
++psc_trace_store16_records:
++    .space 2048
+--- a/code/core/arm9/source/MemoryEmulator/MemoryStore32.s
++++ b/code/core/arm9/source/MemoryEmulator/MemoryStore32.s
+@@ -93,18 +93,16 @@
+         bxne lr
+     ldr r10,= gSaveData
+     mov r11, r8, lsl #17
+-    ldr r11, [r10, r11, lsr #17]!
++    ldrb r11, [r10, r11, lsr #17]!
+     and r9, r9, #0xFF
+-    orr r9, r9, r9, lsl #8
+-    orr r9, r9, r9, lsl #16
+     cmp r9, r11
+         bxeq lr
+-    str r9, [r10]
++    strb r9, [r10]
+     ldr r12,= gGbaSaveShared
+     mov r11, #1 // GBA_SAVE_STATE_DIRTY
+     strb r11, [r12]
+     mov r11, #0
+     ldr r12,= emu_vblankIrqSkipSaveCheckInstruction
+-    mcr p15, 0, r11, c7, c10, 4 // drain write buffer
+-    str r11, [r12] // nop, do not skip the save check when dirty
++    mcr p15, 0, r11, c7, c10, 4
++    str r11, [r12]
+     bx lr
+--- a/code/core/arm9/source/MemoryProtectionConfiguration.cpp
++++ b/code/core/arm9/source/MemoryProtectionConfiguration.cpp
+@@ -5,16 +5,17 @@
+ 
+ extern "C" void setupMemoryProtection()
+ {
+-    // mpu region 0: ITCM, DTCM, uncached mmem, IO, GBA slot
+-    MemoryProtectionRegionBuilder(0x00000000, MPU_REGION_SIZE_4GB)
++    // Split the default 4 GB mapping into two 2 GB regions. Delta's
++    // melonDS core computes a 4 GB region size with a 32-bit shift.
++    // Both halves retain privileged read/write and instruction access.
++    MemoryProtectionRegionBuilder(0x00000000, MPU_REGION_SIZE_2GB)
+         .WithDataAccessPermission(MPU_ACCESS_PERMISSION_PRIV_READ_WRITE)
+         .WithInstructionAccessPermission(MPU_ACCESS_PERMISSION_PRIV_READ_WRITE)
+         .ApplyToRegion(MPU_REGION_0);
+ 
+-    // mpu region 1: Cached Main Memory
+-    MemoryProtectionRegionBuilder(0x02000000, MPU_REGION_SIZE_4MB)
++    MemoryProtectionRegionBuilder(0x80000000, MPU_REGION_SIZE_2GB)
+         .WithDataAccessPermission(MPU_ACCESS_PERMISSION_PRIV_READ_WRITE)
+-        .WithDataCache()
++        .WithInstructionAccessPermission(MPU_ACCESS_PERMISSION_PRIV_READ_WRITE)
+         .ApplyToRegion(MPU_REGION_1);
+ 
+     // mpu region 2: GBA VRAM
+--- a/code/core/arm9/source/Save/Save.cpp
++++ b/code/core/arm9/source/Save/Save.cpp
+@@ -2,6 +2,8 @@
+ #include <libtwl/ipc/ipcFifo.h>
+ #include <libtwl/ipc/ipcFifoSystem.h>
+ #include <string.h>
++#include <nds/card.h>
++#include <nds/memory.h>
+ #include "Fat/ff.h"
+ #include "Core/Environment.h"
+ #include "MemFastSearch.h"
+@@ -42,82 +44,97 @@
+     return true;
+ }
+ 
+-static void loadSaveClusterMap(void)
+-{
+-    sClusterTable[0] = sizeof(sClusterTable) / sizeof(DWORD);
+-    gSaveFile.cltbl = sClusterTable;
+-    f_lseek(&gSaveFile, CREATE_LINKMAP);
+-}
+-
+-static void fillSaveFile(u32 start, u32 end)
+-{
+-    const u8 saveFill = SAVE_DATA_FILL;
+-    f_lseek(&gSaveFile, start);
+-    for (u32 i = start; i < end; ++i)
+-    {
+-        UINT written = 0;
+-        f_write(&gSaveFile, &saveFill, 1, &written);
+-    }
+-    f_sync(&gSaveFile);
++// The standalone image uses a 64 KiB, two-address-byte DS EEPROM.
++// Only the first 32 KiB is used for the GBA save. The card ROM remains read-only.
++[[gnu::section(".ewram.bss")]] static bool sSaveAvailable;
++[[gnu::section(".ewram.bss")]] static u32 sWriteCursor;
++
++static bool spiByte(u8 value, bool hold, u8* received = nullptr)
++{
++    u32 timeout = 100000;
++    while (REG_AUXSPICNT & CARD_SPI_BUSY)
++        if (!--timeout) return false;
++    REG_AUXSPICNT = CARD_ENABLE | CARD_SPI_ENABLE | (hold ? CARD_SPI_HOLD : 0);
++    REG_AUXSPIDATA = value;
++    timeout = 100000;
++    while (REG_AUXSPICNT & CARD_SPI_BUSY)
++        if (!--timeout) return false;
++    if (received) *received = REG_AUXSPIDATA;
++    return true;
++}
++
++static void endSaveTransfer()
++{
++    REG_AUXSPICNT = CARD_ENABLE;
++}
++
++static bool hasCartridgeEeprom()
++{
++    // WEL must change in response to commands. This avoids treating an open
++    // bus or a cartridge without save memory as a valid empty save.
++    u8 status = 0;
++    bool ok = spiByte(0x06, false) && spiByte(0x05, true) &&
++              spiByte(0, false, &status) && (status & 2);
++    endSaveTransfer();
++    bool disabled = spiByte(0x04, false) && spiByte(0x05, true) &&
++                    spiByte(0, false, &status) && !(status & 2);
++    endSaveTransfer();
++    return ok && disabled;
++}
++
++static bool readCartridgeSave()
++{
++    REG_EXMEMCNT &= ~ARM7_OWNS_CARD;
++    if (!hasCartridgeEeprom()) return false;
++    bool ok = spiByte(0x03, true) && spiByte(0, true) && spiByte(0, true);
++    for (u32 i = 0; ok && i < SAVE_DATA_SIZE; ++i)
++        ok = spiByte(0, i + 1 < SAVE_DATA_SIZE, &gSaveData[i]);
++    endSaveTransfer();
++    return ok;
++}
++
++static bool writeCartridgePage(u32 address)
++{
++    // A 32-byte aligned page also fits larger EEPROM page sizes.
++    if (!spiByte(0x06, false)) { endSaveTransfer(); return false; }
++    u8 status;
++    if (!spiByte(0x05, true) || !spiByte(0, false, &status) || !(status & 2))
++    { endSaveTransfer(); return false; }
++    bool ok = spiByte(0x02, true) && spiByte(address >> 8, true) && spiByte(address, true);
++    for (u32 i = 0; ok && i < 32; ++i)
++        ok = spiByte(gSaveData[address + i], i != 31);
++    endSaveTransfer();
++    if (!ok) return false;
++    // Wait for the EEPROM write cycle, with a finite timeout.
++    for (u32 n = 0; n < 20000; ++n) {
++        if (!spiByte(0x05, true) || !spiByte(0, false, &status)) {
++            endSaveTransfer(); return false;
++        }
++        if (!(status & 1)) {
++            endSaveTransfer();
++            // Verify before declaring the page durable.
++            if (!spiByte(0x03, true) || !spiByte(address >> 8, true) || !spiByte(address, true))
++            { endSaveTransfer(); return false; }
++            for (u32 i = 0; i < 32; ++i) {
++                u8 value;
++                if (!spiByte(0, i != 31, &value) || value != gSaveData[address + i])
++                { endSaveTransfer(); return false; }
++            }
++            endSaveTransfer();
++            return true;
++        }
++    }
++    endSaveTransfer();
++    return false;
+ }
+ 
+ void sav_initializeSave(const SaveTypeInfo* saveTypeInfo, const char* savePath)
+ {
++    // Load the cartridge save before the game starts. Never overwrite it if reading fails.
+     u32 saveSize = saveTypeInfo ? saveTypeInfo->size : DEFAULT_SAVE_SIZE;
+     memset(gSaveData, SAVE_DATA_FILL, SAVE_DATA_SIZE);
+-    if (Environment::IsIsNitroEmulator())
+-    {
+-        memset((void*)ISNITRO_SAVE_BUFFER, SAVE_DATA_FILL, ISNITRO_SAVE_BUFFER_SIZE);
+-    }
+-    memset(&gSaveFile, 0, sizeof(gSaveFile));
+-    if (f_open(&gSaveFile, savePath, FA_OPEN_EXISTING | FA_READ | FA_WRITE) == FR_OK)
+-    {
+-        bool clusterMapLoaded = false;
+-        u32 initialSize = f_size(&gSaveFile);
+-        if (initialSize < saveSize)
+-        {
+-            if (f_lseek(&gSaveFile, saveSize) == FR_OK)
+-            {
+-                f_rewind(&gSaveFile);
+-                loadSaveClusterMap();
+-                clusterMapLoaded = true;
+-                fillSaveFile(initialSize, saveSize);
+-            }
+-        }
+-
+-        if (!clusterMapLoaded)
+-        {
+-            loadSaveClusterMap();
+-            clusterMapLoaded = true;
+-        }
+-
+-        if (saveSize <= SAVE_DATA_SIZE)
+-        {
+-            f_rewind(&gSaveFile);
+-            UINT read = 0;
+-            f_read(&gSaveFile, gSaveData, saveSize, &read);
+-        }
+-
+-        if (Environment::IsIsNitroEmulator())
+-        {
+-            f_rewind(&gSaveFile);
+-            UINT read = 0;
+-            f_read(&gSaveFile, (void*)ISNITRO_SAVE_BUFFER, saveSize, &read);
+-        }
+-    }
+-    else if (!Environment::IsIsNitroEmulator())
+-    {
+-        if (f_open(&gSaveFile, savePath, FA_CREATE_NEW | FA_READ | FA_WRITE) == FR_OK)
+-        {
+-            if (f_lseek(&gSaveFile, saveSize) == FR_OK)
+-            {
+-                f_rewind(&gSaveFile);
+-                loadSaveClusterMap();
+-                fillSaveFile(0, saveSize);
+-            }
+-        }
+-    }
+-
++    sSaveAvailable = readCartridgeSave();
++    sWriteCursor = 0;
+     memcpy(sSaveOnCard, gSaveData, sizeof(sSaveOnCard));
+     gGbaSaveShared.saveState = GBA_SAVE_STATE_CLEAN;
+     sSkipSaveCheckInstruction = emu_vblankIrqSkipSaveCheckInstruction;
+@@ -142,50 +159,17 @@
+ 
+ extern "C" u8 sav_readSaveByteFromFile(u32 saveAddress)
+ {
+-    vm_enableNestedIrqs();
+-    u8 saveByte;
+-    if (Environment::IsIsNitroEmulator())
+-    {
+-        // save buffer in extended memory
+-        saveByte = ISNITRO_SAVE_BUFFER[saveAddress];
+-    }
+-    else
+-    {
+-        // write to file
+-        f_lseek(&gSaveFile, saveAddress);
+-        UINT bytesRead = 0;
+-        f_read(&gSaveFile, &saveByte, 1, &bytesRead);
+-    }
+-    vm_disableNestedIrqs();
+-    return saveByte;
++    return gSaveData[saveAddress & (SAVE_DATA_SIZE - 1)];
+ }
+ 
+ extern "C" void sav_writeSaveByteToFile(u32 saveAddress, u8 data)
+ {
+-    vm_enableNestedIrqs();
+-    if (Environment::IsIsNitroEmulator())
+-    {
+-        // save buffer in extended memory
+-        ISNITRO_SAVE_BUFFER[saveAddress] = data;
+-    }
+-    else
+-    {
+-        // write to file
+-        f_lseek(&gSaveFile, saveAddress);
+-        UINT bytesWritten = 0;
+-        f_write(&gSaveFile, &data, 1, &bytesWritten);
+-    }
+-    vm_disableNestedIrqs();
++    gSaveData[saveAddress & (SAVE_DATA_SIZE - 1)] = data;
+ }
+ 
+ extern "C" void sav_flushSaveFile(void)
+ {
+-    vm_enableNestedIrqs();
+-    if (!Environment::IsIsNitroEmulator())
+-    {
+-        f_sync(&gSaveFile);
+-    }
+-    vm_disableNestedIrqs();
++    sav_markDirty();
+ }
+ 
+ /* Only the parts that have changed are written: writing takes time, and it is not good for a card to be written to all the time.
+@@ -214,35 +198,32 @@
+     }
+ }
+ 
+-static bool writeSectors(u32 first, u32 end)
+-{
+-    bool hasWritten = false;
+-    for (u32 sector = first; sector < end; sector++)
+-    {
+-        const u32 offset = sector * SECTOR;
+-        if (memcmp(gSaveData + offset, sSaveOnCard + offset, SECTOR) == 0)
+-            continue;
+-        UINT bytesWritten = 0;
+-        if (f_lseek(&gSaveFile, offset) == FR_OK && f_write(&gSaveFile, gSaveData + offset, SECTOR, &bytesWritten) == FR_OK)
+-            memcpy(sSaveOnCard + offset, gSaveData + offset, SECTOR);
+-        hasWritten = true;
+-    }
+-    return hasWritten;
+-}
+-
+ extern "C" void sav_writeSaveToFile(void)
+ {
+-    // Set before anything is compared.
+-    gGbaSaveShared.saveState = GBA_SAVE_STATE_CLEAN;
+-    emu_vblankIrqSkipSaveCheckInstruction = sSkipSaveCheckInstruction;
+-    if (gGbaSaveShared.saveDataSize == 0)
++    if (!sSaveAvailable) {
++        // A failed read must not destroy an existing save.
++        gGbaSaveShared.saveState = GBA_SAVE_STATE_CLEAN;
++        emu_vblankIrqSkipSaveCheckInstruction = sSkipSaveCheckInstruction;
+         return;
+-    if (writeSectors(MAP_SECTORS, gGbaSaveShared.saveDataSize / SECTOR) || sIsMapDue)
+-    {
+-        writeSectors(0, MAP_SECTORS);
+-        sIsMapDue = false;
+-        sMapWaitFrames = 0;
+-    }
+-    else if (sMapWaitFrames == 0)
+-        sMapWaitFrames = MAP_WAIT_FRAMES;
+-}
++    }
++    REG_EXMEMCNT &= ~ARM7_OWNS_CARD;
++    u32 pages = 0;
++    while (sWriteCursor < SAVE_DATA_SIZE && pages < 2) {
++        u32 at = sWriteCursor;
++        sWriteCursor += 32;
++        if (memcmp(gSaveData + at, sSaveOnCard + at, 32) == 0) continue;
++        if (!writeCartridgePage(at)) {
++            sWriteCursor = at;
++            return; // retry at a later VBlank
++        }
++        memcpy(sSaveOnCard + at, gSaveData + at, 32);
++        pages++;
++    }
++    if (sWriteCursor == SAVE_DATA_SIZE) {
++        sWriteCursor = 0;
++        // The game may have changed an earlier page while we wrote later ones.
++        if (memcmp(gSaveData, sSaveOnCard, SAVE_DATA_SIZE) != 0) return;
++        gGbaSaveShared.saveState = GBA_SAVE_STATE_CLEAN;
++        emu_vblankIrqSkipSaveCheckInstruction = sSkipSaveCheckInstruction;
++    }
++}
+--- a/code/core/arm9/source/SdCache/SdCache.c
++++ b/code/core/arm9/source/SdCache/SdCache.c
+@@ -1,295 +1,105 @@
++/* PSC experimental standalone DS card reader. Based on the GBARunner3 cache API.
++ * The embedded 32 MiB collection begins at 0x40000 in the .nds file.
++ * Card B7 reads are read-only. No external FAT or DLDI is required.
++ */
+ #include "common.h"
+ #include <string.h>
+-#include "Fat/ff.h"
+-#include "Fat/diskio.h"
+-#include "Fat/FsIpc.h"
++#include <nds/card.h>
++#include <nds/memory.h>
++#include "Cpsr.h"
++#include "cp15.h"
+ #include "VirtualMachine/VMNestedIrq.h"
+-#include "cp15.h"
+-#include "Cpsr.h"
+ #include "Collection/MixerPatches.h"
+ #include "SdCache.h"
+ 
+-typedef struct
++#define PSC_PAYLOAD_OFFSET 0x40000u
++[[gnu::section(".vramhi.bss")]] void* sdc_romBlockToCacheBlock[SDC_ROM_BLOCK_COUNT];
++static u16 sCacheToRom[SDC_BLOCK_COUNT];
++static u32 sBlockCount, sRandomState;
++vu32 gSdCacheIrqForbiddenRomBlockReplacementRange;
++[[gnu::section(".ewram.bss")]] static bool sReady;
++
++static bool readSector(u32 offset, u32* dst)
+ {
+-    vu16 cacheBlock;
+-    vu32 romBlock;
+-} SdcFetch;
+-
+-static SdcFetch sCurrentFetch;
+-
+-[[gnu::section(".vramhi.bss")]]
+-void* sdc_romBlockToCacheBlock[SDC_ROM_BLOCK_COUNT];
+-
+-/// @brief Random generator state for random cache replacement.
+-static u32 sRandomState;
+-
+-/// @brief Maps sd cache blocks to rom blocks.
+-static u16 sCacheBlockToRomBlock[SDC_BLOCK_COUNT];
+-
+-/// @brief The number of usable blocks in the cache. This can be less than the
+-///        total number of cache blocks when some blocks are permanently loaded.
+-static u32 sBlockCount;
+-
+-static u32 sTabuLevel;
+-static u32 sTabuBlocks[2];
+-vu32 gSdCacheIrqForbiddenRomBlockReplacementRange;
+-
+-[[gnu::section(".ewram.bss")]]
+-static DWORD sClusterTable[2048];
+-static u32 sIsReady;
+-
+-// temporarily
+-extern FIL gFile;
+-
+-/// @brief Returns a cache block to replace.
+-/// @return The index of the cache block to replace.
+-static u32 getBlockToReplace(void)
+-{
+-    sRandomState = sRandomState * 1566083941u + 2531011u;
+-    u32 maxPlusOne = sBlockCount;
+-    if (sTabuBlocks[0] != SDC_BLOCK_INVALID)
++    while (REG_ROMCTRL & CARD_BUSY) {}
++    volatile u8* cmd = REG_CARD_COMMAND;
++    cmd[0] = CARD_CMD_DATA_READ;
++    cmd[1] = offset >> 24;
++    cmd[2] = offset >> 16;
++    cmd[3] = offset >> 8;
++    cmd[4] = offset;
++    cmd[5] = cmd[6] = cmd[7] = 0;
++    REG_ROMCTRL = CARD_ACTIVATE | CARD_nRESET | CARD_BLK_SIZE(1);
++    u32 count = 0, timeout = 0x200000;
++    while (REG_ROMCTRL & CARD_BUSY)
+     {
+-        maxPlusOne--;
++        if (REG_ROMCTRL & CARD_DATA_READY)
++        {
++            u32 word = REG_CARD_DATA_RD;
++            if (count < 128) dst[count++] = word;
++        }
++        if (!--timeout) return false;
+     }
+-    if (sTabuLevel > 0 && sTabuBlocks[1] != SDC_BLOCK_INVALID)
+-    {
+-        maxPlusOne--;
+-    }
+-    u32 block = ((sRandomState >> 16) * maxPlusOne) >> 16;
+-    if (block == sTabuBlocks[0])
+-    {
+-        block = maxPlusOne;
+-    }
+-    else if (sTabuLevel > 0 && block == sTabuBlocks[1])
+-    {
+-        block = maxPlusOne + 1;
+-    }
+-
+-    return block;
++    return count == 128;
+ }
+ 
+-static bool isCurrentlyFetching(void)
++static void* loadBlock(u32 romBlock, u32 cacheBlock)
+ {
+-    return sCurrentFetch.cacheBlock != SDC_BLOCK_INVALID;
++    if (cacheBlock == SDC_BLOCK_INVALID)
++    {
++        sRandomState = sRandomState * 1566083941u + 2531011u;
++        cacheBlock = ((sRandomState >> 16) * sBlockCount) >> 16;
++    }
++    u32 old = sCacheToRom[cacheBlock];
++    if (old != SDC_ROM_BLOCK_INVALID) sdc_romBlockToCacheBlock[old] = NULL;
++    u8* dest = &sdc_cache[cacheBlock][0];
++    u32 irq = arm_disableIrqs();
++    REG_EXMEMCNT &= ~ARM7_OWNS_CARD;
++    REG_AUXSPICNT = 0x8000;
++    bool ok = true;
++    for (u32 i = 0; i < SDC_BLOCK_SIZE / 512; i++)
++        if (!readSector(PSC_PAYLOAD_OFFSET + romBlock * SDC_BLOCK_SIZE + i * 512,
++                        (u32*)(dest + i * 512))) { ok = false; break; }
++    arm_restoreIrqs(irq);
++    if (!ok) memset(dest, 0xff, SDC_BLOCK_SIZE);
++    mixer_patchRomBlock(romBlock, (u32*)dest);
++    sCacheToRom[cacheBlock] = romBlock;
++    sdc_romBlockToCacheBlock[romBlock] = dest;
++    dc_drainWriteBuffer();
++    return dest;
+ }
+ 
+-static void finishFetch()
++const void* sdc_loadRomBlockDirect(u32 address)
+ {
+-    mixer_patchRomBlock(sCurrentFetch.romBlock, (u32*)&sdc_cache[sCurrentFetch.cacheBlock][0]);
+-    sCacheBlockToRomBlock[sCurrentFetch.cacheBlock] = sCurrentFetch.romBlock;
+-    sdc_romBlockToCacheBlock[sCurrentFetch.romBlock] = &sdc_cache[sCurrentFetch.cacheBlock][0];
+-    sCurrentFetch.romBlock = SDC_ROM_BLOCK_INVALID;
+-    sCurrentFetch.cacheBlock = SDC_BLOCK_INVALID;
+-    dc_drainWriteBuffer();
++    vm_enableNestedIrqs();
++    u32 block = (address & 0x01ffffffu) >> SDC_BLOCK_SHIFT;
++    void* p = sdc_romBlockToCacheBlock[block];
++    if (!p) p = loadBlock(block, SDC_BLOCK_INVALID);
++    vm_disableNestedIrqs();
++    return p;
+ }
+ 
+-static u32 getSdSectorOfRomBlock(u32 romBlock)
++void* sdc_loadRomBlockForPatching(u32 address)
+ {
+-    u32 romOffset = romBlock * SDC_BLOCK_SIZE;
+-    if (romOffset >= f_size(&gFile))
++    u32 block = (address & 0x01ffffffu) >> SDC_BLOCK_SHIFT;
++    void* p = sdc_romBlockToCacheBlock[block];
++    if (!p || (u32)p < (u32)&sdc_cache[sBlockCount][0])
+     {
+-        return 0;
++        if (p) sCacheToRom[((u32)p - (u32)&sdc_cache[0][0]) / SDC_BLOCK_SIZE] = SDC_ROM_BLOCK_INVALID;
++        sdc_romBlockToCacheBlock[block] = NULL;
++        p = loadBlock(block, --sBlockCount);
+     }
+-
+-    FATFS* fs = gFile.obj.fs;
+-    u32* tbl = gFile.cltbl + 1;
+-    u32 csect = (UINT)(romOffset / 512 & (fs->csize - 1));
+-    u32 cshift = __builtin_ctz(fs->csize) + 9;
+-    u32 cl = (DWORD)(romOffset >> cshift);
+-    while (true)
+-    {
+-        u32 ncl = *tbl++;
+-        if (cl < ncl)
+-        {
+-            break;
+-        }
+-        cl -= ncl;
+-        tbl++;
+-    }
+-    u32 cluster = cl + *tbl - 2;
+-    u32 sector = fs->database + fs->csize * cluster;
+-    sector += csect;
+-    return sector;
+-}
+-
+-static void fillOutOfBoundsCacheBlock(u32 romBlock, u32 cacheBlock)
+-{
+-    u32 romSize = f_size(&gFile);
+-    u32 powerOf2RomSize = romSize < 0x100000 ? 0x100000 : (1 << (32 - __builtin_clz(romSize - 1)));
+-    if (romBlock * SDC_BLOCK_SIZE < powerOf2RomSize)
+-    {
+-        memset(&sdc_cache[cacheBlock][0], 0xFF, SDC_BLOCK_SIZE);
+-    }
+-    else
+-    {
+-        for (u32 i = 0; i < SDC_BLOCK_SIZE; i += 4)
+-        {
+-            u32 address = romBlock * SDC_BLOCK_SIZE + i;
+-            u32 oobValue = (address >> 1) & 0xFFFF;
+-            *(u32 *)&sdc_cache[cacheBlock][i] = oobValue | ((oobValue + 1) << 16);
+-        }
+-    }
+-
+-    sCacheBlockToRomBlock[cacheBlock] = romBlock;
+-    sdc_romBlockToCacheBlock[romBlock] = &sdc_cache[cacheBlock][0];
+-    dc_drainWriteBuffer();
+-}
+-
+-/// @brief Loads a rom block to the given buffer.
+-/// @param romBlock Rom block index to load.
+-/// @param dst The destination buffer.
+-static void* loadRomBlock(u32 romBlock, u32 cacheBlock)
+-{
+-    u32 sector = getSdSectorOfRomBlock(romBlock);
+-
+-    u32 irqs = fs_waitForCompletionOfCurrentTransaction(true);
+-    if (isCurrentlyFetching())
+-    {
+-        finishFetch();
+-    }
+-
+-    void* currentCacheBlock = sdc_romBlockToCacheBlock[romBlock];
+-    if (currentCacheBlock)
+-    {
+-        arm_restoreIrqs(irqs);
+-        return currentCacheBlock;
+-    }
+-
+-    if (cacheBlock == SDC_BLOCK_INVALID)
+-    {
+-        cacheBlock = getBlockToReplace();
+-        if ((arm_getCpsr() & 0x1F) == 0x12)
+-        {
+-            u32 forbiddenReplacementRange = gSdCacheIrqForbiddenRomBlockReplacementRange;
+-            if (forbiddenReplacementRange != 0)
+-            {
+-                u32 forbiddenReplacementRangeStart = forbiddenReplacementRange & 0xFFFF;
+-                u32 forbiddenReplacementRangeEnd = forbiddenReplacementRange >> 16;
+-                while (true)
+-                {
+-                    u32 oldRomBlock = sCacheBlockToRomBlock[cacheBlock];
+-                    if (oldRomBlock == SDC_ROM_BLOCK_INVALID ||
+-                        !(forbiddenReplacementRangeStart <= oldRomBlock && oldRomBlock < forbiddenReplacementRangeEnd))
+-                    {
+-                        break;
+-                    }
+-                    cacheBlock = getBlockToReplace();
+-                }
+-            }
+-        }
+-    }
+-    u32 oldRomBlock = sCacheBlockToRomBlock[cacheBlock];
+-    if (oldRomBlock != SDC_ROM_BLOCK_INVALID)
+-    {
+-        sdc_romBlockToCacheBlock[oldRomBlock] = NULL;
+-        sCacheBlockToRomBlock[cacheBlock] = SDC_ROM_BLOCK_INVALID;
+-    }
+-
+-    FsWaitToken waitToken;
+-    if (sector != 0)
+-    {
+-        fs_readCacheAlignedSectorsAsync(
+-            gFile.obj.fs->pdrv == DEV_FAT ? FS_DEVICE_DLDI : FS_DEVICE_DSI_SD,
+-            &sdc_cache[cacheBlock][0], sector,
+-            SDC_BLOCK_SIZE / 512, &waitToken);
+-        sCurrentFetch.romBlock = romBlock;
+-        sCurrentFetch.cacheBlock = cacheBlock;
+-    }
+-
+-    bool decreaseTabuLevel = false;
+-    if ((arm_getCpsr() & 0x1F) != 0x12 && sTabuLevel < 2)
+-    {
+-        sTabuBlocks[sTabuLevel++] = cacheBlock;
+-        decreaseTabuLevel = true;
+-    }
+-
+-    arm_restoreIrqs(irqs);
+-    if (sector != 0)
+-    {
+-        irqs = fs_waitForCompletion(&waitToken, true);
+-        if (sCurrentFetch.romBlock == romBlock)
+-        {
+-            finishFetch();
+-        }
+-        arm_restoreIrqs(irqs);
+-    }
+-    else
+-    {
+-        fillOutOfBoundsCacheBlock(romBlock, cacheBlock);
+-    }
+-
+-    if (decreaseTabuLevel)
+-    {
+-        sTabuLevel--;
+-    }
+-
+-    return &sdc_cache[cacheBlock][0];
+-}
+-
+-extern void logAddress(u32 address);
+-
+-const void* sdc_loadRomBlockDirect(u32 romAddress)
+-{
+-    vm_enableNestedIrqs();
+-    // logAddress(romAddress);
+-    u32 romBlock = ((romAddress << 7) >> 7) / SDC_BLOCK_SIZE;
+-    void* cacheBlock = loadRomBlock(romBlock, SDC_BLOCK_INVALID);
+-    vm_disableNestedIrqs();
+-    return cacheBlock;
+-}
+-
+-void* sdc_loadRomBlockForPatching(u32 romAddress)
+-{
+-    u32 romBlock = ((romAddress << 7) >> 7) / SDC_BLOCK_SIZE;
+-    void* data = sdc_romBlockToCacheBlock[romBlock];
+-    // if not loaded at all yet, or not permanent
+-    if (!data || (u32)data < (u32)&sdc_cache[sBlockCount][0])
+-    {
+-        if (data)
+-        {
+-            // if already loaded, but not permanent, invalidate block
+-            sdc_romBlockToCacheBlock[romBlock] = NULL;
+-            sCacheBlockToRomBlock[((u32)data - (u32)&sdc_cache[0][0]) / SDC_BLOCK_SIZE] = SDC_ROM_BLOCK_INVALID;
+-        }
+-
+-        data = loadRomBlock(romBlock, --sBlockCount);
+-    }
+-    return (void*)((u32)data + (romAddress & SDC_BLOCK_MASK));
++    return (void*)((u32)p + (address & SDC_BLOCK_MASK));
+ }
+ 
+ void sdc_init(void)
+ {
+-    sRandomState = 0xA512ED48; // initial random seed
++    sRandomState = 0xA512ED48;
+     sBlockCount = SDC_BLOCK_COUNT;
+-    for (u32 i = 0; i < SDC_ROM_BLOCK_COUNT; i++)
+-    {
+-        sdc_romBlockToCacheBlock[i] = NULL;
+-    }
+-    for (u32 i = 0; i < SDC_BLOCK_COUNT; i++)
+-    {
+-        sCacheBlockToRomBlock[i] = SDC_ROM_BLOCK_INVALID;
+-    }
+-
+-    sCurrentFetch.cacheBlock = SDC_BLOCK_INVALID;
+-    sCurrentFetch.romBlock = SDC_ROM_BLOCK_INVALID;
++    memset(sdc_romBlockToCacheBlock, 0, sizeof sdc_romBlockToCacheBlock);
++    for (u32 i = 0; i < SDC_BLOCK_COUNT; i++) sCacheToRom[i] = SDC_ROM_BLOCK_INVALID;
+     gSdCacheIrqForbiddenRomBlockReplacementRange = 0;
+-    sTabuLevel = 0;
+-    sTabuBlocks[0] = SDC_BLOCK_INVALID;
+-    sTabuBlocks[1] = SDC_BLOCK_INVALID;
+-    gIrqYieldingEnabled = true;
+-
+-    sClusterTable[0] = sizeof(sClusterTable) / sizeof(DWORD);
+-    gFile.cltbl = sClusterTable;
+-    u32 result = f_lseek(&gFile, CREATE_LINKMAP);
+-    if (result != FR_OK)
+-    {
+-        logAddress(0xDEADBEEF);
+-        logAddress(result);
+-    }
+-    sIsReady = result == FR_OK;
++    gIrqYieldingEnabled = false;
++    sReady = true;
+ }
+-
+-bool sdc_isReady(void)
+-{
+-    return sIsReady;
+-}
++bool sdc_isReady(void) { return sReady; }
+--- a/code/core/arm9/source/SystemIpc.cpp
++++ b/code/core/arm9/source/SystemIpc.cpp
+@@ -1,28 +1,5 @@
+-#include "common.h"
+-#include <libtwl/ipc/ipcFifo.h>
+-#include <libtwl/ipc/ipcFifoSystem.h>
+-#include "SystemIpcCommand.h"
+-#include "IpcChannels.h"
+ #include "SystemIpc.h"
+-
+-static void sendSystemIpcMessage(SystemIpcCommand command, u32 data)
+-{
+-    ipc_sendWordDirect(
+-        (data << (IPC_FIFO_MSG_CHANNEL_BITS + 4)) |
+-        (command << IPC_FIFO_MSG_CHANNEL_BITS) |
+-        IPC_CHANNEL_SYSTEM);
+-}
+-
+-void sysipc_setTopBacklight(bool enabled)
+-{
+-    sendSystemIpcMessage(SYSTEM_IPC_CMD_SET_TOP_BACKLIGHT, enabled ? 1 : 0);
+-    while (ipc_isRecvFifoEmpty());
+-    ipc_recvWordDirect();
+-}
+-
+-void sysipc_setBottomBacklight(bool enabled)
+-{
+-    sendSystemIpcMessage(SYSTEM_IPC_CMD_SET_BOTTOM_BACKLIGHT, enabled ? 1 : 0);
+-    while (ipc_isRecvFifoEmpty());
+-    ipc_recvWordDirect();
+-}
++// Standalone mode leaves the system's backlight settings unchanged.
++// Avoid blocking boot on firmware-dependent PMIC IPC.
++void sysipc_setTopBacklight(bool) {}
++void sysipc_setBottomBacklight(bool) {}
+--- a/code/core/arm9/source/VirtualMachine/VMRun.s
++++ b/code/core/arm9/source/VirtualMachine/VMRun.s
+@@ -23,6 +23,10 @@
+     mov r12, r12, lsr #2
+     orr r12, r12, #0xEA000000
+     str r12, [r3, #0x18]
++    // The IRQ vector must be installed before interrupts can be delivered.
++    ldr r12, =0x04000208
++    mov r2, #1
++    str r2, [r12]
+     mrs r2, cpsr
+     tst r2, #0xF
+     beq from_usr
+--- a/code/core/arm9/source/main.cpp
++++ b/code/core/arm9/source/main.cpp
+@@ -272,45 +272,16 @@
+ 
+     mem_setMainMemoryPriority(EXMEMCNT_MAIN_MEM_PRIO_ARM7);
+ 
+-    startSplashScreenAnimation();
+-
+-    bool mountResult;
+-    if (shouldMountDsiSd(argc, argv))
+-        mountResult = mountDsiSd();
+-    else
+-        mountResult = mountDldi();
+-
+-    if (!mountResult)
+-    {
+-        stopSplashScreenAnimation();
+-        ls9_stop(LS_NO_CARD);
+-    }
+-
+-    // if (Environment::SupportsAgbSemihosting())
+-        // mountAgbSemihosting();
+-
+-    const char* const romPaths[] = { argc > 1 ? argv[1] : "", "/phantasy_star/collection.gba", "/collection.gba" };
+-    [[gnu::section(".ewram.bss")]] static char romPath[256]; // bytes cannot be written in the video memory
+-    bool isOpen = false;
+-    for (u32 i = 0; i < 3 && !isOpen; i++)
+-    {
+-        if (!romPaths[i][0])
+-            continue;
+-        strncpy(romPath, romPaths[i], sizeof(romPath) - 5);
+-        isOpen = openRom(romPath);
+-    }
+-    if (!isOpen || f_size(&gFile) != ROM_SIZE || !sdc_isReady())
+-    {
+-        stopSplashScreenAnimation();
+-        ls9_stop(!isOpen ? LS_NO_ROM : f_size(&gFile) != ROM_SIZE ? LS_WRONG_SIZE : LS_FRAGMENTS);
+-    }
+-    char* romExtension = strrchr(romPath, '.');
+-    if (romExtension)
+-        strcpy(romExtension, ".sav");
++    // Keep IRQs disabled while clearing GBA IWRAM and initializing the VM.
++
++    // Standalone mode reads the collection from the NDS card itself.
++    mixer_init();
++    sdc_init();
++    memcpy(&gRomHeader, sdc_getRomBlock(0x08000000), sizeof(gRomHeader));
+     static const SaveTypeInfo saveType { "SRAM_V", 6, SAVE_TYPE_SRAM, 32 * 1024, nullptr };
+-    sav_initializeSave(&saveType, romPath);
+-
+-    waitSplashScreenAnimation();
++    sav_initializeSave(&saveType, "");
++
++    // Standalone boot must not depend on splash IRQ delivery.
+     stopSplashScreenAnimation();
+     delete sSplashScreen;
+     sSplashScreen = nullptr;
+@@ -343,7 +314,7 @@
+ 
+     rtos_setIrqMask(RTOS_IRQ_VBLANK);
+     rtos_ackIrqMask(~0u);
+-    REG_IME = 1;
++    REG_IME = 0; // Enable only after vm_run installs its IRQ vector.
+     gfx_setVBlankIrqEnabled(true);
+     VirtualMachine virtualMachine
+     {
+--- a/code/libs/libtwl/common/source/rtos/rtosIrqAsm.s
++++ b/code/libs/libtwl/common/source/rtos/rtosIrqAsm.s
+@@ -107,10 +107,17 @@
+     ldmia r12, {r0, r1, r2} //irqDepth, threadReadyList, curThread
+     subs r0, r0, #1
+     str r0, [r12] //irqDepth
+-        ldmnefd sp!, {r0-r3,r12,pc}^ //if nested irq, no thread switch
+-
++#ifdef LIBTWL_ARM7
++        bne return_from_irq // if nested irq, no thread switch
++#else
++        ldmnefd sp!, {r0-r3,r12,pc}^
++#endif
+     cmp r2, r1 //curThread == threadReadyList?
++#ifdef LIBTWL_ARM7
++        beq return_from_irq
++#else
+         ldmeqfd sp!, {r0-r3,r12,pc}^
++#endif
+ 
+ irq_thread_switch:
+     str r1, [r12, #8] // curThread = threadReadyList
+@@ -160,5 +167,12 @@
+     nop // safety for loading user regs
+     movs pc, lr
+ 
++#ifdef LIBTWL_ARM7
++return_from_irq:
++    ldmia sp, {r0-r3,r12,lr}
++    add sp, sp, #24
++    movs pc, lr
++#endif
++
+ .pool
+ .end

@@ -1,6 +1,6 @@
 # The collection on the Nintendo 3DS
 
-**Nobody has run this on a console yet, and no emulator of a 3DS either.** What was checked is written at the end.
+**No real-console validation yet.** In addition to the original host checks below, an experimental source build was tested in Azahar; see the 2027-01-02 notes.
 
 ## Playing
 
@@ -59,8 +59,27 @@ be fast enough. **The first models (3DS, 3DS XL, 2DS) are expected to be too slo
 - Memory: about 31 MB of the 64 MB that an old 3DS gives to a program.
 - `main_3ds.c` ran on a PC, with a stand-in for the console's own functions (`test/front_3ds_runs.c`) and the memory checks of the compiler: start, lists, games, touch, saves, settings, HOME, a slow console,
   one without the second processor, one without sound. That finds faults in this file, not a wrong use of the console.
-- **Not checked:** anything on a real console or in an emulator of one.
+- **Not checked in the original host tests:** anything on a real console or in an emulator of one. See the newer emulator notes below.
 
 ## The DS version on a 3DS
 
 There is also a program for the DS, [NINTENDO_DS.md](NINTENDO_DS.md). It runs the GBA ROM directly and should be fast enough on every model, also on the first ones, through TWiLight Menu++. It shows the picture of the GBA. Nobody has tried it on a 3DS.
+
+## Experimental embedded-ROM mode (2027-01-02)
+
+The coroutine backend on 3DS uses native one-shot events; Windows, Linux and
+RetroArch still use the existing pthread backend. This fixes hangs observed
+when entering games and progressing through conversations in Azahar.
+
+With your own matching local collection and original inputs, add
+`--3ds-embed-rom` to the command above to package the collection into the
+3DSX RomFS. Saves still live on the SD card. The frontend checks the embedded
+ROM CRC and supports the original external-file mode when there is no embedded
+ROM. Keep the generated executable and game data private.
+
+The separate experimental build reached all 14 game selections, verified
+eight text-adventure saves and cold restarts and exercised PSII conversations
+and four dungeon floors using the existing debug warp. A single-file test also
+reached PS1 naming in Azahar without an external collection.gba. These tests
+used the plain-list diagnostic launcher. They do not qualify the newer display
+frontend, sound, hardware or every game route as fully tested.

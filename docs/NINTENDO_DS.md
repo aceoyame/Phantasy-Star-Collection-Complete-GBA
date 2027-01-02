@@ -89,3 +89,39 @@ The focused regression needs the matching arm9.elf next to the .nds, the PSIV le
     bash source/nds/build.sh work/ds
     bash tests/nds/build.sh
     python3 tests/nds/run.py work/ds/phantasy_star.nds collection.gba --iv-map
+
+## Experimental standalone cartridge mode (2027-01-02)
+
+The original external-file/flash-card build above remains available unchanged.
+The separately tested single-file candidate reads an embedded guest from its
+DS cartridge image and uses the cartridge EEPROM rather than a DLDI save file.
+For that experimental bootstrap, use a **fresh** work directory:
+
+```sh
+PSC_NDS_STANDALONE=1 bash source/nds/build.sh work/nds-standalone
+```
+
+Install `patch` in addition to the original build dependencies. The standalone
+overrides contain the recovered translator and BIOS fixes, explicit guest
+memory transfers, ARM7 startup/linker corrections, display capture and
+cartridge save support. They retain the tested diagnostic VRAM-store counter.
+Do not collect these overrides back into the ordinary DLDI source.
+
+The bootstrapped test image must retain the supplied parent cartridge's
+identity, capacity and used length for the emulator to identify the save
+device. The exact-image assembler in `source/nds/standalone/assemble_test_candidate.py`
+requires both the verified local standalone parent and the matching bootstrap.
+It refuses any mismatching input and preserves everything outside the header,
+bootstrap and single guest opcode fix. It is not a general packager for other
+GBA builds or editions.
+
+Both GBA editions use the corrected shared scene backup source; the tested
+standalone guest also contains that fix. The portable platforms draw scenes
+into a separate canvas and do not use the affected GBA backup area.
+
+QA: PS1 map rendering was compared against mGBA, PS1 and all eight text
+adventures passed save/cold-reload in melonDS, and PSIII reached the field and
+responded to movement in a 16,440-frame replay. The earlier melonDS 0.9.5
+launch test was repeated with the fixed PS1 renderer. These are experimental
+results; real hardware, the actual iOS Delta app and full game completion
+remain unverified. The exact-image assembler does not distribute any ROMs.

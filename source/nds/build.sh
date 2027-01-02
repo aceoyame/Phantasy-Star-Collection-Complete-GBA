@@ -10,6 +10,8 @@
 #                      libfreeimage-dev
 #
 # toolkit.sh makes a small copy of devkitPro's tools for it.
+# PSC_NDS_STANDALONE=1 builds the experimental cartridge reader/EEPROM runner.
+# It requires the patch utility and a separate work folder (see docs/NINTENDO_DS.md).
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "${1:-$here/work}"
@@ -22,6 +24,13 @@ work=$(cd "${1:-$here/work}" && pwd)
 
 # An old runner keeps its old patched main.cpp even when the collection files change.
 inputs=$(cd "$here" && sha256sum versions changes.py changes.txt removed)
+standalone=${PSC_NDS_STANDALONE:-0}
+case "$standalone" in
+    0) ;;
+    1) inputs="$inputs
+$(cd "$here" && sha256sum standalone/runtime.patch standalone/Bios.c standalone/Translator.c)" ;;
+    *) echo "PSC_NDS_STANDALONE must be 0 or 1" >&2; exit 1 ;;
+esac
 if [ ! -d "$work/GBARunner3" ]; then
     runner=$(mktemp -d "$work/runner.XXXXXX")
     trap 'rm -rf "$runner"' EXIT
@@ -30,6 +39,9 @@ if [ ! -d "$work/GBARunner3" ]; then
     fetch "$runner/GBARunner3/code/libs/libtwl" https://github.com/Gericom/libtwl "$LIBTWL"
     (cd "$runner/GBARunner3" && xargs rm < "$here/removed" && find code -type d -empty -delete)
     python3 "$here/changes.py" apply "$runner/GBARunner3" < "$here/changes.txt"
+    if [ "$standalone" = 1 ]; then
+        (cd "$runner/GBARunner3" && patch --batch --forward --fuzz=0 -p1 < "$here/standalone/runtime.patch")
+    fi
     printf '%s\n' "$inputs" > "$runner/GBARunner3/.psc-inputs"
     mv "$runner/GBARunner3" "$work/GBARunner3"
 elif [ ! -f "$work/GBARunner3/.psc-inputs" ] || [ "$(cat "$work/GBARunner3/.psc-inputs")" != "$inputs" ]; then
@@ -39,6 +51,9 @@ fi
 code="$work/GBARunner3/code"
 mkdir -p "$code/core/arm9/source/Collection" "$code/core/arm7/source/Collection"
 cp "$here"/collection/arm9/* "$code/core/arm9/source/Collection/"
+if [ "$standalone" = 1 ]; then
+    cp "$here"/standalone/{Bios,Translator}.c "$code/core/arm9/source/Collection/"
+fi
 cp "$here"/collection/arm7/* "$code/core/arm7/source/Collection/"
 cp "$here"/collection/common/* "$code/core/common/"
 cp "$here"/collection/icon.bmp "$code/bootstrap/"

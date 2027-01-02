@@ -20,6 +20,8 @@
 #include "second_screen.h"
 
 #define FOLDER "sdmc:/3ds/phantasy_star/"
+#define EMBEDDED_ROM "romfs:/collection.gba"
+static int embedded_rom_ready;
 
 /* Read by the start code of libctru.  Most memory is for malloc(): the pieces of the ROM.  The rest is for pictures and sound. */
 u32 __stacksize__ = 0x40000;
@@ -154,6 +156,9 @@ static int is_right_rom(void)
     char wanted[64], found[64] = "";
     FILE *note;
 
+    // An embedded image has no SD-card timestamp to cache.
+    if (embedded_rom_ready)
+        return rom_crc32(show_progress) == collection_expected_crc32();
     if (stat(FOLDER "collection.gba", &about))
         return 0;
     snprintf(wanted, sizeof wanted, "%08lX %ld", (unsigned long)collection_expected_crc32(), (long)about.st_mtime);
@@ -181,7 +186,8 @@ static int prepare(void)
     printf("\n  PHANTASY STAR COLLECTION\n\n");
     mkdir("sdmc:/3ds", 0777);
     mkdir(FOLDER, 0777);
-    if (!rom_open(FOLDER "collection.gba")) {
+    embedded_rom_ready = R_SUCCEEDED(romfsInit()) && rom_open(EMBEDDED_ROM);
+    if (!embedded_rom_ready && !rom_open(FOLDER "collection.gba")) {
         printf("  Put the ROM of the collection here,\n  32 MB, as\n\n  /3ds/phantasy_star/collection.gba\n");
         return 0;
     }
