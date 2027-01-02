@@ -358,7 +358,7 @@ def main():
     parser.add_argument("what", nargs="*", choices=["program", "libretro", "test", []], help="default: program")
     parser.add_argument("--windows", action="store_true")
     parser.add_argument("--3ds", dest="n3ds", action="store_true")
-    parser.add_argument("--3ds-embed-rom", action="store_true",
+    parser.add_argument("--3ds-embed-rom", dest="n3ds_embed_rom", action="store_true",
                         help="embed the matching local collection.gba in the 3DSX RomFS")
     parser.add_argument("--originals", metavar="DIR")
     parser.add_argument("--simple-launcher", action="store_true", help="plain lists instead of the pages of the GBA version, for a computer "
